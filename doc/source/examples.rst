@@ -90,6 +90,12 @@ These examples focuses on the use of the ``lumopt2`` module for photonic inverse
 
       This example uses ``lumopt2`` with multi-configuration for the inverse design of a color router lens.
 
+   .. grid-item-card:: Y-branch shape optimization
+      :link: examples/lumopt2/y_branch_shape_optimization/pylumerical_y_branch_shape
+      :link-type: doc
+
+      This example demonstrates the use of ``lumopt2`` for the shape optimization of a Y-branch, utilizing the gds of an existing y-branch.
+
 .. toctree::
    :hidden:
    :caption: Simulation automation
@@ -108,3 +114,4 @@ These examples focuses on the use of the ``lumopt2`` module for photonic inverse
 
    examples/lumopt2/y_branch/pylumerical_y_branch
    examples/lumopt2/color_router/color_router_pylumerical
+   examples/lumopt2/y_branch_shape_optimization/pylumerical_y_branch_shape

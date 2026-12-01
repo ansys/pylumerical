@@ -309,6 +309,8 @@ callbacks = [visualizer, shape_gradient_visualizer, field_visualizer, geometry_e
 # To run the simplified setup, you only need to call the `lmpt.optimize_shape`` function.
 # This function automatically outputs the `.gds` file into the run folder.
 
+# Preserve the unindented Jupytext headings in the full setup.
+# fmt: off
 if USE_SIMPLIFIED_SETUP:
     result = lmpt.optimize_shape(
         gds=gds_path,
@@ -331,8 +333,8 @@ else:
 
     fdtd_session = lmpt.FdtdSession()
 
-    # #### Parametrization
-    # Use LayoutShape parametrization.
+# #### Parametrization
+# Use LayoutShape parametrization.
 
     shape = lmpt.LayoutShape(
         layer_name=layer_name,
@@ -342,8 +344,8 @@ else:
         resample_edge_length=vertex_spacing,  # Target resampling of the gds
     )
 
-    # #### Project setup
-    # Define the project with the base simulation, parametrization, and fom
+# #### Project setup
+# Define the project with the base simulation, parametrization, and fom
 
     project = lmpt.Project(
         setup=generate_base_sim,
@@ -352,8 +354,8 @@ else:
         fdtd_session=fdtd_session,
     )
 
-    # #### Optimizer setup
-    # Shape optimization is only compatible with the GradientAscentOptimizer.
+# #### Optimizer setup
+# Shape optimization is only compatible with the GradientAscentOptimizer.
 
     optimizer = lmpt.GradientAscentOptimizer(
         step_size=step_size,
@@ -363,8 +365,8 @@ else:
         ftol=1e-5,
     )
 
-    # #### Optimization session
-    # Wire all components into an optimization session
+# #### Optimization session
+# Wire all components into an optimization session
 
     optimization = lmpt.Optimization(
         project=project,
@@ -374,21 +376,22 @@ else:
         restore_constraints=True,
     )
 
-    # #### Run optimization and retrieve results
+# #### Run optimization and retrieve results
 
     best_params, best_fom = optimization.run()
 
-    # #### Save project
+# #### Save project
 
     project.save_project("y_branch_final.fsp", params=best_params)
 
-    # #### Export as gds
-    # Open the saved project and write the layer builder's geometry to GDS.
+# #### Export as gds
+# Open the saved project and write the layer builder's geometry to GDS.
 
     project_dir = Path(project.fom.config_map.project_folder).resolve()
 
     with lumapi.FDTD(project=str(project_dir / "y_branch_final.fsp"), hide=True) as fdtd:
         fdtd.savegdsfile(str(project_dir / output_gds.name), "y_branch", fdtd.getnamed("layer group", "geometry"))
+# fmt: on
 
 # # Optimization results
 # Both optimization paths above gives the same result. The figure of merit plot, as well as the shape of the final GDS plot is shown below.

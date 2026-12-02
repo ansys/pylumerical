@@ -36,12 +36,6 @@
 
 import collections
 
-import ansys.api.lumerical.lumapi as lumapi
-import ansys.lumerical.core.autodiscovery as autodiscovery
-
-base_install_path = autodiscovery.locate_lumerical_install()
-lumapi.InteropPaths.setLumericalInstallPath(base_install_path)
-
 
 class TestSimulationObjectPropertyAccessSyntax:
     """Test Simulation Object Property Access Syntax."""

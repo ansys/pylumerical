@@ -29,12 +29,6 @@
 - test 05: Test 'Lumerical' object '_deleteUserFunctions' method
 """
 
-import ansys.api.lumerical.lumapi as lumapi
-import ansys.lumerical.core.autodiscovery as autodiscovery
-
-base_install_path = autodiscovery.locate_lumerical_install()
-lumapi.InteropPaths.setLumericalInstallPath(base_install_path)
-
 
 class TestLumericalEval:
     """Test the lumapi 'Lumerical' object 'eval' and user functions."""

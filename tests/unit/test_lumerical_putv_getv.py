@@ -41,12 +41,6 @@
 
 import numpy as np
 
-import ansys.api.lumerical.lumapi as lumapi
-import ansys.lumerical.core.autodiscovery as autodiscovery
-
-base_install_path = autodiscovery.locate_lumerical_install()
-lumapi.InteropPaths.setLumericalInstallPath(base_install_path)
-
 
 class TestLumericalPutvGetv:
     """Test the lumapi 'Lumerical' object 'putv' and 'getv' functions."""

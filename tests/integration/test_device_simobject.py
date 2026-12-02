@@ -27,12 +27,6 @@
 - Test 03: test thermal material property construction
 """
 
-import ansys.api.lumerical.lumapi as lumapi
-import ansys.lumerical.core.autodiscovery as autodiscovery
-
-base_install_path = autodiscovery.locate_lumerical_install()
-lumapi.InteropPaths.setLumericalInstallPath(base_install_path)
-
 
 class TestSimObjectProperties:
     """Test SimObject Properties."""

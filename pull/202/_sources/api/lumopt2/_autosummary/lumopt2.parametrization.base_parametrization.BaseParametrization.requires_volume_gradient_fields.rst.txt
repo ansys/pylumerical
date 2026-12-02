@@ -1,0 +1,6 @@
+requires\_volume\_gradient\_fields
+==================================
+
+.. currentmodule:: lumopt2.parametrization.base_parametrization
+
+.. autoattribute:: BaseParametrization.requires_volume_gradient_fields

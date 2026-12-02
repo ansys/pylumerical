@@ -1,0 +1,48 @@
+﻿FieldResults
+============
+
+.. currentmodule:: lumopt2.fom.simulation_results
+
+.. autoclass:: FieldResults
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      
+      FieldResults.extract_wavelengths
+      
+      
+      FieldResults.get_field_intensity_results
+      
+      
+      FieldResults.get_results
+      
+      
+      FieldResults.get_transmission_results
+      
+      
+      FieldResults.prepare_monitor
+      
+      
+      FieldResults.surface_weights
+      
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      FieldResults.normal_axis
+      FieldResults.normal_vector
+      FieldResults.obj_path
+   
+   

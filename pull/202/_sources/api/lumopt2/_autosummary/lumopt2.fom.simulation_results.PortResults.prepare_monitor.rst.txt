@@ -1,0 +1,6 @@
+prepare\_monitor
+================
+
+.. currentmodule:: lumopt2.fom.simulation_results
+
+.. automethod:: PortResults.prepare_monitor

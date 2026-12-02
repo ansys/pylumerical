@@ -1,0 +1,6 @@
+fom
+===
+
+.. currentmodule:: lumopt2.parametrization.combined_parametrization
+
+.. autoproperty:: CombinedParametrization.fom

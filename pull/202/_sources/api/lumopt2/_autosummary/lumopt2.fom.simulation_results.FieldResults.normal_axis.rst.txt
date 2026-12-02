@@ -1,0 +1,6 @@
+normal\_axis
+============
+
+.. currentmodule:: lumopt2.fom.simulation_results
+
+.. autoproperty:: FieldResults.normal_axis

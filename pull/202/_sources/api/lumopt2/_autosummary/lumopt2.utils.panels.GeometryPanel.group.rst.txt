@@ -1,0 +1,6 @@
+group
+=====
+
+.. currentmodule:: lumopt2.utils.panels
+
+.. autoattribute:: GeometryPanel.group

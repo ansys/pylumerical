@@ -1,0 +1,6 @@
+﻿get\_lumapi\_path
+=================
+
+.. currentmodule:: ansys.lumerical.core.autodiscovery
+
+.. autofunction:: get_lumapi_path

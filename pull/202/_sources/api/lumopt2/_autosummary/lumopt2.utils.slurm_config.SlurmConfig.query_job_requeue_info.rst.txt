@@ -1,0 +1,6 @@
+query\_job\_requeue\_info
+=========================
+
+.. currentmodule:: lumopt2.utils.slurm_config
+
+.. automethod:: SlurmConfig.query_job_requeue_info

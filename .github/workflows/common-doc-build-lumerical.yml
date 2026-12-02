@@ -132,14 +132,7 @@ jobs:
             ${DOCKER_CONTAINER_LUMERICAL_UNIFIED_NAME} bash --login -c '
               set -euo pipefail
               quarto install tinytex --no-prompt --log-level warning
-              TINYTEX_BIN="$(ls -d "$HOME"/.TinyTeX/bin/*)"
-              for attempt in 1 2 3; do
-                "$TINYTEX_BIN/tlmgr" option repository https://mirror.ctan.org/systems/texlive/tlnet
-                "$TINYTEX_BIN/tlmgr" install fvextra && break
-                echo "tlmgr install failed (attempt $attempt); retrying with a different CTAN mirror."
-                sleep 10
-              done
-              "$TINYTEX_BIN/kpsewhich" fvextra.sty
+              ls -la "$HOME/bin" || true
             '
 
       - name: "Install project and build documentation"

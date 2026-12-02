@@ -24,9 +24,9 @@
 
 - test 01: Test 'Lumerical' object has no user functions by default
 - test 02: Test 'Lumerical' object 'eval' method with a user function
-- test 03: Test 'Lumerical' object '_addUserFunctions' method
-- test 04: Test 'Lumerical' object '_syncUserFunctions' method
-- test 05: Test 'Lumerical' object '_deleteUserFunctions' method
+- test 03: Test 'Lumerical' object '_add_user_functions' method
+- test 04: Test 'Lumerical' object '_sync_user_functions' method
+- test 05: Test 'Lumerical' object '_delete_user_functions' method
 """
 
 
@@ -35,20 +35,20 @@ class TestLumericalEval:
 
     def test_no_user_functions(self, setup_fdtd):
         """Test 01: Test 'Lumerical' object has no user functions by default."""
-        assert setup_fdtd.userFunctions == set()
+        assert setup_fdtd._user_functions == set()
 
     def test_eval_user_function(self, setup_fdtd):
         """Test 02: Test 'Lumerical' object 'eval' method with a user function."""
         setup_fdtd.eval("function add_function(a, b){ return a + b; }")
         setup_fdtd.eval("res = add_function(1, 2);")
 
-        assert setup_fdtd.userFunctions == set()
+        assert setup_fdtd._user_functions == set()
 
     def test_add_user_functions(self, setup_fdtd):
-        """Test 03: Test 'Lumerical' object '_addUserFunctions' method."""
-        setup_fdtd._addUserFunctions()
+        """Test 03: Test 'Lumerical' object '_add_user_functions' method."""
+        setup_fdtd._add_user_functions()
 
-        userfunction_list = list(setup_fdtd.userFunctions)
+        userfunction_list = list(setup_fdtd._user_functions)
 
         assert userfunction_list[0] == "add_function"
 
@@ -57,15 +57,15 @@ class TestLumericalEval:
         assert res == 3
 
     def test_sync_user_functions(self, setup_fdtd):
-        """Test 04: Test 'Lumerical' object '_syncUserFunctions' method."""
+        """Test 04: Test 'Lumerical' object '_sync_user_functions' method."""
         setup_fdtd.eval("function multiply_function(a, b){ return a * b; }")
 
-        setup_fdtd._syncUserFunctions()
+        setup_fdtd._sync_user_functions()
 
-        assert setup_fdtd.userFunctions == {"add_function", "multiply_function"}
+        assert setup_fdtd._user_functions == {"add_function", "multiply_function"}
 
     def test_delete_user_functions(self, setup_fdtd):
-        """Test 05: Test 'Lumerical' object '_deleteUserFunctions' method."""
-        setup_fdtd._deleteUserFunctions()
+        """Test 05: Test 'Lumerical' object '_delete_user_functions' method."""
+        setup_fdtd._delete_user_functions()
 
-        assert setup_fdtd.userFunctions == set()
+        assert setup_fdtd._user_functions == set()

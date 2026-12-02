@@ -20,39 +20,39 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
-"""Test lumapi 'removePromptLineNo' function.
+"""Test that lumapi removes the 'Error: prompt line N:' prefix from script errors raised by '_app_call'.
 
-- test 01: Test lumapi 'removePromptLineNo' with a simple string
-- test 02: Test lumapi 'removePromptLineNo' with a string with columns
-- test 03: Test lumapi 'removePromptLineNo' with a string with columns and 'prompt line'
+- test 01: Test script errors caught in Lumerical start with the 'Error: prompt line N:' prefix
+- test 02: Test '_app_call' raises the script error without the prefix
+- test 03: Test '_app_call' keeps colons in the rest of the script error
 """
+
+import pytest
 
 import ansys.lumerical.core.lumapi as lumapi
 
 
 class TestRemovePromptLineNo:
-    """Test the lumapi 'removePromptLineNo' function."""
+    """Test that lumapi removes the 'Error: prompt line N:' prefix from script errors."""
 
-    def test_simple_string(self):
-        """Test 01: Test lumapi 'removePromptLineNo' with a simple string."""
-        strval = "remove prompt line number helper function"
+    def test_script_error_has_prompt_line_prefix(self, setup_fdtd):
+        """Test 01: Test script errors caught in Lumerical start with the 'Error: prompt line N:' prefix."""
+        setup_fdtd.eval('raw_error = ""; try{ getnamed("no_such_object", "x"); } catch(raw_error);')
 
-        message = lumapi.removePromptLineNo(strval)
+        assert setup_fdtd.getv("raw_error").startswith("Error: prompt line 1: ")
 
-        assert message == strval
+    def test_app_call_removes_prompt_line_prefix(self, setup_fdtd):
+        """Test 02: Test '_app_call' raises the script error without the prefix."""
+        with pytest.raises(lumapi.LumApiError) as ex_info:
+            setup_fdtd.getnamed("no_such_object", "x")
 
-    def test_string_with_columns(self):
-        """Test 02: Test lumapi 'removePromptLineNo' with a string with columns."""
-        strval = "123:456:789"
+        assert ex_info.value.value == "In getnamed, no objects matching the name 'no_such_object' can be found"
 
-        message = lumapi.removePromptLineNo(strval)
+    def test_app_call_keeps_colons_in_message(self, setup_fdtd):
+        """Test 03: Test '_app_call' keeps colons in the rest of the script error."""
+        setup_fdtd.addrect(name="prompt_line_rect")
 
-        assert message == "123:456:789"
+        with pytest.raises(lumapi.LumApiError) as ex_info:
+            setup_fdtd.setnamed("prompt_line_rect", "no:such:prop", 1)
 
-    def test_string_with_columns_and_prompt_line(self):
-        """Test 03: Test lumapi 'removePromptLineNo' with a string with columns and 'prompt line'."""
-        strval = "123: prompt line :789"
-
-        message = lumapi.removePromptLineNo(strval)
-
-        assert message == "123:789"
+        assert ex_info.value.value == "in setnamed, the requested property 'no:such:prop' was not found for object 'prompt_line_rect'"

@@ -20,10 +20,10 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
-"""Test lumapi 'lumTypes' function.
+"""Test lumapi '_lum_types' function.
 
-- test 01: Test lumapi 'lumTypes' function with a list argument
-- test 02: Test lumapi 'lumTypes' function with a non-list argument
+- test 01: Test lumapi '_lum_types' function with a list argument
+- test 02: Test lumapi '_lum_types' function with a non-list argument
 """
 
 import numpy as np
@@ -32,22 +32,22 @@ import ansys.lumerical.core.lumapi as lumapi
 
 
 class TestLumTypes:
-    """Test the lumapi 'lumTypes' function."""
+    """Test the lumapi '_lum_types' function."""
 
     def test_lumtypes_with_list_argument(self):
-        """Test 01: Test lumapi 'lumTypes' function with a list argument."""
+        """Test 01: Test lumapi '_lum_types' function with a list argument."""
         mapping = [[0, 2, 0, 1], [0, 0, 2, 1], [1, 0.5, 0.5, 1]]
 
         np_mapping = np.array(mapping)
 
-        converted = lumapi.lumTypes([mapping, np_mapping])
+        converted = lumapi._lum_types([mapping, np_mapping])
 
         assert converted == ["cell array", "matrix"]
 
     def test_lumtypes_with_non_list_argument(self):
-        """Test 02: Test lumapi 'lumTypes' function with a non-list argument."""
+        """Test 02: Test lumapi '_lum_types' function with a non-list argument."""
         dct = {"a": 1, "b": 2, "c": 3}
 
-        converted = lumapi.lumTypes(dct)
+        converted = lumapi._lum_types(dct)
 
         assert converted is None

@@ -43,7 +43,7 @@ class TestDatasetTranslator:
 
         mdt = lumapi.MatrixDatasetTranslator()
 
-        mdt_struct = mdt.createStructMemberPreTranslators(matrix_dataset)
+        mdt_struct = mdt.create_struct_member_pre_translators(matrix_dataset)
 
         assert list(mdt_struct.keys()) == ["scalarAttrib", "vectorAttrib"]
 
@@ -59,7 +59,7 @@ class TestDatasetTranslator:
 
         rdt = lumapi.RectilinearDatasetTranslator()
 
-        rdt_struct = rdt.createStructMemberPreTranslators(rectilinear_dataset)
+        rdt_struct = rdt.create_struct_member_pre_translators(rectilinear_dataset)
 
         assert list(rdt_struct.keys()) == ["scalarAttrib", "vectorAttrib"]
 
@@ -86,8 +86,8 @@ class TestDatasetTranslator:
 
         udt = lumapi.UnstructuredDatasetTranslator()
 
-        udt_struct = udt.createStructMemberPreTranslators(unstructured_dataset)
+        udt_struct = udt.create_struct_member_pre_translators(unstructured_dataset)
 
-        assert list(udt_struct.keys()).sort() == ["scalarAttrib", "vectorAttrib", "scalarCell", "vectorCell"].sort()
+        assert sorted(udt_struct.keys()) == sorted(["scalarAttrib", "vectorAttrib", "scalarCell", "vectorCell"])
 
         setup_fdtd.putv("unstructured_dataset_2", unstructured_dataset)

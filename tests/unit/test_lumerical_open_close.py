@@ -39,11 +39,7 @@ from pathlib import Path
 
 import pytest
 
-import ansys.api.lumerical.lumapi as lumapi
-import ansys.lumerical.core.autodiscovery as autodiscovery
-
-base_install_path = autodiscovery.locate_lumerical_install()
-lumapi.InteropPaths.setLumericalInstallPath(base_install_path)
+import ansys.lumerical.core.lumapi as lumapi
 
 test_path = Path(__file__).parent.absolute()
 os.chdir(test_path)

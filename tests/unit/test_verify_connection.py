@@ -20,44 +20,40 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
-"""Test lumapi verifyConnection function.
+"""Test lumapi '_verify_connection' function.
 
-- test 01: Test 'verifyConnection' function
-- test 02: Test 'verifyConnection' function raises 'Error validating the connection' LumApiError
-- test 03: Test 'verifyConnection' function raises 'Error validating the connection' LumApiError
+- test 01: Test '_verify_connection' function
+- test 02: Test '_verify_connection' function raises 'Could not verify connection' LumApiError after close
+- test 03: Test 'getObjectBySelection' raises 'Could not verify connection' LumApiError after close
 """
 
 import pytest
 
-import ansys.api.lumerical.lumapi as lumapi
-import ansys.lumerical.core.autodiscovery as autodiscovery
-
-base_install_path = autodiscovery.locate_lumerical_install()
-lumapi.InteropPaths.setLumericalInstallPath(base_install_path)
+import ansys.lumerical.core.lumapi as lumapi
 
 
 class TestVerifyConnection:
-    """Test the lumapi 'verifyConnection' function."""
+    """Test the lumapi '_verify_connection' function."""
 
     def test_verify_connection(self, setup_fdtd):
-        """Test 01: Test 'verifyConnection' function."""
+        """Test 01: Test '_verify_connection' function."""
         handle = setup_fdtd.handle
 
-        assert lumapi.verifyConnection(handle)
+        assert lumapi._verify_connection(handle)
 
     def test_verify_connection_raises_error(self, setup_fdtd):
-        """Test 02: Test 'verifyConnection' function raises 'Error validating the connection' LumApiError."""
+        """Test 02: Test '_verify_connection' function raises 'Could not verify connection' LumApiError after close."""
         handle = setup_fdtd.handle
 
         setup_fdtd.close()
 
         with pytest.raises(lumapi.LumApiError) as ex_info:
-            lumapi.verifyConnection(handle)
+            lumapi._verify_connection(handle)
 
-        assert "Error validating the connection" in str(ex_info.value)
+        assert "Could not verify connection" in str(ex_info.value)
 
     def test_get_obj_raises_error(self):
-        """Test 03: Test 'getObjectBySelection' function raises 'Error validating the connection' LumApiError."""
+        """Test 03: Test 'getObjectBySelection' raises 'Could not verify connection' LumApiError after close."""
         fdtd = lumapi.open("fdtd", hide=True)
 
         fdtd.addrect()
@@ -69,4 +65,4 @@ class TestVerifyConnection:
         with pytest.raises(lumapi.LumApiError) as ex_info:
             _ = fdtd.getObjectBySelection()
 
-        assert "Error validating the connection" in str(ex_info.value)
+        assert "Could not verify connection" in str(ex_info.value)

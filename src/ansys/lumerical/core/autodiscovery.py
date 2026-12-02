@@ -26,6 +26,7 @@ import os
 from pathlib import Path
 import platform
 import re
+import warnings
 
 __min_supported_lum_release__ = {"year": 22, "release": 1}
 """
@@ -56,6 +57,37 @@ def get_lumerical_api_python_path(lumerical_install_dir):
     return None
 
 
+def get_lumapi_path(lumerical_install_dir):
+    """Get the path of the ``lumapi.py`` file shipped with a Lumerical installation.
+
+    Parameters
+    ----------
+    lumerical_install_dir : str or Path or None
+        Path to the Lumerical installation directory.
+
+    Returns
+    -------
+    str or None
+        Absolute path to ``api/python/lumapi.py`` if it exists, otherwise ``None``.
+    """
+    api_python_path = get_lumerical_api_python_path(lumerical_install_dir)
+    if api_python_path is None:
+        return None
+
+    lumapi_path = Path(api_python_path, "lumapi.py")
+    if lumapi_path.is_file():
+        return str(lumapi_path)
+
+    return None
+
+
+def _default_install_locations():
+    """Return the ``[base, suffix]`` pairs whose ``<base>/v###/<suffix>`` directories are searched."""
+    if platform.system() == "Windows":
+        return [["C:\\Program Files\\Lumerical\\", ""], ["C:\\Program Files\\Ansys Inc\\", "Lumerical"]]
+    return [["/opt/lumerical/", ""], [str(Path("~/Ansys/ansys_inc/").expanduser()), "Lumerical"]]
+
+
 def locate_lumerical_install():
     r"""
     Locate the installation directory and interop library directory for Lumerical software.
@@ -76,7 +108,8 @@ def locate_lumerical_install():
 
     Notes
     -----
-        - Checks the LUMERICAL_HOME environment variable first. If set and valid, uses it.
+        - Checks the LUMERICAL_HOME environment variable first. If it points to an installation that contains
+          ``api/python/lumapi.py``, uses it. Otherwise, emits a :class:`UserWarning` and continues searching.
         - On Windows, the function first searches the registry, then searches under "C:\\Program Files\\Lumerical\\" and
           "C:\\Program Files\\Ansys Inc\\Lumerical".
         - On Linux, the function searches under "/opt/lumerical/" and "~/Ansys/ansys_inc/Lumerical".
@@ -95,30 +128,23 @@ def locate_lumerical_install():
         >>> import ansys.lumerical.core as lumapi
         >>> # use lumapi ...
 
-        Example 3: Provide a custom installation path before importing the module.
-
-        >>> import ansys.api.lumerical.lumapi
-        >>> ansys.api.lumerical.lumapi.InteropPaths.setLumericalInstallPath(r"C:\Program Files\Lumerical\v252\")
-        >>> import ansys.lumerical.core as lumapi
-        >>> # use lumapi ...
-
-        Example 4: Provide a custom installation path after importing the module.
-
-        If autodiscovery fails to find an installation, a :class:`UserWarning` is emitted
-        (text: "Lumerical installation not found. Set the LUMERICAL_HOME environment
-        variable or call InteropPaths.setLumericalInstallPath() to configure the path
-        manually.").
-
-        >>> import ansys.lumerical.core as lumapi  # doctest: +SKIP
-        >>> lumapi.InteropPaths.setLumericalInstallPath(r"C:\Program Files\Lumerical\v252\")
-        >>> # use lumapi ...
+        If autodiscovery fails to find an installation, or the installation does not
+        contain ``api/python/lumapi.py``, a :class:`UserWarning` is emitted and the
+        Lumerical interface classes are not available. Set the ``LUMERICAL_HOME``
+        environment variable and start a new Python session.
     """
     lumerical_install_dir = None
 
     # Check for environment variable first
     env_install_dir = os.environ.get("LUMERICAL_HOME")
-    if env_install_dir and Path(env_install_dir).exists():
-        return env_install_dir
+    if env_install_dir:
+        if get_lumapi_path(env_install_dir) is not None:
+            return env_install_dir
+        warnings.warn(
+            f"Ignoring LUMERICAL_HOME={env_install_dir!r} because it does not contain 'api/python/lumapi.py'. "
+            "Searching the default installation locations instead.",
+            stacklevel=2,
+        )
 
     if platform.system() == "Windows":
         try:
@@ -127,16 +153,15 @@ def locate_lumerical_install():
             reg_path = r"SOFTWARE\ANSYS, Inc.\Lumerical"
             with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, reg_path) as key:
                 install_folder, regtype = winreg.QueryValueEx(key, "installFolder")
-                if Path(install_folder).exists():
+                if get_lumapi_path(install_folder) is not None:
                     return install_folder
         except (FileNotFoundError, OSError):
             pass
-        # if not found in the registry, try to guess the installation path
-        guess_base_and_suffix = [["C:\\Program Files\\Lumerical\\", ""], ["C:\\Program Files\\Ansys Inc\\", "Lumerical"]]
-    elif platform.system() == "Linux":
-        guess_base_and_suffix = [["/opt/lumerical/", ""], [str(Path("~/Ansys/ansys_inc/").expanduser()), "Lumerical"]]
-    else:
+    elif platform.system() != "Linux":
         raise RuntimeError("Unsupported operating system. Only Windows and Linux are supported.")
+
+    # if not found in the environment variable or the registry, try to guess the installation path
+    guess_base_and_suffix = _default_install_locations()
 
     # Find the latest installed version that is >= the required version
     latest_ver_year = __min_supported_lum_release__["year"]
@@ -150,11 +175,11 @@ def locate_lumerical_install():
                     if match:
                         ver_year = int(match.group(1))
                         ver_maj = int(match.group(2))
-                        if ver_year > latest_ver_year or (ver_year == latest_ver_year and ver_maj >= latest_ver_release):
+                        is_newer = ver_year > latest_ver_year or (ver_year == latest_ver_year and ver_maj >= latest_ver_release)
+                        # Directories left behind by an uninstall have no lumapi.py and must not hide older installations.
+                        if is_newer and get_lumapi_path(Path(candidate_dir, suffix)) is not None:
                             latest_ver_year = ver_year
                             latest_ver_release = ver_maj
-                            # check to make sure the api/python path is there (avoids some false positives from uninstalls)
-                            if Path(candidate_dir, suffix, "api/python/").exists():
-                                lumerical_install_dir = str(Path(candidate_dir, suffix))
+                            lumerical_install_dir = str(Path(candidate_dir, suffix))
 
     return lumerical_install_dir

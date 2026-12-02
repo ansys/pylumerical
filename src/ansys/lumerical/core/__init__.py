@@ -29,18 +29,27 @@ from pathlib import Path
 import sys
 import warnings
 
-import ansys.api.lumerical
-import ansys.api.lumerical.lumapi as _ansys_lumapi_module
-
-# Make common names from lumapi available in the top-level namespace
-from ansys.api.lumerical.lumapi import DEVICE, FDTD, INTERCONNECT, MODE, InteropPaths, SimObject, SimObjectId, SimObjectResults
-
 from . import autodiscovery
 
 _INSTALL_NOT_FOUND_MESSAGE = (
     "Lumerical installation not found. Set the LUMERICAL_HOME environment variable "
-    "or call InteropPaths.setLumericalInstallPath() to configure the path manually."
+    "to the Lumerical installation directory and start a new Python session."
 )
+
+_LUMAPI_NOT_FOUND_MESSAGE = (
+    "The Lumerical installation at {install_dir} does not contain 'api/python/lumapi.py'. "
+    "Set the LUMERICAL_HOME environment variable to a valid Lumerical installation directory "
+    "and start a new Python session."
+)
+
+_LUMAPI_EXPORTS = ("DEVICE", "FDTD", "INTERCONNECT", "MODE", "InteropPaths", "SimObject", "SimObjectId", "SimObjectResults")
+"""Names from the installed ``lumapi`` module made available in the top-level namespace."""
+
+_lumapi_module = None
+"""The ``lumapi`` module loaded from the Lumerical installation, or ``None`` if it was not loaded."""
+
+_lumapi_unavailable_message = _INSTALL_NOT_FOUND_MESSAGE
+"""Reason ``lumapi`` could not be loaded, used in errors raised on access to its names."""
 
 __version__ = "0.5.dev0"
 """Lumerical API version."""
@@ -54,18 +63,59 @@ def _normalize_path(path):
     return normalized_path
 
 
-def _resolve_lumerical_install_dir():
-    """Resolve and configure the Lumerical installation directory."""
-    install_dir = _ansys_lumapi_module.InteropPaths.LUMERICALINSTALLDIR
-    if len(install_dir) == 0:
-        install_dir = autodiscovery.locate_lumerical_install()
-        if install_dir is not None:
-            _ansys_lumapi_module.InteropPaths.setLumericalInstallPath(install_dir)
-        else:
-            # stacklevel=3 attributes the warning to the module body that calls
-            # _bootstrap_lumerical_environment() at import time, instead of this helper.
-            warnings.warn(_INSTALL_NOT_FOUND_MESSAGE, stacklevel=3)
-    return install_dir
+def _load_lumapi(lumapi_path):
+    """Load ``lumapi.py`` from a Lumerical installation as the top-level ``lumapi`` module.
+
+    If a ``lumapi`` module is already loaded from the same file, it is reused so that
+    every importer shares one module (and one set of open sessions).
+    """
+    existing_lumapi_module = sys.modules.get("lumapi")
+    if existing_lumapi_module is not None:
+        existing_path = getattr(existing_lumapi_module, "__file__", None)
+        if existing_path is not None and _normalize_path(existing_path) == _normalize_path(lumapi_path):
+            return existing_lumapi_module
+        raise RuntimeError(
+            "A different 'lumapi' module is already loaded "
+            f"({existing_path or '<unknown>'}). PyLumerical requires {lumapi_path}. "
+            "Import ansys.lumerical.core before importing lumapi or lumopt2."
+        )
+
+    spec = importlib.util.spec_from_file_location("lumapi", lumapi_path)
+    lumapi_module = importlib.util.module_from_spec(spec)
+    sys.modules["lumapi"] = lumapi_module
+    try:
+        spec.loader.exec_module(lumapi_module)
+    except BaseException:
+        sys.modules.pop("lumapi", None)
+        raise
+    return lumapi_module
+
+
+def _bind_lumapi_exports(lumapi_module):
+    """Expose common ``lumapi`` names in the ``ansys.lumerical.core`` namespace."""
+    global _lumapi_module
+    _lumapi_module = lumapi_module
+    for name in _LUMAPI_EXPORTS:
+        if hasattr(lumapi_module, name):
+            globals()[name] = getattr(lumapi_module, name)
+
+
+def _warn_lumapi_unavailable(message):
+    """Record why ``lumapi`` is unavailable and warn the user."""
+    global _lumapi_unavailable_message
+    _lumapi_unavailable_message = message
+    # stacklevel=3 attributes the warning to the module body that calls
+    # _bootstrap_lumerical_environment() at import time, instead of this helper.
+    warnings.warn(message, stacklevel=3)
+
+
+def __getattr__(name):
+    """Raise a descriptive error when a ``lumapi`` name is used but ``lumapi`` was not loaded."""
+    if name in _LUMAPI_EXPORTS:
+        if _lumapi_module is None:
+            raise AttributeError(f"'{name}' is not available because the Lumerical Python API (lumapi) was not loaded. {_lumapi_unavailable_message}")
+        raise AttributeError(f"'{name}' is not provided by the lumapi module at {getattr(_lumapi_module, '__file__', '<unknown>')}.")
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 def _get_bundled_lumopt2_package_dir(lumerical_install_dir):
@@ -100,23 +150,6 @@ def _validate_lumopt2_origin(bundled_lumopt2_package_dir):
             "A different 'lumopt2' module is already loaded "
             f"({existing_path}). PyLumerical requires the bundled module under {bundled_lumopt2_package_dir}. "
             "Remove custom lumopt2 path overrides and import ansys.lumerical.core first."
-        )
-
-
-def _bind_lumapi_alias():
-    """Ensure top-level ``lumapi`` resolves to ``ansys.api.lumerical.lumapi``."""
-    existing_lumapi_module = sys.modules.get("lumapi")
-    if existing_lumapi_module is None:
-        sys.modules["lumapi"] = _ansys_lumapi_module
-        return
-
-    if existing_lumapi_module is not _ansys_lumapi_module:
-        existing_path = getattr(existing_lumapi_module, "__file__", "<unknown>")
-        expected_path = getattr(_ansys_lumapi_module, "__file__", "<unknown>")
-        raise RuntimeError(
-            "A different 'lumapi' module is already loaded "
-            f"({existing_path}). PyLumerical requires {expected_path}. "
-            "Import ansys.lumerical.core before importing lumapi or lumopt2."
         )
 
 
@@ -166,14 +199,25 @@ def _install_bundled_lumopt2_finder(bundled_lumopt2_package_dir):
 
 
 def _bootstrap_lumerical_environment():
-    """Bootstrap Lumerical interop paths and module aliases."""
-    install_dir = _resolve_lumerical_install_dir()
-    if install_dir is not None:
-        bundled_lumopt2_package_dir = _get_bundled_lumopt2_package_dir(install_dir)
-        if bundled_lumopt2_package_dir is not None:
-            _validate_lumopt2_origin(bundled_lumopt2_package_dir)
-            _install_bundled_lumopt2_finder(bundled_lumopt2_package_dir)
-    _bind_lumapi_alias()
+    """Load ``lumapi`` from the Lumerical installation and enable bundled ``lumopt2``."""
+    install_dir = autodiscovery.locate_lumerical_install()
+    if install_dir is None:
+        _warn_lumapi_unavailable(_INSTALL_NOT_FOUND_MESSAGE)
+        return
+
+    lumapi_path = autodiscovery.get_lumapi_path(install_dir)
+    if lumapi_path is None:
+        _warn_lumapi_unavailable(_LUMAPI_NOT_FOUND_MESSAGE.format(install_dir=install_dir))
+        return
+
+    bundled_lumopt2_package_dir = _get_bundled_lumopt2_package_dir(install_dir)
+    if bundled_lumopt2_package_dir is not None:
+        _validate_lumopt2_origin(bundled_lumopt2_package_dir)
+
+    _bind_lumapi_exports(_load_lumapi(lumapi_path))
+
+    if bundled_lumopt2_package_dir is not None:
+        _install_bundled_lumopt2_finder(bundled_lumopt2_package_dir)
 
 
 _bootstrap_lumerical_environment()

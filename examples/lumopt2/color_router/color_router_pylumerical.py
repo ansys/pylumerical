@@ -102,8 +102,8 @@ class MetalensCis:
         """Build the base FDTD simulation.
 
         Adds the FDTD solver region, backward Gaussian source, field regions
-        for each color channel and the normalization area, DFT monitors,
-        and the pillar cylinder array. The source wavelength is
+        for each color channel, DFT monitors, and the pillar cylinder array.
+        The source wavelength is
         set to ``red_wavelength`` by default; use the ``*_configurator``
         methods to switch wavelengths for each simulation config.
 
@@ -195,10 +195,9 @@ class MetalensCis:
             field_zmax = 0.0e-6
         else:
             field_zmax = self.field_zmax
-        if math.isclose(field_zmin, field_zmax, rel_tol=1e-9, abs_tol=1e-10):
-            field_type = "2D Z-normal"
-        else:
-            field_type = "3D"
+        if field_zmin != field_zmax:
+            raise ValueError("Transmission requires a planar field region; set field_zmin and field_zmax to the same value.")
+        field_type = "2D Z-normal"
 
         fdtd.addfieldregion(
             {
@@ -256,21 +255,6 @@ class MetalensCis:
                 "override global monitor settings": False,  # important!
             }
         )
-        fdtd.addfieldregion(
-            {
-                "name": "fom_norm",
-                "monitor type": field_type,
-                "x": 0.0,
-                "x span": self.pixel_size,
-                "y": 0.0,
-                "y span": self.pixel_size,
-                "z min": field_zmin,
-                "z max": field_zmax,
-                "nuttall window pulse": False,
-                "override global monitor settings": False,  # important!
-            }
-        )
-
         ## SETUP MONITORS FOR POWER DENSITY AT THE BOTTOM OF THE PIXEL
 
         fdtd.adddftmonitor(
@@ -457,9 +441,9 @@ class MetalensCis:
 # These classes help to define custom visualizers during optimization.
 #
 # For this example, we will plot the usual FoM and gradient evolution, geometry evolution, field intensity distribution at the pixel,
-# as well as ratios of each quadrant's transmission ratio to the total transmission (ignoring any reflected power). These visualizers enables you
-# to see how the optimization is progressing in terms of key optimization and device metrics. To handle the different configurations, and the
-# post-processing necessary for the quadrant ratios, custom callbacks and panels are defined.
+# as well as source-normalized transmission through each full quadrant. These visualizers show key optimization and device metrics.
+# The plotted quadrants are slightly larger than the field regions used by the FoM.
+# Custom callbacks and panels handle the different configurations and quadrant transmissions.
 #
 #
 # The first class defines a custom panel that loads a specific configuration before rendering, building on top of a default monitor panel.
@@ -504,16 +488,15 @@ class ConfigMonitorPanel(MonitorPanel):
 # -
 
 # + [markdown]
-# This class defines a custom callback that collects the transmission
-# ratios for each quadrant at each iteration and stores them as a
-# dictionary for visualization.
+# This class collects source-normalized transmission for each quadrant
+# at each iteration and stores it in a dictionary for visualization.
 # -
 
 
 # +
 @dataclass
-class PQRatioCollectorCallback(BaseCallback):
-    """Compute and store P_Qx/P_Norm transmission ratios for every quadrant at each iteration using monitors in simulation.
+class QuadrantTransmissionCollectorCallback(BaseCallback):
+    """Collect downward-positive, source-normalized quadrant transmissions.
 
     Each config entry is a dict with keys ``'name'`` (str) and
     ``'config_key'`` (ProjectConfig). ``history[name]`` is a list of
@@ -521,13 +504,11 @@ class PQRatioCollectorCallback(BaseCallback):
     """
 
     configs: list  # list of {"name": str, "config_key": Any}
-    norm_monitor: str
     quadrant_monitors: tuple
     history: Dict[str, list] = field(default_factory=dict, init=False)  # History is plotted each iteration in panels
 
     def __post_init__(self) -> None:
-        """Initialize per-configuration ratio history storage."""
-        # The history is a dict with different config names as keys. The value is a list of np.arrays that contains ratios for each quadrant.
+        """Initialize per-configuration transmission history."""
         self.history = {cfg["name"]: [] for cfg in self.configs}
 
     def on_iteration_end(
@@ -539,72 +520,63 @@ class PQRatioCollectorCallback(BaseCallback):
         gradient: Optional[np.ndarray] = None,
         **kwargs,
     ) -> None:
-        """Override ``on_iteration_end`` from parent class to collect quadrant ratios.
-
-        Fetch transmission ratios for all configs and quadrants. If the fetch fails, fills with NaN.
-        """
+        """Collect quadrant transmissions for all configurations."""
         fdtd_session = project.fdtd_session
-
         for cfg in self.configs:
             try:
                 project.load_forward_results(config_key=cfg["config_key"])
-                ratios = self._compute_ratios(fdtd_session)
+                transmissions = self._compute_transmissions(fdtd_session)
             except Exception:
-                ratios = np.full(len(self.quadrant_monitors), float("nan"))
-            self.history[cfg["name"]].append(ratios)
+                transmissions = np.full(len(self.quadrant_monitors), float("nan"))
+            self.history[cfg["name"]].append(transmissions)
 
         fdtd_session.invalidate_loaded_state()
 
-    def _compute_ratios(self, fdtd_session) -> np.ndarray:
-        """Return array of shape ``(num_quadrants,)`` with ``Qx/Norm`` ratios.
+    def _compute_transmissions(self, fdtd_session) -> np.ndarray:
+        """Return downward-positive, source-normalized quadrant transmissions.
 
-        If something goes wrong, return nan.
+        Return NaNs for all quadrants if a monitor cannot be read.
         """
-        n_q = len(self.quadrant_monitors)
+        n_quadrants = len(self.quadrant_monitors)
         try:
-            # Use the transmission Lumerical script function to get the power for each quadrant and normalize
             fdtd = fdtd_session.fdtd
-            T_norm = float(fdtd.transmission(self.norm_monitor))
-            ratios = np.full(n_q, float("nan"))
-            for i, q_mon in enumerate(self.quadrant_monitors):
-                ratios[i] = float(fdtd.transmission(q_mon)) / T_norm
-            return ratios
+            return np.array([-float(fdtd.transmission(monitor)) for monitor in self.quadrant_monitors])
         except Exception:
-            return np.full(n_q, float("nan"))
+            return np.full(n_quadrants, float("nan"))
 
 
 # -
 
 # + [markdown]
-# This class defines another custom panel that uses results from the collector to plot the transmission ratios for each quadrant.
+# This panel plots the collected transmission for each quadrant.
 # -
 
 
 # +
 @dataclass
-class PQRatioPanel(Panel):
+class QuadrantTransmissionPanel(Panel):
     """
-    Panel that plots P_Qx/P_Norm for all four quadrants of one config.
+    Panel that plots source-normalized transmission for all quadrants of one config.
 
     Relies on the callback collector to collect the data first.
     """
 
     # kw_only=True lets these required fields follow Panel's optional title field.
-    collector: PQRatioCollectorCallback = field(kw_only=True)
+    collector: QuadrantTransmissionCollectorCallback = field(kw_only=True)
     config_name: str = field(kw_only=True)
     line_styles: list = field(kw_only=True)
     title: str = field(kw_only=True)
     ylabel: str = field(kw_only=True)
 
     def setup(self, ax, fig, project) -> None:
-        """Initialize labels, title, and grid for the ratio panel."""
+        """Initialize labels, title, and grid for the transmission panel."""
         ax.set_title(self.title)
         ax.set_xlabel("Iteration")
         ax.set_ylabel(self.ylabel)
         ax.grid(True, alpha=0.3)
 
     def update(self, ax, fig, project, state: PanelState) -> None:
-        """Render the latest per-iteration quadrant ratios for one config."""
+        """Render the latest per-iteration quadrant transmissions for one config."""
         raw = self.collector.history.get(self.config_name, [])
         if not raw:
             ax.clear()
@@ -793,51 +765,49 @@ config_green = lmpt.ProjectConfig(configurator=meta_sim.green1_configurator, fil
 config_blue = lmpt.ProjectConfig(configurator=meta_sim.blue_configurator, filename_suffix="blue")
 # -
 # + [markdown]
-# Then, define the field results for each wavelength. Normalize the intensity of each region by the total intensity falling on the entire area.
-# Also define the cross-talk terms to help set up the FoM such that cross talk is minimized.
+# Define source-normalized transmission results for the target and cross-talk regions
+# at each wavelength. Transmission uses the positive z normal, so the objective
+# reverses its sign for the backward-propagating source.
 # -
 
 # +
-intensity_red = lmpt.FieldResults(monitor_name="fom_red", metric="intensity", wavelengths=red_wavelength, config=config_red)
-intensity_red_cross_green1 = lmpt.FieldResults(monitor_name="fom_green1", metric="intensity", wavelengths=red_wavelength, config=config_red)
-intensity_red_cross_green2 = lmpt.FieldResults(monitor_name="fom_green2", metric="intensity", wavelengths=red_wavelength, config=config_red)
-intensity_red_cross_blue = lmpt.FieldResults(monitor_name="fom_blue", metric="intensity", wavelengths=red_wavelength, config=config_red)
-red_norm = lmpt.FieldResults(monitor_name="fom_norm", metric="intensity", wavelengths=red_wavelength, config=config_red)
+transmission_red = lmpt.FieldResults(monitor_name="fom_red", metric="transmission", wavelengths=red_wavelength, config=config_red)
+transmission_red_cross_green1 = lmpt.FieldResults(monitor_name="fom_green1", metric="transmission", wavelengths=red_wavelength, config=config_red)
+transmission_red_cross_green2 = lmpt.FieldResults(monitor_name="fom_green2", metric="transmission", wavelengths=red_wavelength, config=config_red)
+transmission_red_cross_blue = lmpt.FieldResults(monitor_name="fom_blue", metric="transmission", wavelengths=red_wavelength, config=config_red)
 
-intensity_green1 = lmpt.FieldResults(monitor_name="fom_green1", metric="intensity", wavelengths=green_wavelength, config=config_green)
-intensity_green2 = lmpt.FieldResults(monitor_name="fom_green2", metric="intensity", wavelengths=green_wavelength, config=config_green)
-intensity_green_cross_red = lmpt.FieldResults(monitor_name="fom_red", metric="intensity", wavelengths=green_wavelength, config=config_green)
-intensity_green_cross_blue = lmpt.FieldResults(monitor_name="fom_blue", metric="intensity", wavelengths=green_wavelength, config=config_green)
-green_norm = lmpt.FieldResults(monitor_name="fom_norm", metric="intensity", wavelengths=green_wavelength, config=config_green)
+transmission_green1 = lmpt.FieldResults(monitor_name="fom_green1", metric="transmission", wavelengths=green_wavelength, config=config_green)
+transmission_green2 = lmpt.FieldResults(monitor_name="fom_green2", metric="transmission", wavelengths=green_wavelength, config=config_green)
+transmission_green_cross_red = lmpt.FieldResults(monitor_name="fom_red", metric="transmission", wavelengths=green_wavelength, config=config_green)
+transmission_green_cross_blue = lmpt.FieldResults(monitor_name="fom_blue", metric="transmission", wavelengths=green_wavelength, config=config_green)
 
-intensity_blue = lmpt.FieldResults(monitor_name="fom_blue", metric="intensity", wavelengths=blue_wavelength, config=config_blue)
-intensity_blue_cross_red = lmpt.FieldResults(monitor_name="fom_red", metric="intensity", wavelengths=blue_wavelength, config=config_blue)
-intensity_blue_cross_green1 = lmpt.FieldResults(monitor_name="fom_green1", metric="intensity", wavelengths=blue_wavelength, config=config_blue)
-intensity_blue_cross_green2 = lmpt.FieldResults(monitor_name="fom_green2", metric="intensity", wavelengths=blue_wavelength, config=config_blue)
-blue_norm = lmpt.FieldResults(monitor_name="fom_norm", metric="intensity", wavelengths=blue_wavelength, config=config_blue)
+transmission_blue = lmpt.FieldResults(monitor_name="fom_blue", metric="transmission", wavelengths=blue_wavelength, config=config_blue)
+transmission_blue_cross_red = lmpt.FieldResults(monitor_name="fom_red", metric="transmission", wavelengths=blue_wavelength, config=config_blue)
+transmission_blue_cross_green1 = lmpt.FieldResults(monitor_name="fom_green1", metric="transmission", wavelengths=blue_wavelength, config=config_blue)
+transmission_blue_cross_green2 = lmpt.FieldResults(monitor_name="fom_green2", metric="transmission", wavelengths=blue_wavelength, config=config_blue)
 # -
 
 # + [markdown]
 # Define the figure of merit custom function next.
-# Each of the area is represented by
-# $\frac{I}{1 + \text{softmax}\!\left(\sum_j I_{\text{crosstalk},j}\right)}$,
-# where $I$ is the normalized intensity and the sum runs over all crosstalk channels.
+# Each channel is scored by its downward transmission divided by one plus the
+# soft maximum of its cross-talk transmissions. The two green channels retain
+# a factor of two. A soft minimum balances the four channel scores.
+# Unlike pixel-normalized intensity ratios, this objective penalizes lost throughput.
 # -
 
 
 # +
-def fom_softmin_ratios(x):
-    """Compute the FoM as the soft minimum of cross-talk-penalized intensity ratios.
+def fom_softmin_transmissions(x):
+    """Compute the soft minimum of cross-talk-penalized transmissions.
 
-    Each color channel's contribution is the channel intensity normalized by
-    the total pixel power, divided by one plus the soft maximum of all
-    cross-talk intensities (also normalized). The overall FoM is the soft
-    minimum of these four per-channel values (red, green1, green2, blue).
+    Signed positive-z transmissions are negated for the backward source.
+    Each channel score is its downward transmission divided by one plus the
+    soft maximum of its cross-talk transmissions; green scores are doubled.
 
     Parameters
     ----------
     x : tuple
-        Fifteen scalar intensity values in the order expected by :data:`fom`.
+        Twelve signed transmission values in the order expected by :data:`fom`.
 
     Returns
     -------
@@ -845,34 +815,31 @@ def fom_softmin_ratios(x):
         Scalar figure of merit.
     """
     (
-        intensity_red,
-        intensity_green1,
-        intensity_green2,
-        intensity_blue,
-        intensity_red_cross_green1,
-        intensity_red_cross_green2,
-        intensity_red_cross_blue,
-        intensity_green_cross_red,
-        intensity_green_cross_blue,
-        intensity_blue_cross_red,
-        intensity_blue_cross_green1,
-        intensity_blue_cross_green2,
-        red_norm,
-        green_norm,
-        blue_norm,
-    ) = x
+        transmission_red,
+        transmission_green1,
+        transmission_green2,
+        transmission_blue,
+        transmission_red_cross_green1,
+        transmission_red_cross_green2,
+        transmission_red_cross_blue,
+        transmission_green_cross_red,
+        transmission_green_cross_blue,
+        transmission_blue_cross_red,
+        transmission_blue_cross_green1,
+        transmission_blue_cross_green2,
+    ) = (-value for value in x)
 
-    red_fom = (intensity_red / red_norm) / (
-        1.0 + softmax(anp.array([intensity_red_cross_green1, intensity_red_cross_green2, intensity_red_cross_blue]), beta=10.0, axis=0) / red_norm
+    red_fom = transmission_red / (
+        1.0 + softmax(anp.array([transmission_red_cross_green1, transmission_red_cross_green2, transmission_red_cross_blue]), beta=10.0, axis=0)
     )
-    green1_fom = (2.0 * intensity_green1 / green_norm) / (
-        1.0 + softmax(anp.array([intensity_green_cross_red, intensity_green2, intensity_green_cross_blue]), beta=10.0, axis=0) / green_norm
+    green1_fom = (2.0 * transmission_green1) / (
+        1.0 + softmax(anp.array([transmission_green_cross_red, transmission_green2, transmission_green_cross_blue]), beta=10.0, axis=0)
     )
-    green2_fom = (2.0 * intensity_green2 / green_norm) / (
-        1.0 + softmax(anp.array([intensity_green_cross_red, intensity_green1, intensity_green_cross_blue]), beta=10.0, axis=0) / green_norm
+    green2_fom = (2.0 * transmission_green2) / (
+        1.0 + softmax(anp.array([transmission_green_cross_red, transmission_green1, transmission_green_cross_blue]), beta=10.0, axis=0)
     )
-    blue_fom = (intensity_blue / blue_norm) / (
-        1.0 + softmax(anp.array([intensity_blue_cross_green1, intensity_blue_cross_green2, intensity_blue_cross_red]), beta=10.0, axis=0) / blue_norm
+    blue_fom = transmission_blue / (
+        1.0 + softmax(anp.array([transmission_blue_cross_green1, transmission_blue_cross_green2, transmission_blue_cross_red]), beta=10.0, axis=0)
     )
 
     return softmin(anp.array([red_fom, green1_fom, green2_fom, blue_fom]), beta=10.0, axis=0)
@@ -886,23 +853,20 @@ def fom_softmin_ratios(x):
 # +
 fom = lmpt.Fom(
     [
-        intensity_red,
-        intensity_green1,
-        intensity_green2,
-        intensity_blue,
-        intensity_red_cross_green1,
-        intensity_red_cross_green2,
-        intensity_red_cross_blue,
-        intensity_green_cross_red,
-        intensity_green_cross_blue,
-        intensity_blue_cross_red,
-        intensity_blue_cross_green1,
-        intensity_blue_cross_green2,
-        red_norm,
-        green_norm,
-        blue_norm,
+        transmission_red,
+        transmission_green1,
+        transmission_green2,
+        transmission_blue,
+        transmission_red_cross_green1,
+        transmission_red_cross_green2,
+        transmission_red_cross_blue,
+        transmission_green_cross_red,
+        transmission_green_cross_blue,
+        transmission_blue_cross_red,
+        transmission_blue_cross_green1,
+        transmission_blue_cross_green2,
     ],
-    fct=fom_softmin_ratios,
+    fct=fom_softmin_transmissions,
 )
 # -
 
@@ -996,21 +960,17 @@ field_visualizer = lmpt.GraphicalVisualizer(
 # -
 
 # + [markdown]
-# Visualizer 4: contains the ratio of power in each quadrant in the pixel for each incident wavelength.
-# This requires first initializing the custom callback defined earlier to collect the data each iteration and pre-process them.
+# Visualizer 4: source-normalized transmission through each full quadrant.
+# These full-quadrant monitors cover a larger area than the inset FoM field regions.
 # -
 # +
-# First create the callback class, which has a method to collect the transmission each iteration and store them.
-# This callback collects from each of the three configurations and
-# monitors for the four quadrants, then calculates the ratio of each
-# quadrant to the total power in the pixel.
-pq_ratio_collector = PQRatioCollectorCallback(
+# Collect downward-positive transmission for the four quadrants in each configuration.
+quadrant_transmission_collector = QuadrantTransmissionCollectorCallback(
     configs=[
         {"name": "red (650 nm)", "config_key": config_red},
         {"name": "green (520 nm)", "config_key": config_green},
         {"name": "blue (450 nm)", "config_key": config_blue},
     ],
-    norm_monitor="P_norm",
     quadrant_monitors=("P_Q1", "P_Q2", "P_Q3", "P_Q4"),
 )
 
@@ -1022,34 +982,34 @@ _quadrant_styles = [
     {"color": "tab:green", "linestyle": ":", "marker": "D", "label": "Green quadrant 2"},
 ]
 
-# Plot the ratio of power in each quadrant for each configuration.
-pq_ratio_visualizer = lmpt.GraphicalVisualizer(
+# Plot source-normalized quadrant power for each configuration.
+quadrant_transmission_visualizer = lmpt.GraphicalVisualizer(
     panels=[
-        PQRatioPanel(
-            collector=pq_ratio_collector,
+        QuadrantTransmissionPanel(
+            collector=quadrant_transmission_collector,
             config_name="red (650 nm)",
             line_styles=_quadrant_styles,
             title="Transmission - Red light (650 nm)",
-            ylabel="P_Qx / P_Norm",
+            ylabel="P_quadrant / P_source",
         ),
-        PQRatioPanel(
-            collector=pq_ratio_collector,
+        QuadrantTransmissionPanel(
+            collector=quadrant_transmission_collector,
             config_name="green (520 nm)",
             line_styles=_quadrant_styles,
             title="Transmission - Green light (520 nm)",
-            ylabel="P_Qx / P_Norm",
+            ylabel="P_quadrant / P_source",
         ),
-        PQRatioPanel(
-            collector=pq_ratio_collector,
+        QuadrantTransmissionPanel(
+            collector=quadrant_transmission_collector,
             config_name="blue (450 nm)",
             line_styles=_quadrant_styles,
             title="Transmission - Blue light (450 nm)",
-            ylabel="P_Qx / P_Norm",
+            ylabel="P_quadrant / P_source",
         ),
     ],
     figsize=(15, 5),
     layout=(1, 3),
-    filename_prefix="pq_ratio_configs",
+    filename_prefix="quadrant_transmission_configs",
 )
 # -
 
@@ -1059,11 +1019,11 @@ pq_ratio_visualizer = lmpt.GraphicalVisualizer(
 
 # +
 callbacks = [
-    pq_ratio_collector,
+    quadrant_transmission_collector,
     fom_and_gradient_visualizer,
     field_visualizer,
     geometry_visualizer,
-    pq_ratio_visualizer,
+    quadrant_transmission_visualizer,
 ]
 # -
 

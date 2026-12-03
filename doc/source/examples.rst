@@ -96,6 +96,14 @@ These examples focuses on the use of the ``lumopt2`` module for photonic inverse
 
       This example demonstrates the use of ``lumopt2`` for the shape optimization of a Y-branch, utilizing the gds of an existing y-branch.
 
+.. grid:: 2 2 3 3
+
+   .. grid-item-card:: Metalens with far-field FoM
+      :link: examples/lumopt2/metalens_farfield/pylumerical_farfield_metalens_cis
+      :link-type: doc
+
+      This example demonstrates the use of ``lumopt2`` for the inverse design of a metalens with a far-field figure of merit.
+
 .. toctree::
    :hidden:
    :caption: Simulation automation
@@ -115,3 +123,4 @@ These examples focuses on the use of the ``lumopt2`` module for photonic inverse
    examples/lumopt2/y_branch/pylumerical_y_branch
    examples/lumopt2/color_router/color_router_pylumerical
    examples/lumopt2/y_branch_shape_optimization/pylumerical_y_branch_shape
+   examples/lumopt2/metalens_farfield/pylumerical_farfield_metalens_cis

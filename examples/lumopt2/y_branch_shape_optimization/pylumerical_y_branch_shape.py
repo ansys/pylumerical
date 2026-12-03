@@ -16,6 +16,7 @@
 #
 # Prerequisites:
 # - Valid Lumerical FDTD license with Lumerical 2027 R1 release or newer.
+# - Download the attachment, extract, and place in the same folder as the script.
 
 # <img src="images/cover_image.png" width="75%">
 

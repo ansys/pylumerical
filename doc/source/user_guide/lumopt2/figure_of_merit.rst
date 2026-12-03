@@ -47,6 +47,10 @@ The :py:class:`~lumopt2.fom.simulation_results.FieldResults` class extracts resu
 - ``intensity``: The sum of :math:`|E|^2` over all spatial points in the field region. This metric is typically used to focus light into a target region.
 - ``transmission``: The net power flowing through the field region, normalized by the source power. This metric requires a 2D monitor. The sign is with positive for power flowing in towards the monitor normal, and negative for power flowing opposite to the monitor normal.
 
+.. note::
+
+   Ensure the field region object extents are at least one grid cell away from any PML boundaries to ensure accurate adjoint gradient calculations.
+
 To define a field result object, you need to specify the name of the field region object, the metric to extract, and the wavelength to evaluate the results at.
 
 .. code:: python

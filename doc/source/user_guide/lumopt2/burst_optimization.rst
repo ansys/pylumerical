@@ -21,7 +21,7 @@ Setting up your optimization
 When you run ``lumopt2`` on Ansys Cloud Burst Compute™, the script runs locally, but the :py:class:`~lumopt2.core.optimization.Optimization` object is uploaded and executed on the cloud.
 For this reason, several restrictions apply to the optimization scripts. To successfully run an optimization using Ansys Cloud Burst Compute™, write your ``lumopt2`` script following these guidelines.
 
-1. Only import from ``lumopt2``, ``numpy``, ``autograd``, ``scipy``, and ``math``. Imports from other modules are unsupported, even if they are unused for the cloud execution.
+1. Only import from ``lumopt2``, ``numpy``, ``autograd``, ``scipy``, ``math``, and local helper scripts, aliases are supported. Local helper scripts have the same restrictions as the main script. Imports from other modules are unsupported, even if they are unused for the cloud execution.
 2. Have the :py:class:`~lumopt2.core.optimization.Optimization` object at the top level and write the script without ``Optimization.run()``. Runner settings are ignored.
 3. Figure of merit definition must use a custom figure of merit function. To use a built-in figure of merit function, wrap it inside a custom function.
 
@@ -42,14 +42,16 @@ For functions needed during the optimization, including the parametrization func
 
 1. The function must not be a lambda function.
 2. The function must not rely on any external files, as only a ``.fsp`` or ``.lsf`` file passed into the :py:class:`~lumopt2.core.project.Project` in the ``setup`` field, or ``.lsf`` files passed through the project configuration, are uploaded during the submission.
-3. For global variables to be accessible, they can only be of certain types: ``int``, ``float``, ``complex``, ``bool``, ``str``, and ``None``, as well as ``lists``, ``tuples``, ``dicts`` and NumPy arrays that contains strings, numbers, booleans, and ``None``. Other global variables are dropped and a warning is shown.
+3. For global variables to be accessible, they can only be of certain types: ``int``, ``float``, ``complex``, ``bool``, ``str``, and ``None``, as well as ``lists``, ``tuples``, ``dicts`` and nested elements thereof. NumPy arrays that contains strings, numbers, booleans, and ``None`` are also supported. Other global variables are dropped and a warning is shown.
 4. All auxiliary functions must be defined within the function scope.
 5. Import statements or built-in functions that interact with the file system or execute code, such as ``open``, ``eval``, and ``exec``, are not allowed.
 
-For a custom figure of merit function, the following additional restrictions apply:
+.. note::
 
-1. The function must not contain references to **any** global variables.
-2. The function can only use methods and classes from the following modules in addition to built-in types and methods: ``lumopt2``, ``np`` for ``numpy``, and ``anp`` for ``autograd.numpy``.
+    As running ``lumopt2`` on Ansys Cloud Burst Compute™ is an initial release, when using a custom figure of merit function, the following additional restrictions apply:
+
+    1. The function must not contain references to **any** global variables.
+    2. The function can only use methods and classes from the following modules in addition to built-in types and methods: ``lumopt2``, ``np`` for ``numpy``, and ``anp`` for ``autograd.numpy``.
 
 .. tip::
 

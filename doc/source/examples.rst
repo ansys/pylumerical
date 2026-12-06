@@ -104,6 +104,12 @@ These examples focuses on the use of the ``lumopt2`` module for photonic inverse
 
       This example demonstrates the use of ``lumopt2`` for the inverse design of a metalens with a far-field figure of merit.
 
+   .. grid-item-card:: Y-branch on Ansys Cloud Burst Compute™
+      :link: examples/lumopt2/y_branch_burst/pylumerical_y_branch_burst
+      :link-type: doc
+
+      This example uses ``lumopt2`` for the inverse design of a Y-branch, running on Ansys Cloud Burst Compute™.
+
 .. toctree::
    :hidden:
    :caption: Simulation automation
@@ -124,3 +130,4 @@ These examples focuses on the use of the ``lumopt2`` module for photonic inverse
    examples/lumopt2/color_router/color_router_pylumerical
    examples/lumopt2/y_branch_shape_optimization/pylumerical_y_branch_shape
    examples/lumopt2/metalens_farfield/pylumerical_farfield_metalens_cis
+   examples/lumopt2/y_branch_burst/pylumerical_y_branch_burst

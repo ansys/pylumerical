@@ -27,6 +27,16 @@ Minimum distance constraints
 
 The :py:class:`~lumopt2.constraints.manufacturing.MinDistanceConstraint` enforces a minimum distance between two edges. This effectively enforces minimum spacing or minimum width of materials.
 
+Minimum spacing and distance - basic usage
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The minimum spacing constraint checks for the distance between two features in the layout. This rule passes if the distance between two edges is greater than or equal to the specified minimum distance.
+
+.. image:: ../../_static/images/lumopt2_min_spacing.png
+   :alt: Minimum spacing constraint diagram
+   :align: center
+   :width: 30%
+
 To define a minimum spacing constraint, use ``outward`` for the ``direction`` argument.
 
 .. code-block:: python
@@ -35,6 +45,13 @@ To define a minimum spacing constraint, use ``outward`` for the ``direction`` ar
         min_distance_nm=100.0,
         direction="outward",
     )
+
+The minimum width constraint checks for the width of a feature in the layout. This rule passes if the width of the feature is greater than or equal to the specified minimum distance.
+
+.. image:: ../../_static/images/lumopt2_min_width.png
+   :alt: Minimum width constraint diagram
+   :align: center
+   :width: 30%
 
 To define a minimum width constraint, use ``inward`` for the ``direction`` argument.
 
@@ -45,14 +62,32 @@ To define a minimum width constraint, use ``inward`` for the ``direction`` argum
         direction="inward",
     )
 
-The minimum distance constraint checks for width or spacing via an extruded rectangle from a given edge, plus an additional quarter disc on either side of the rectangle, as seen in the diagram below.
+Minimum spacing and distance - how it works
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The minimum distance and width constraints have several components that work together to enforce the rule. This section describes each component in a step by step manner.
+
+At a basic level, the minimum spacing and distance constraints are checked by extruding a rectangle from each edge of feature polygons.
+In the diagram below, the extruded rectangle for a minimum spacing check for the edge in blue is shown, the red area represents a violation of the rule being detected.
+
+.. image:: ../../_static/images/lumopt2_min_spacing_rect_only.png
+   :alt: Minimum distance constraint diagram
+   :align: center
+   :width: 30%
+
+In addition to the extruded rectangle, a quarter disc is also added at the corners to detect spacing violations of nearby features.
+
+All areas that overlaps with the rectangle or the quarter disc are considered violations of the rule, except for areas that are ignored due to the ``ignore_angle_deg`` setting.
+In the quarter disc extension region, all angles at or above the ``ignore_angle_deg`` argument are ignored for the check. The default value is 90 degrees, which ignores all perpendicular intersections.
+
+The diagram below illustrates the extruded rectangle and the quarter disc extension region for the same edge as above. The red region indicates the violation area, including those from the left quarter disc. The green region represents the area that are considered a violation unless the angle theta exceeds the ``ignore_angle_deg`` threshold.
 
 .. image:: ../../_static/images/lumopt2_distance_constraint.png
    :alt: Minimum distance constraint diagram
    :align: center
    :width: 40%
 
-In the quarter disc extension region, all angles at or above the ``ignore_angle_deg`` argument are ignored for the check. The default value is 90 degrees, which ignores all square facets.
+To set the ``ignore_angle_deg`` argument, provide it as a keyword argument when creating the constraint.
 
 .. code-block:: python
 

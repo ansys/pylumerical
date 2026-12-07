@@ -42,7 +42,7 @@ Base simulation
 ---------------
 
 The base simulation setup involves defining the simulation region, sources, and monitors, similar to parametric optimization in :doc:`parametric L-bend example <getting_started_l_bend>` and :doc:`3x3 metalens example <getting_started_simple_metalens>`.
-The main difference is in the geometry definition, which requires a Layer Builder object preconfigured with the initial layout from the GDS file and process layer definitions from the process LBR file.
+The main difference is in the geometry definition, which requires a Layer Builder object pre-configured with the initial layout from the GDS file and process layer definitions from the process LBR file.
 
 .. literalinclude:: ../../_static/simulation_examples/lumopt2_lbend_shape/l_bend_shape_opt.py
     :language: python

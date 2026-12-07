@@ -60,3 +60,5 @@ nanohole[s]
 Spyder
 manufacturab(le|ility)
 [Rr]esampl(ing|e)
+Booleans
+farfield

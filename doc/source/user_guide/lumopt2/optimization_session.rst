@@ -265,7 +265,7 @@ Optimizer
 
 The optimizer defines the optimization algorithm for solving the inverse design problem.
 
-Scipy optimizer
+SciPy optimizer
 ~~~~~~~~~~~~~~~
 
 In ``lumopt2``, you can define a scipy optimizer using the built-in :py:class:`~lumopt2.optimizer.scipy_optimizer.ScipyOptimizer` class.

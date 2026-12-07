@@ -296,7 +296,8 @@ Shape optimization in ``lumopt2`` directly optimizes an input layout geometry, r
 This optimization method directly moves vertices of the layout geometry, adhering to set design rules to ensure manufacturability.
 
 There are two ways of setting up shape optimization, depending on the degree of control you want over optimization settings.
-The full setup method provides all the available settings, and a simplified setup function sets up the optimization with many settings set to default values.
+The full setup method follows a similar procedure as the parametric setup and provides access to all the available settings.
+On the other hand, the simplified setup function assumes typical values for most settings and so it requires less user configuration.
 
 Full setup
 ~~~~~~~~~~
@@ -313,19 +314,20 @@ The full setup procedure uses the :py:class:`~lumopt2.parametrization.layout_sha
       resample_edge_length=30e-9,  # coarse: suppress sub-grid notches at split tip
    )
 
-This class defines the layer to optimize, along with how the vertices move including direction via ``vertex_freedom`` and the bounds for this movement. Design rules are included as constraints to the optimization session.
+This class defines the layer to optimize, along with how the vertices move including direction using the ``vertex_freedom`` argument, and the bounds for this movement. Design rules are included as constraints to the optimization session.
 
 By default, all vertices strictly within the optimization region is movable.
-However, you can further specify which vertices to move via ``movable_region``, which uses a box to define movable vertices, or ``movable_winding`` which allows you to select holes within a structure.
+However, you can further specify which vertices to move via the ``movable_region`` box. In addition, ``movable_winding`` allows you to select holes within a structure.
 
-Since shape optimization directly manipulates the vertices, the sampling of the input geometry affects optimization results. Therefore, an option to explicitly apply a target resampling length is available via ``resample_edge_length``.
-Typically, adjusting this value to around a single FDTD mesh spacing helps to avoid small edge artifacts that are hard to manufacture, while maintaining enough freedom for the device to effectively optimize.
+Since shape optimization directly manipulates the vertices, the sampling of the input geometry affects optimization results. Therefore, an option to apply a target resampling length is available via ``resample_edge_length``.
+Setting this value to about one FDTD mesh spacing usually prevents small edge artifacts that are hard to manufacture, while leaving the device enough freedom to optimize effectively.
 
 To account for symmetrical structures, the :py:class:`~lumopt2.parametrization.layout_shape.LayoutShape` class by default automatically detects `symmetrical boundary conditions <https://optics.ansys.com/hc/en-us/articles/360034382694-Symmetric-and-anti-symmetric-BCs-in-FDTD-and-MODE>`__ set in FDTD, and ensures that both sides of the symmetry plane are updated consistently.
 In the case where you wish to set your own symmetry that is separate from FDTD boundary conditions, you can do so using the ``mirror_plane`` argument.
 
-In the full setup procedure, the parametrization object here is passed into the project in the same way as parametric optimizations. For further information on how to use constraints, see the :doc:`constraints <constraints>` page.
+In the full setup procedure, the parametrization object is passed into the project in the same way as parametric optimizations.
 The constraints are then defined and applied as a part of the optimization session, and the optimization proceeds in the usual manner.
+For further information on how to use constraints, see the :doc:`constraints <constraints>` page.
 
 .. note::
 
@@ -336,7 +338,7 @@ Simplified setup
 
 To set up shape optimization with a simplified procedure, you can use the :py:func:`~lumopt2.shape_optimization.optimize_shape` wrapper function.
 
-Compared to the full setup procedure, this function supports specialized shorthand objects for defining the constraints and figure of merit, and chooses many simulation defaults which should simplify the overall procedure.
+Unlike the full setup procedure, this function offers shorthand objects for defining constraints and the figure of merit, and applies many simulation defaults to streamline the process.
 
 For the figure of merit, you can use the simplified class :py:class:`~lumopt2.shape_optimization.Transmission` when using this wrapper function. This class allows you to create a transmission figure of merit by only specifying the port name.
 

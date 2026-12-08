@@ -112,7 +112,7 @@ The minimum angle constraint checks all angles in the layout, and you can set th
 Minimum area constraint
 ^^^^^^^^^^^^^^^^^^^^^^^
 
-The minimum area constraint checks the area of all polygons in the layout, and you can set the minimum allowed area using the ``min_area_um2`` argument.
+The minimum area constraint checks the area of all polygons in the layout, and you can set the minimum allowed area, in the units of micron squared, using the ``min_area_um2`` argument.
 
 .. code-block:: python
 
@@ -121,7 +121,7 @@ The minimum area constraint checks the area of all polygons in the layout, and y
 Minimum edge length constraint
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The minimum edge length constraint is an auxiliary check that helps to avoid extremely short edges that does not contribute to the optical performance, but trips the design rule checks in ``lumopt2``
+The minimum edge length constraint is a supplementary check that eliminates extremely short edges, which are unlikely to affect optical performance but cause design rule check failures.
 
 Generally, set the minimum edge length to a few GDS grid units. For example, you can set the length to 5 nm for a 1 nm grid.
 
@@ -136,7 +136,11 @@ Generally, set the minimum edge length to a few GDS grid units. For example, you
 Using constraints
 -----------------
 
-To use constraints in your optimization, first define the constraints, and then pass them as a list to the ``constraints`` argument of the optimization session, with the ``restore_constraint`` flag set to ``True``.
+To use constraints in your optimization, first define the constraints, and then pass them as a list to the ``constraints`` argument of the optimization session.
+
+.. note::
+
+    Set the ``restore_constraint`` flag set to ``True`` to get designs that satisfy the defined constraints.
 
 .. code-block:: python
 

@@ -51,7 +51,15 @@ def isolated_lumapi_state():
     fixture restores the entries and delete them again.
     """
     module_names = ("lumapi", "lumopt2", "ansys.lumerical.core.lumapi", "ansys.lumerical.core.lumopt2")
-    core_names = (*lumcore._LUMAPI_EXPORTS, "lumapi", "lumopt2", "_install_dir", "_lumapi_module", "_lumapi_unavailable_message")
+    core_names = (
+        *lumcore._LUMAPI_EXPORTS,
+        "lumapi",
+        "lumopt2",
+        "_install_dir",
+        "_lumapi_module",
+        "_lumapi_spec",
+        "_lumapi_unavailable_message",
+    )
     core_namespace = vars(lumcore)
 
     saved_modules = {name: sys.modules[name] for name in module_names if name in sys.modules}
@@ -64,6 +72,7 @@ def isolated_lumapi_state():
         core_namespace.pop(name, None)
     core_namespace["_install_dir"] = None
     core_namespace["_lumapi_module"] = None
+    core_namespace["_lumapi_spec"] = None
     core_namespace["_lumapi_unavailable_message"] = lumcore._INSTALL_NOT_FOUND_MESSAGE
     sys.meta_path[:] = [finder for finder in saved_meta_path if not isinstance(finder, lumcore._BundledLumopt2Finder)]
 

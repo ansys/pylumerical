@@ -92,12 +92,13 @@ def _default_install_locations():
     if platform.system() == "Windows":
         program_files = os.environ.get("ProgramFiles", r"C:\Program Files")
         return [[ntpath.join(program_files, "Lumerical"), ""], [ntpath.join(program_files, "ANSYS Inc"), "Lumerical"]]
-    return [
-        ["/opt/lumerical", ""],
-        ["/usr/ansys_inc", "Lumerical"],
-        ["/ansys_inc", "Lumerical"],
-        [str(Path("~/Ansys/ansys_inc").expanduser()), "Lumerical"],
-    ]
+    locations = [["/opt/lumerical", ""], ["/usr/ansys_inc", "Lumerical"], ["/ansys_inc", "Lumerical"]]
+    try:
+        locations.append([str(Path("~/Ansys/ansys_inc").expanduser()), "Lumerical"])
+    except RuntimeError:
+        # Raised when the home directory can't be determined, for example for a container user without a home.
+        pass
+    return locations
 
 
 def _release_from_path(path):
@@ -123,9 +124,11 @@ def _registry_install_dirs():
     r"""Return ``(release, installFolder)`` for each ``HKLM\SOFTWARE\ANSYS, Inc.\Lumerical[ v###]`` registry key."""
     import winreg  # Import winreg here to avoid errors on non-Windows platforms
 
+    # Lumerical is 64-bit only, so read the 64-bit registry view even from a 32-bit Python.
+    access = winreg.KEY_READ | winreg.KEY_WOW64_64KEY
     install_dirs = []
     try:
-        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, _REGISTRY_PATH) as ansys_key:
+        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, _REGISTRY_PATH, 0, access) as ansys_key:
             index = 0
             while True:
                 try:
@@ -137,9 +140,15 @@ def _registry_install_dirs():
                 if match is None:
                     continue
                 try:
-                    with winreg.OpenKey(ansys_key, subkey_name) as lumerical_key:
+                    with winreg.OpenKey(ansys_key, subkey_name, 0, access) as lumerical_key:
                         install_folder, _ = winreg.QueryValueEx(lumerical_key, "installFolder")
                 except OSError:
+                    continue
+                if not isinstance(install_folder, str):
+                    continue
+                # The Ansys installer writes the folder in double quotes.
+                install_folder = install_folder.strip().strip('"')
+                if not install_folder:
                     continue
                 # The key without a release is never removed on uninstall and names the last release installed.
                 release = int(match.group(1)) if match.group(1) else _release_from_path(install_folder)
@@ -166,11 +175,11 @@ def _default_install_dirs():
 
 def locate_lumerical_install():
     r"""
-    Locate the installation directory and interop library directory for Lumerical software.
+    Locate the Lumerical installation directory.
 
-    This function attempts to identify the most recent installation path of Lumerical
-    software and its associated Python interop library directory based on the operating
-    system and predefined directory structures.
+    This function returns the installation named by the ``LUMERICAL_HOME`` environment
+    variable, or else the newest installed release of Lumerical software that ships
+    ``api/python/lumapi.py``.
 
     Returns
     -------
@@ -180,7 +189,7 @@ def locate_lumerical_install():
     Raises
     ------
     RuntimeError
-        If the operating system is not Windows or Linux.
+        If ``LUMERICAL_HOME`` isn't set and the operating system is not Windows or Linux.
 
     Notes
     -----
@@ -202,10 +211,10 @@ def locate_lumerical_install():
         >>> import ansys.lumerical.core as lumapi
         >>> # use lumapi ...
 
-        Example 2: Set the environment variable before importing the module.
+        Example 2: Set the environment variable before using lumapi.
 
         >>> import os
-        >>> os.environ["LUMERICAL_HOME"] = r"C:\Program Files\Lumerical\v252\"
+        >>> os.environ["LUMERICAL_HOME"] = r"C:\Program Files\Lumerical\v252"
         >>> import ansys.lumerical.core as lumapi
         >>> # use lumapi ...
 

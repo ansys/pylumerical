@@ -22,6 +22,7 @@
 
 """Set up the imports for PyLumerical."""
 
+import functools
 import importlib.abc
 import importlib.util
 import os
@@ -43,14 +44,23 @@ _LUMAPI_NOT_FOUND_MESSAGE = (
     "or unset it to use the newest installed release."
 )
 
+_CHOSEN_LUMAPI_NOT_FOUND_MESSAGE = (
+    "The Lumerical installation at {install_dir}, chosen with ansys.lumerical.core.set_lumerical_install(), does not contain 'api/python/lumapi.py'."
+)
+
 _LUMAPI_EXPORTS = ("DEVICE", "FDTD", "INTERCONNECT", "MODE", "InteropPaths", "SimObject", "SimObjectId", "SimObjectResults")
 """Names from the installed ``lumapi`` module made available in the top-level namespace."""
+
+__all__ = ["autodiscovery", "set_lumerical_install", *_LUMAPI_EXPORTS]
 
 _install_dir = None
 """Installation chosen with :func:`set_lumerical_install`, or ``None`` to locate one when ``lumapi`` is first used."""
 
 _lumapi_module = None
 """The ``lumapi`` module loaded from the Lumerical installation, or ``None`` if it was not loaded."""
+
+_lumapi_spec = None
+"""Spec of the loaded ``lumapi`` module, restored after ``import lumapi`` or ``importlib.reload()`` replaces it."""
 
 _lumapi_unavailable_message = _INSTALL_NOT_FOUND_MESSAGE
 """Reason ``lumapi`` could not be loaded, used in errors raised on access to its names."""
@@ -89,22 +99,20 @@ def _load_lumapi(lumapi_path):
 
     spec = importlib.util.spec_from_file_location("lumapi", lumapi_path)
     lumapi_module = importlib.util.module_from_spec(spec)
+    # Publish the module only once it's fully executed, because ``import lumapi`` in another
+    # thread returns whatever is in sys.modules without waiting for the loading lock.
+    spec.loader.exec_module(lumapi_module)
     sys.modules["lumapi"] = lumapi_module
-    try:
-        spec.loader.exec_module(lumapi_module)
-    except BaseException:
-        sys.modules.pop("lumapi", None)
-        raise
     return lumapi_module
 
 
 def _bind_lumapi_exports(lumapi_module):
     """Expose common ``lumapi`` names in the ``ansys.lumerical.core`` namespace."""
     global _lumapi_module
-    _lumapi_module = lumapi_module
     for name in _LUMAPI_EXPORTS:
         if hasattr(lumapi_module, name):
             globals()[name] = getattr(lumapi_module, name)
+    _lumapi_module = lumapi_module
 
 
 def _warn_lumapi_unavailable(message):
@@ -113,7 +121,11 @@ def _warn_lumapi_unavailable(message):
     _lumapi_unavailable_message = message
     # ``from ansys.lumerical.core import FDTD`` replaces the AttributeError raised by
     # __getattr__ with a generic ImportError, so the warning is the only place the reason shows.
-    warnings.warn(message, stacklevel=4)
+    if sys.version_info >= (3, 12):
+        # Point at the user's code past the frames of this package, wherever lumapi is first used.
+        warnings.warn(message, stacklevel=2, skip_file_prefixes=(str(Path(__file__).parent),))
+    else:
+        warnings.warn(message, stacklevel=4)
 
 
 def _guard_install_path_setter(lumapi_module, install_dir):
@@ -127,6 +139,7 @@ def _guard_install_path_setter(lumapi_module, install_dir):
     if original_setter is None:
         return
 
+    @functools.wraps(original_setter)
     def setLumericalInstallPath(cls, lumerical_path):  # noqa: N802
         if _normalize_path(lumerical_path) != _normalize_path(install_dir):
             raise RuntimeError(
@@ -135,7 +148,7 @@ def _guard_install_path_setter(lumapi_module, install_dir):
                 "ansys.lumerical.core.set_lumerical_install() before using lumapi, or set the LUMERICAL_HOME "
                 "environment variable."
             )
-        original_setter(lumerical_path)
+        original_setter.__func__(cls, lumerical_path)
 
     interop_paths.setLumericalInstallPath = classmethod(setLumericalInstallPath)
 
@@ -177,7 +190,7 @@ def set_lumerical_install(install_dir):
                 f"PyLumerical already loaded lumapi from {_lumapi_module.__file__}. To use the Lumerical installation "
                 f"at {install_dir}, start a new Python session and call set_lumerical_install() before using lumapi."
             )
-        _install_dir = str(install_dir)
+        _install_dir = str(Path(install_dir).resolve())
 
 
 def _ensure_lumapi_loaded():
@@ -189,18 +202,28 @@ def _ensure_lumapi_loaded():
         The loaded ``lumapi`` module, or ``None`` if no installation with ``lumapi.py`` was found.
         A failed attempt isn't cached, so a later call can succeed after the installation is chosen.
     """
+    global _lumapi_spec
     with _lumapi_lock:
         if _lumapi_module is not None:
             return _lumapi_module
 
-        install_dir = _install_dir if _install_dir is not None else autodiscovery.locate_lumerical_install()
+        if _install_dir is not None:
+            install_dir = _install_dir
+            lumapi_not_found_message = _CHOSEN_LUMAPI_NOT_FOUND_MESSAGE
+        else:
+            try:
+                install_dir = autodiscovery.locate_lumerical_install()
+            except RuntimeError as exc:
+                _warn_lumapi_unavailable(f"{exc} {_INSTALL_NOT_FOUND_MESSAGE}")
+                return None
+            lumapi_not_found_message = _LUMAPI_NOT_FOUND_MESSAGE
         if install_dir is None:
             _warn_lumapi_unavailable(_INSTALL_NOT_FOUND_MESSAGE)
             return None
 
         lumapi_path = autodiscovery.get_lumapi_path(install_dir)
         if lumapi_path is None:
-            _warn_lumapi_unavailable(_LUMAPI_NOT_FOUND_MESSAGE.format(install_dir=install_dir))
+            _warn_lumapi_unavailable(lumapi_not_found_message.format(install_dir=install_dir))
             return None
 
         bundled_lumopt2_package_dir = _get_bundled_lumopt2_package_dir(install_dir)
@@ -209,10 +232,11 @@ def _ensure_lumapi_loaded():
 
         lumapi_module = _load_lumapi(lumapi_path)
         _guard_install_path_setter(lumapi_module, install_dir)
-        _bind_lumapi_exports(lumapi_module)
-
         if bundled_lumopt2_package_dir is not None:
             _install_bundled_lumopt2_finder(bundled_lumopt2_package_dir)
+        _lumapi_spec = lumapi_module.__spec__
+        # Bind last: once _lumapi_module is set, other threads treat loading as finished.
+        _bind_lumapi_exports(lumapi_module)
         return lumapi_module
 
 
@@ -320,7 +344,7 @@ class _LumapiFinder(importlib.abc.MetaPathFinder, importlib.abc.Loader):
         """Return a spec for ``lumapi``, and the bundled ``lumopt2`` spec once ``lumapi`` is loaded."""
         if fullname == "lumapi":
             return importlib.util.spec_from_loader(fullname, self)
-        if fullname == "lumopt2" and _lumapi_module is None and _ensure_lumapi_loaded() is not None:
+        if fullname == "lumopt2" and _ensure_lumapi_loaded() is not None:
             for finder in sys.meta_path:
                 if isinstance(finder, _BundledLumopt2Finder):
                     return finder.find_spec(fullname, path, target)
@@ -334,12 +358,16 @@ class _LumapiFinder(importlib.abc.MetaPathFinder, importlib.abc.Loader):
                 f"Could not import 'lumapi' because the Lumerical Python API (lumapi) was not loaded. {_lumapi_unavailable_message}",
                 name="lumapi",
             )
-        self._lumapi_spec = lumapi_module.__spec__
         return lumapi_module
 
     def exec_module(self, module):
-        """Restore the spec of the module, which was executed when it was loaded from the installation."""
-        module.__spec__ = self._lumapi_spec
+        """Restore the spec and loader of the module, which was executed when it was loaded from the installation.
+
+        ``importlib.reload()`` also ends here, so it keeps the loaded module as it is. Running ``lumapi.py``
+        again would replace the classes bound in ``ansys.lumerical.core`` and the installation path guard.
+        """
+        module.__spec__ = _lumapi_spec
+        module.__loader__ = _lumapi_spec.loader
 
 
 if not any(isinstance(finder, _LumapiFinder) for finder in sys.meta_path):

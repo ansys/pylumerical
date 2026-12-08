@@ -22,11 +22,10 @@
 
 """Compatibility alias for importing bundled ``lumopt2`` from PyLumerical namespace."""
 
-from importlib import import_module
 import sys
 
 try:
-    _lumopt2_module = import_module("lumopt2")
+    import lumopt2 as _lumopt2_module
 except ModuleNotFoundError as exc:
     # Only rewrap when ``lumopt2`` itself is missing. Leave errors about other
     # modules (e.g. a missing transitive dependency of lumopt2) untouched so the

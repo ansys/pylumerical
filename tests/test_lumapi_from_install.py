@@ -69,6 +69,7 @@ import ansys.lumerical.core as lumapi
 
 assert "lumapi" not in sys.modules
 lumapi.set_lumerical_install({install_dir!r})
+lumapi.InteropPaths.setLumericalInstallPath({install_dir!r})
 with lumapi.FDTD(hide=True) as fdtd:
     fdtd.eval("x = 2;")
     assert fdtd.getv("x") == 2.0
@@ -80,6 +81,52 @@ print(sys.modules["lumapi"].__file__)
 
     assert result.returncode == 0, result.stderr
     assert Path(result.stdout.strip().splitlines()[-1]).resolve() == Path(autodiscovery.get_lumapi_path(install_dir)).resolve()
+
+
+def test_imports_without_api_python_on_sys_path():
+    """Import ``lumapi`` and the bundled ``lumopt2`` from the installation when ``api/python`` isn't on ``sys.path``.
+
+    The Python shipped with Lumerical puts ``api/python`` on ``sys.path``, which would hide a failure of
+    PyLumerical to find these modules, so the test removes it as in any other Python environment.
+    """
+    install_dir = autodiscovery.locate_lumerical_install()
+    api_python_dir = Path(autodiscovery.get_lumerical_api_python_path(install_dir))
+    bundled_lumopt2_dir = lumcore._get_bundled_lumopt2_package_dir(install_dir)
+    script = f"""
+from pathlib import Path
+import sys
+
+api_python_dir = Path({str(api_python_dir)!r})
+sys.path[:] = [p for p in sys.path if not p or Path(p).resolve() != api_python_dir]
+
+import ansys.lumerical.core
+
+assert "lumapi" not in sys.modules
+import lumapi
+print(lumapi.__file__)
+if {bundled_lumopt2_dir is not None}:
+    import lumopt2
+    print(lumopt2.__file__)
+assert all(not p or Path(p).resolve() != api_python_dir for p in sys.path)
+"""
+
+    result = subprocess.run([sys.executable, "-c", script], capture_output=True, text=True, timeout=600)
+
+    assert result.returncode == 0, result.stderr
+    printed_paths = [Path(line).resolve() for line in result.stdout.strip().splitlines()]
+    assert printed_paths[0] == api_python_dir / "lumapi.py"
+    if bundled_lumopt2_dir is not None:
+        assert printed_paths[1] == Path(bundled_lumopt2_dir, "__init__.py")
+
+
+def test_install_path_setter_rejects_other_installation(tmp_path):
+    """Refuse to point the interop library of the product ``lumapi`` at another installation."""
+    interop_library_dir = lumapi.InteropPaths.INTEROPLIBDIR
+
+    with pytest.raises(RuntimeError, match="can't switch to"):
+        lumapi.InteropPaths.setLumericalInstallPath(str(tmp_path))
+
+    assert lumapi.InteropPaths.INTEROPLIBDIR == interop_library_dir
 
 
 def test_session_runs_from_discovered_installation():

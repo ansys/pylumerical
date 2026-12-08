@@ -66,11 +66,15 @@ class _FakeWinreg:
     """
 
     HKEY_LOCAL_MACHINE = "HKEY_LOCAL_MACHINE"
+    KEY_READ = 0x20019
+    KEY_WOW64_64KEY = 0x0100
 
     def __init__(self):
         self.install_folders = {}
+        self.access_requested = []
 
-    def OpenKey(self, key, sub_key):  # noqa: N802
+    def OpenKey(self, key, sub_key, reserved=0, access=KEY_READ):  # noqa: N802
+        self.access_requested.append(access)
         if key == self.HKEY_LOCAL_MACHINE:
             if sub_key != r"SOFTWARE\ANSYS, Inc." or not self.install_folders:
                 raise FileNotFoundError(sub_key)
@@ -184,6 +188,21 @@ class TestDefaultInstallLocations:
             ["/usr/ansys_inc", "Lumerical"],
             ["/ansys_inc", "Lumerical"],
             [str(tmp_path / "Ansys" / "ansys_inc"), "Lumerical"],
+        ]
+
+    def test_linux_skips_home_location_without_home_directory(self, monkeypatch):
+        """Skip ``~/Ansys/ansys_inc`` when the home directory can't be determined."""
+        monkeypatch.setattr(platform, "system", lambda: "Linux")
+
+        def expanduser(path):
+            raise RuntimeError("Could not determine home directory.")
+
+        monkeypatch.setattr(Path, "expanduser", expanduser)
+
+        assert autodiscovery._default_install_locations() == [
+            ["/opt/lumerical", ""],
+            ["/usr/ansys_inc", "Lumerical"],
+            ["/ansys_inc", "Lumerical"],
         ]
 
 
@@ -377,6 +396,29 @@ class TestWindowsRegistry:
         )
 
         assert autodiscovery.locate_lumerical_install() is None
+
+    def test_strips_quotes_written_by_ansys_installer(self, tmp_path, windows):
+        """Use a folder that the Ansys installer wrote in double quotes."""
+        install_dir = _make_install(tmp_path / "ANSYS Inc" / "v271" / "Lumerical")
+        windows.registry.install_folders["Lumerical v271"] = f'"{install_dir}"'
+
+        assert autodiscovery.locate_lumerical_install() == install_dir
+
+    def test_ignores_empty_and_non_text_values(self, monkeypatch, tmp_path, windows):
+        """Ignore empty and non-text ``installFolder`` values instead of searching the working directory."""
+        monkeypatch.chdir(_make_install(tmp_path / "cwd"))
+        windows.registry.install_folders.update({"Lumerical v271": ' "" ', "Lumerical v261": 261})
+
+        assert autodiscovery.locate_lumerical_install() is None
+
+    def test_reads_64_bit_registry_view(self, tmp_path, windows):
+        """Read the 64-bit registry view, where the 64-bit Lumerical installers write their keys."""
+        windows.registry.install_folders["Lumerical v271"] = _make_install(tmp_path / "Custom Lumerical")
+
+        autodiscovery.locate_lumerical_install()
+
+        assert windows.registry.access_requested
+        assert all(access & _FakeWinreg.KEY_WOW64_64KEY for access in windows.registry.access_requested)
 
     def test_missing_registry_key_falls_back_to_default_locations(self, windows):
         """Search the default locations when the registry has no Ansys key."""

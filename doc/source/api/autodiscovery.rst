@@ -2,8 +2,8 @@ Autodiscovery
 =============
 
 PyLumerical requires Lumerical |supported_lum_release| or later to run. PyLumerical loads the Python API (``lumapi``) from a Lumerical
-installation the first time you use it, for example when you first use :class:`ansys.lumerical.core.FDTD` or import ``lumapi``. It
-chooses the installation as follows:
+installation the first time you use it, for example when you first use :class:`ansys.lumerical.core.FDTD`, import ``lumapi`` or
+``lumopt2``, or run ``from ansys.lumerical.core import *``. It chooses the installation as follows:
 
 1. **set_lumerical_install()**: If you called :func:`ansys.lumerical.core.set_lumerical_install` after importing PyLumerical, PyLumerical
    uses that installation.
@@ -48,7 +48,8 @@ To choose a specific installation, either set ``LUMERICAL_HOME`` before using ``
 
 After ``lumapi`` is loaded, the installation can't change in the same Python session, because the loaded ``lumapi`` and its interop library
 belong to one Lumerical release. To use another release, start a new Python session or use a separate process.
-``InteropPaths.setLumericalInstallPath()`` raises an error for any installation other than the loaded one.
+``InteropPaths.setLumericalInstallPath()`` raises an error for any installation other than the loaded one, and ``importlib.reload()``
+keeps the loaded ``lumapi`` module unchanged.
 
 If PyLumerical can't find an installation that contains ``api/python/lumapi.py``, the first use of ``lumapi`` emits a warning and the interface
 classes aren't available. For example, ``from ansys.lumerical.core import FDTD`` raises an ``ImportError``. Choose an installation with

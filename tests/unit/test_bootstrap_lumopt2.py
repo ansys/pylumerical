@@ -281,6 +281,21 @@ class TestBootstrapLumopt2:
         assert exc_info.value.name == "lumopt2"
         assert isinstance(exc_info.value.__cause__, ModuleNotFoundError)
 
+    @pytest.mark.usefixtures("isolated_lumapi_state")
+    def test_namespace_alias_explains_missing_install(self, monkeypatch):
+        """Warn and explain how to choose the installation when the alias is the first use and none is found."""
+        monkeypatch.setattr(autodiscovery, "locate_lumerical_install", lambda: None)
+        monkeypatch.setattr(sys, "path", [p for p in sys.path if not Path(p, "lumopt2").is_dir()])
+
+        with (
+            pytest.warns(UserWarning, match="Lumerical installation not found"),
+            pytest.raises(ModuleNotFoundError, match=r"set_lumerical_install\(\)") as exc_info,
+        ):
+            importlib.import_module("ansys.lumerical.core.lumopt2")
+
+        assert exc_info.value.name == "lumopt2"
+        assert "lumapi" not in sys.modules
+
     def test_namespace_alias_propagates_unrelated_module_not_found(self, monkeypatch, tmp_path):
         """Do not rewrap ``ModuleNotFoundError`` for dependencies of ``lumopt2`` itself.
 

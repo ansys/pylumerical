@@ -22,11 +22,14 @@
 
 """Test discovery of the Lumerical installation and its ``lumapi.py`` file.
 
-These tests use fake installations and don't require Lumerical.
+These tests use fake installations and a fake Windows registry, and don't require Lumerical.
 """
 
+import os
 from pathlib import Path
 import platform
+import sys
+from types import SimpleNamespace
 
 import pytest
 
@@ -42,15 +45,86 @@ def _make_install(install_dir, with_lumapi=True):
     return str(install_dir)
 
 
+class _FakeKey:
+    """Open registry key holding either subkey names or an ``installFolder`` value."""
+
+    def __init__(self, subkey_names=(), install_folder=None):
+        self.subkey_names = list(subkey_names)
+        self.install_folder = install_folder
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc_info):
+        return False
+
+
+class _FakeWinreg:
+    r"""Stand-in for ``winreg`` that serves ``HKLM\SOFTWARE\ANSYS, Inc.`` subkeys from ``install_folders``.
+
+    Map a subkey name to ``None`` to create a key without an ``installFolder`` value.
+    """
+
+    HKEY_LOCAL_MACHINE = "HKEY_LOCAL_MACHINE"
+
+    def __init__(self):
+        self.install_folders = {}
+
+    def OpenKey(self, key, sub_key):  # noqa: N802
+        if key == self.HKEY_LOCAL_MACHINE:
+            if sub_key != r"SOFTWARE\ANSYS, Inc." or not self.install_folders:
+                raise FileNotFoundError(sub_key)
+            return _FakeKey(subkey_names=self.install_folders)
+        return _FakeKey(install_folder=self.install_folders[sub_key])
+
+    def EnumKey(self, key, index):  # noqa: N802
+        if index >= len(key.subkey_names):
+            raise OSError("No more data is available")
+        return key.subkey_names[index]
+
+    def QueryValueEx(self, key, value_name):  # noqa: N802
+        if value_name != "installFolder" or key.install_folder is None:
+            raise FileNotFoundError(value_name)
+        return key.install_folder, 1
+
+
 @pytest.fixture
-def default_locations(monkeypatch, tmp_path):
-    """Search only a temporary directory for ``v###`` installations, as on Linux."""
-    base_dir = tmp_path / "lumerical"
-    base_dir.mkdir()
+def clean_environment(monkeypatch):
+    """Remove ``LUMERICAL_HOME`` and ``AWP_ROOT###`` so only the locations set up by a test are searched."""
     monkeypatch.delenv("LUMERICAL_HOME", raising=False)
+    for name in list(os.environ):
+        if name.upper().startswith("AWP_ROOT"):
+            monkeypatch.delenv(name)
+
+
+def _use_default_locations(monkeypatch, root_dir):
+    """Search ``<root_dir>/lumerical/v###`` and ``<root_dir>/ansys_inc/v###/Lumerical`` as the default locations."""
+    locations = SimpleNamespace(lumerical=root_dir / "lumerical", ansys_inc=root_dir / "ansys_inc")
+    locations.lumerical.mkdir(parents=True)
+    locations.ansys_inc.mkdir(parents=True)
+    monkeypatch.setattr(
+        autodiscovery,
+        "_default_install_locations",
+        lambda: [[str(locations.lumerical), ""], [str(locations.ansys_inc), "Lumerical"]],
+    )
+    return locations
+
+
+@pytest.fixture
+def linux(monkeypatch, tmp_path, clean_environment):
+    """Run discovery as on Linux, with temporary default locations."""
     monkeypatch.setattr(platform, "system", lambda: "Linux")
-    monkeypatch.setattr(autodiscovery, "_default_install_locations", lambda: [[str(base_dir), ""]])
-    return base_dir
+    return _use_default_locations(monkeypatch, tmp_path / "defaults")
+
+
+@pytest.fixture
+def windows(monkeypatch, tmp_path, clean_environment):
+    """Run discovery as on Windows, with temporary default locations and a fake registry."""
+    monkeypatch.setattr(platform, "system", lambda: "Windows")
+    locations = _use_default_locations(monkeypatch, tmp_path / "defaults")
+    locations.registry = _FakeWinreg()
+    monkeypatch.setitem(sys.modules, "winreg", locations.registry)
+    return locations
 
 
 class TestGetLumapiPath:
@@ -77,48 +151,127 @@ class TestGetLumapiPath:
         assert autodiscovery.get_lumapi_path(None) is None
 
 
-class TestLocateLumericalInstall:
-    """Test ``locate_lumerical_install``."""
+class TestDefaultInstallLocations:
+    """Test the default installation locations, which follow the Lumerical and Ansys installers."""
 
-    def test_uses_lumerical_home_with_lumapi(self, monkeypatch, tmp_path, default_locations):
-        """Use ``LUMERICAL_HOME`` when it contains ``api/python/lumapi.py``."""
-        _make_install(default_locations / "v261")
+    def test_windows_uses_program_files_variable(self, monkeypatch):
+        """Search the Lumerical and Ansys installer directories under ``%ProgramFiles%``."""
+        monkeypatch.setattr(platform, "system", lambda: "Windows")
+        monkeypatch.setenv("ProgramFiles", r"D:\Program Files")
+
+        assert autodiscovery._default_install_locations() == [
+            [r"D:\Program Files\Lumerical", ""],
+            [r"D:\Program Files\ANSYS Inc", "Lumerical"],
+        ]
+
+    def test_windows_defaults_to_c_program_files(self, monkeypatch):
+        r"""Use ``C:\Program Files`` when ``%ProgramFiles%`` isn't set."""
+        monkeypatch.setattr(platform, "system", lambda: "Windows")
+        monkeypatch.delenv("ProgramFiles", raising=False)
+
+        assert autodiscovery._default_install_locations() == [
+            [r"C:\Program Files\Lumerical", ""],
+            [r"C:\Program Files\ANSYS Inc", "Lumerical"],
+        ]
+
+    def test_linux_locations(self, monkeypatch, tmp_path):
+        """Search the Lumerical installer directory and the usual Ansys installer directories."""
+        monkeypatch.setattr(platform, "system", lambda: "Linux")
+        monkeypatch.setenv("HOME", str(tmp_path))
+
+        assert autodiscovery._default_install_locations() == [
+            ["/opt/lumerical", ""],
+            ["/usr/ansys_inc", "Lumerical"],
+            ["/ansys_inc", "Lumerical"],
+            [str(tmp_path / "Ansys" / "ansys_inc"), "Lumerical"],
+        ]
+
+
+@pytest.mark.parametrize(
+    ("path", "release"),
+    [
+        ("C:\\Program Files\\ANSYS Inc\\v271\\Lumerical\\", 271),
+        ("C:\\Program Files\\Lumerical\\v252\\", 252),
+        ("/opt/lumerical/v261", 261),
+        ("D:\\Tools\\Lumerical\\", None),
+    ],
+)
+def test_release_from_path(path, release):
+    """Read the release from the last ``v###`` component of a Windows or Linux path."""
+    assert autodiscovery._release_from_path(path) == release
+
+
+class TestLocateLumericalInstall:
+    """Test ``locate_lumerical_install`` with the Linux default locations."""
+
+    def test_uses_lumerical_home_with_lumapi(self, monkeypatch, tmp_path, linux):
+        """Use ``LUMERICAL_HOME`` when it contains ``api/python/lumapi.py``, even if a newer release is installed."""
+        _make_install(linux.lumerical / "v271")
         home_dir = _make_install(tmp_path / "custom")
         monkeypatch.setenv("LUMERICAL_HOME", home_dir)
 
         assert autodiscovery.locate_lumerical_install() == home_dir
 
-    def test_ignores_lumerical_home_without_lumapi(self, monkeypatch, tmp_path, default_locations):
-        """Warn and fall back to the default locations when ``LUMERICAL_HOME`` has no ``lumapi.py``."""
-        default_install_dir = _make_install(default_locations / "v261")
+    def test_lumerical_home_without_lumapi_is_not_replaced(self, monkeypatch, tmp_path, linux):
+        """Return ``LUMERICAL_HOME`` without ``lumapi.py`` instead of silently using another installation."""
+        _make_install(linux.lumerical / "v261")
         stale_home_dir = tmp_path / "stale"
         stale_home_dir.mkdir()
         monkeypatch.setenv("LUMERICAL_HOME", str(stale_home_dir))
 
-        with pytest.warns(UserWarning, match="Ignoring LUMERICAL_HOME"):
-            assert autodiscovery.locate_lumerical_install() == default_install_dir
+        assert autodiscovery.locate_lumerical_install() == str(stale_home_dir)
 
-    def test_selects_newest_install(self, default_locations):
+    def test_selects_newest_install(self, linux):
         """Select the newest supported release in the default locations."""
-        _make_install(default_locations / "v251")
-        newest_install_dir = _make_install(default_locations / "v261")
+        _make_install(linux.lumerical / "v251")
+        newest_install_dir = _make_install(linux.lumerical / "v261")
 
         assert autodiscovery.locate_lumerical_install() == newest_install_dir
 
-    def test_uninstalled_newer_release_does_not_hide_older_install(self, default_locations):
+    def test_finds_ansys_installer_layout(self, linux):
+        """Find ``<base>/v###/Lumerical``, the layout created by the Ansys installer."""
+        install_dir = _make_install(linux.ansys_inc / "v271" / "Lumerical")
+
+        assert autodiscovery.locate_lumerical_install() == install_dir
+
+    def test_selects_newest_install_across_layouts(self, linux):
+        """Compare releases from the Lumerical and Ansys installer layouts."""
+        _make_install(linux.lumerical / "v261")
+        newest_install_dir = _make_install(linux.ansys_inc / "v271" / "Lumerical")
+
+        assert autodiscovery.locate_lumerical_install() == newest_install_dir
+
+    def test_uninstalled_newer_release_does_not_hide_older_install(self, linux):
         """Skip a newer release directory left without ``lumapi.py`` by an uninstall."""
-        installed_dir = _make_install(default_locations / "v251")
-        _make_install(default_locations / "v261", with_lumapi=False)
+        installed_dir = _make_install(linux.lumerical / "v251")
+        _make_install(linux.lumerical / "v261", with_lumapi=False)
 
         assert autodiscovery.locate_lumerical_install() == installed_dir
 
-    def test_ignores_releases_older_than_minimum(self, default_locations):
+    def test_ignores_releases_older_than_minimum(self, linux):
         """Ignore releases older than the minimum supported release."""
-        _make_install(default_locations / "v211")
+        _make_install(linux.lumerical / "v211")
 
         assert autodiscovery.locate_lumerical_install() is None
 
-    def test_returns_none_when_no_install(self, default_locations):
+    def test_ignores_non_release_directories(self, linux):
+        """Ignore directories whose names aren't exactly ``v###``."""
+        _make_install(linux.lumerical / "v271_backup")
+
+        assert autodiscovery.locate_lumerical_install() is None
+
+    def test_skips_missing_default_locations(self, monkeypatch, tmp_path, linux):
+        """Skip default locations that don't exist on the machine."""
+        installed_dir = _make_install(linux.lumerical / "v261")
+        monkeypatch.setattr(
+            autodiscovery,
+            "_default_install_locations",
+            lambda: [[str(tmp_path / "missing"), "Lumerical"], [str(linux.lumerical), ""]],
+        )
+
+        assert autodiscovery.locate_lumerical_install() == installed_dir
+
+    def test_returns_none_when_no_install(self, linux):
         """Return ``None`` when no installation is found."""
         assert autodiscovery.locate_lumerical_install() is None
 
@@ -129,3 +282,104 @@ class TestLocateLumericalInstall:
 
         with pytest.raises(RuntimeError, match="Unsupported operating system"):
             autodiscovery.locate_lumerical_install()
+
+
+class TestAwpRoot:
+    """Test discovery through the ``AWP_ROOT###`` variables set by the Ansys installer."""
+
+    def test_uses_awp_root_outside_default_locations(self, monkeypatch, tmp_path, linux):
+        """Find ``<AWP_ROOT###>/Lumerical`` in a custom Ansys installation directory."""
+        install_dir = _make_install(tmp_path / "custom" / "v271" / "Lumerical")
+        monkeypatch.setenv("AWP_ROOT271", str(tmp_path / "custom" / "v271"))
+
+        assert autodiscovery.locate_lumerical_install() == install_dir
+
+    def test_newer_default_install_beats_older_awp_root(self, monkeypatch, tmp_path, linux):
+        """Select the newest release, whichever location it was found in."""
+        _make_install(tmp_path / "custom" / "v261" / "Lumerical")
+        monkeypatch.setenv("AWP_ROOT261", str(tmp_path / "custom" / "v261"))
+        newest_install_dir = _make_install(linux.lumerical / "v271")
+
+        assert autodiscovery.locate_lumerical_install() == newest_install_dir
+
+    def test_ignores_awp_root_without_lumerical(self, monkeypatch, tmp_path, linux):
+        """Skip an Ansys installation that doesn't include Lumerical."""
+        (tmp_path / "custom" / "v271").mkdir(parents=True)
+        monkeypatch.setenv("AWP_ROOT271", str(tmp_path / "custom" / "v271"))
+        installed_dir = _make_install(linux.lumerical / "v261")
+
+        assert autodiscovery.locate_lumerical_install() == installed_dir
+
+    def test_ignores_awp_root_older_than_minimum(self, monkeypatch, tmp_path, linux):
+        """Ignore ``AWP_ROOT###`` for releases older than the minimum supported release."""
+        _make_install(tmp_path / "custom" / "v211" / "Lumerical")
+        monkeypatch.setenv("AWP_ROOT211", str(tmp_path / "custom" / "v211"))
+
+        assert autodiscovery.locate_lumerical_install() is None
+
+
+class TestWindowsRegistry:
+    r"""Test discovery through the ``HKLM\SOFTWARE\ANSYS, Inc.\Lumerical[ v###]`` registry keys."""
+
+    def test_uses_versioned_key_outside_default_locations(self, tmp_path, windows):
+        """Use a custom installation directory, taking the release from the key name."""
+        install_dir = _make_install(tmp_path / "Custom Lumerical")
+        windows.registry.install_folders["Lumerical v271"] = install_dir
+
+        assert autodiscovery.locate_lumerical_install() == install_dir
+
+    def test_permanent_key_does_not_hide_newer_release(self, tmp_path, windows):
+        """Select the newest release when the permanent key names an older release installed last."""
+        older_install_dir = _make_install(tmp_path / "Lumerical" / "v261")
+        newer_install_dir = _make_install(tmp_path / "Lumerical" / "v271")
+        windows.registry.install_folders.update(
+            {
+                "Lumerical": older_install_dir,
+                "Lumerical v261": older_install_dir,
+                "Lumerical v271": newer_install_dir,
+            }
+        )
+
+        assert autodiscovery.locate_lumerical_install() == newer_install_dir
+
+    def test_newer_default_install_beats_older_registry_install(self, tmp_path, windows):
+        """Compare registry releases with the releases in the default locations."""
+        windows.registry.install_folders["Lumerical v261"] = _make_install(tmp_path / "Custom Lumerical")
+        newest_install_dir = _make_install(windows.ansys_inc / "v271" / "Lumerical")
+
+        assert autodiscovery.locate_lumerical_install() == newest_install_dir
+
+    def test_skips_uninstalled_registry_folder(self, tmp_path, windows):
+        """Skip the permanent key when it names a release that was uninstalled."""
+        windows.registry.install_folders["Lumerical"] = _make_install(tmp_path / "Lumerical" / "v271", with_lumapi=False)
+        installed_dir = _make_install(windows.lumerical / "v261")
+
+        assert autodiscovery.locate_lumerical_install() == installed_dir
+
+    def test_permanent_key_without_release_is_last_resort(self, tmp_path, windows):
+        """Use a permanent key without ``v###`` in its folder only when no known release is found."""
+        install_dir = _make_install(tmp_path / "Custom Lumerical")
+        windows.registry.install_folders["Lumerical"] = install_dir
+
+        assert autodiscovery.locate_lumerical_install() == install_dir
+
+        known_release_dir = _make_install(windows.lumerical / "v251")
+
+        assert autodiscovery.locate_lumerical_install() == known_release_dir
+
+    def test_ignores_unrelated_keys_and_keys_without_install_folder(self, tmp_path, windows):
+        """Ignore other Ansys products and Lumerical keys without an ``installFolder`` value."""
+        windows.registry.install_folders.update(
+            {
+                "OpticStudio 2026 R1.00": _make_install(tmp_path / "OpticStudio" / "v271"),
+                "Lumerical v271": None,
+            }
+        )
+
+        assert autodiscovery.locate_lumerical_install() is None
+
+    def test_missing_registry_key_falls_back_to_default_locations(self, windows):
+        """Search the default locations when the registry has no Ansys key."""
+        installed_dir = _make_install(windows.lumerical / "v261")
+
+        assert autodiscovery.locate_lumerical_install() == installed_dir

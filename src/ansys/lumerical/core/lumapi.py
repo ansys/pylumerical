@@ -26,10 +26,11 @@ import sys
 
 import ansys.lumerical.core as _core
 
-if _core._lumapi_module is None:
+_lumapi_module = _core._ensure_lumapi_loaded()
+if _lumapi_module is None:
     raise ModuleNotFoundError(
         "Could not import 'ansys.lumerical.core.lumapi' because the Lumerical Python API (lumapi) was not loaded. "
         f"{_core._lumapi_unavailable_message}",
         name=__name__,
     )
-sys.modules[__name__] = _core._lumapi_module
+sys.modules[__name__] = _lumapi_module

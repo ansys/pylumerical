@@ -39,10 +39,11 @@ def _lumapi():
 
 @pytest.fixture
 def isolated_lumapi_state():
-    """Let a test rerun the import-time bootstrap without leaking state into other tests.
+    """Let a test load ``lumapi`` again from scratch without leaking state into other tests.
 
     Snapshots, clears, and afterwards restores the ``lumapi`` and ``lumopt2`` modules and
-    their ``ansys.lumerical.core`` aliases, the names that the bootstrap binds in
+    their ``ansys.lumerical.core`` aliases, the installation chosen with
+    ``set_lumerical_install()``, the names that loading ``lumapi`` binds in
     ``ansys.lumerical.core``, and ``sys.meta_path``.
 
     Tests using this fixture must set these ``sys.modules`` entries directly rather than with
@@ -50,7 +51,7 @@ def isolated_lumapi_state():
     fixture restores the entries and delete them again.
     """
     module_names = ("lumapi", "lumopt2", "ansys.lumerical.core.lumapi", "ansys.lumerical.core.lumopt2")
-    core_names = (*lumcore._LUMAPI_EXPORTS, "lumapi", "lumopt2", "_lumapi_module", "_lumapi_unavailable_message")
+    core_names = (*lumcore._LUMAPI_EXPORTS, "lumapi", "lumopt2", "_install_dir", "_lumapi_module", "_lumapi_unavailable_message")
     core_namespace = vars(lumcore)
 
     saved_modules = {name: sys.modules[name] for name in module_names if name in sys.modules}
@@ -61,6 +62,7 @@ def isolated_lumapi_state():
         sys.modules.pop(name, None)
     for name in core_names:
         core_namespace.pop(name, None)
+    core_namespace["_install_dir"] = None
     core_namespace["_lumapi_module"] = None
     core_namespace["_lumapi_unavailable_message"] = lumcore._INSTALL_NOT_FOUND_MESSAGE
     sys.meta_path[:] = [finder for finder in saved_meta_path if not isinstance(finder, lumcore._BundledLumopt2Finder)]

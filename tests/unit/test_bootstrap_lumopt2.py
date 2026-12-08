@@ -34,8 +34,8 @@ import ansys.lumerical.core.autodiscovery as autodiscovery
 
 
 def _meta_path_without_lumopt2_finders():
-    """Return ``sys.meta_path`` without bundled lumopt2 finder instances."""
-    return [finder for finder in sys.meta_path if not isinstance(finder, lumcore._BundledLumopt2Finder)]
+    """Return ``sys.meta_path`` without the PyLumerical finders that resolve ``lumopt2``."""
+    return [finder for finder in sys.meta_path if not isinstance(finder, (lumcore._BundledLumopt2Finder, lumcore._LumapiFinder))]
 
 
 def _make_install_with_lumapi(tmp_path):
@@ -204,7 +204,7 @@ class TestBootstrapLumopt2:
         original_sys_path = list(sys.path)
         monkeypatch.setattr(sys, "path", list(original_sys_path), raising=False)
 
-        lumcore._bootstrap_lumerical_environment()
+        lumcore._ensure_lumapi_loaded()
 
         assert Path(sys.modules["lumapi"].__file__).resolve() == (install_dir / "api" / "python" / "lumapi.py").resolve()
         assert sys.path == original_sys_path
@@ -216,7 +216,7 @@ class TestBootstrapLumopt2:
         install_dir = _make_install_with_lumapi(tmp_path)
         monkeypatch.setattr(autodiscovery, "locate_lumerical_install", lambda: str(install_dir))
 
-        lumcore._bootstrap_lumerical_environment()
+        lumcore._ensure_lumapi_loaded()
 
         assert "lumapi" in sys.modules
         assert not any(isinstance(finder, lumcore._BundledLumopt2Finder) for finder in sys.meta_path)
@@ -235,9 +235,24 @@ class TestBootstrapLumopt2:
         sys.modules["lumopt2"] = conflicting  # Restored by isolated_lumapi_state; see its docstring.
 
         with pytest.raises(RuntimeError, match="A different 'lumopt2' module is already loaded"):
-            lumcore._bootstrap_lumerical_environment()
+            lumcore._ensure_lumapi_loaded()
 
         assert "lumapi" not in sys.modules
+
+    @pytest.mark.usefixtures("isolated_lumapi_state")
+    def test_import_lumopt2_loads_lumapi_and_bundled_lumopt2(self, monkeypatch, tmp_path):
+        """Load ``lumapi`` and return the bundled ``lumopt2`` when ``import lumopt2`` is the first use."""
+        install_dir = _make_install_with_lumapi(tmp_path)
+        bundled_lumopt2_dir = install_dir / "api" / "python" / "lumopt2"
+        bundled_lumopt2_dir.mkdir()
+        (bundled_lumopt2_dir / "__init__.py").write_text("x = 'bundled'\n", encoding="utf-8")
+        monkeypatch.setattr(autodiscovery, "locate_lumerical_install", lambda: str(install_dir))
+
+        lumopt2_module = importlib.import_module("lumopt2")
+
+        assert lumopt2_module.x == "bundled"
+        assert Path(lumopt2_module.__file__).resolve() == (bundled_lumopt2_dir / "__init__.py").resolve()
+        assert lumcore._lumapi_module is sys.modules["lumapi"]
 
     def test_namespace_alias_import_returns_top_level_lumopt2(self, monkeypatch):
         """Importing namespaced lumopt2 returns the top-level lumopt2 module."""

@@ -22,16 +22,22 @@
 
 """Autodiscover the Lumerical installation directory."""
 
+import ntpath
 import os
 from pathlib import Path
 import platform
 import re
-import warnings
 
 __min_supported_lum_release__ = {"year": 22, "release": 1}
 """
 Supports Lumerical 2022R1 release and later.
 """
+
+_MIN_SUPPORTED_RELEASE = __min_supported_lum_release__["year"] * 10 + __min_supported_lum_release__["release"]
+_RELEASE_DIR_PATTERN = re.compile(r"v(\d{3})", re.IGNORECASE)
+_AWP_ROOT_PATTERN = re.compile(r"AWP_ROOT(\d{3})", re.IGNORECASE)
+_REGISTRY_PATH = r"SOFTWARE\ANSYS, Inc."
+_REGISTRY_SUBKEY_PATTERN = re.compile(r"Lumerical(?: v(\d{3}))?", re.IGNORECASE)
 
 
 def get_lumerical_api_python_path(lumerical_install_dir):
@@ -84,8 +90,78 @@ def get_lumapi_path(lumerical_install_dir):
 def _default_install_locations():
     """Return the ``[base, suffix]`` pairs whose ``<base>/v###/<suffix>`` directories are searched."""
     if platform.system() == "Windows":
-        return [["C:\\Program Files\\Lumerical\\", ""], ["C:\\Program Files\\Ansys Inc\\", "Lumerical"]]
-    return [["/opt/lumerical/", ""], [str(Path("~/Ansys/ansys_inc/").expanduser()), "Lumerical"]]
+        program_files = os.environ.get("ProgramFiles", r"C:\Program Files")
+        return [[ntpath.join(program_files, "Lumerical"), ""], [ntpath.join(program_files, "ANSYS Inc"), "Lumerical"]]
+    return [
+        ["/opt/lumerical", ""],
+        ["/usr/ansys_inc", "Lumerical"],
+        ["/ansys_inc", "Lumerical"],
+        [str(Path("~/Ansys/ansys_inc").expanduser()), "Lumerical"],
+    ]
+
+
+def _release_from_path(path):
+    """Return the release number ``###`` of the last ``v###`` component of ``path``, or ``None``."""
+    for part in reversed(re.split(r"[\\/]", str(path))):
+        match = _RELEASE_DIR_PATTERN.fullmatch(part)
+        if match:
+            return int(match.group(1))
+    return None
+
+
+def _awp_root_install_dirs():
+    """Return ``(release, <AWP_ROOT###>/Lumerical)`` for each ``AWP_ROOT###`` environment variable."""
+    install_dirs = []
+    for name, value in os.environ.items():
+        match = _AWP_ROOT_PATTERN.fullmatch(name)
+        if match and value:
+            install_dirs.append((int(match.group(1)), str(Path(value, "Lumerical"))))
+    return install_dirs
+
+
+def _registry_install_dirs():
+    r"""Return ``(release, installFolder)`` for each ``HKLM\SOFTWARE\ANSYS, Inc.\Lumerical[ v###]`` registry key."""
+    import winreg  # Import winreg here to avoid errors on non-Windows platforms
+
+    install_dirs = []
+    try:
+        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, _REGISTRY_PATH) as ansys_key:
+            index = 0
+            while True:
+                try:
+                    subkey_name = winreg.EnumKey(ansys_key, index)
+                except OSError:
+                    break
+                index += 1
+                match = _REGISTRY_SUBKEY_PATTERN.fullmatch(subkey_name)
+                if match is None:
+                    continue
+                try:
+                    with winreg.OpenKey(ansys_key, subkey_name) as lumerical_key:
+                        install_folder, _ = winreg.QueryValueEx(lumerical_key, "installFolder")
+                except OSError:
+                    continue
+                # The key without a release is never removed on uninstall and names the last release installed.
+                release = int(match.group(1)) if match.group(1) else _release_from_path(install_folder)
+                install_dirs.append((release, install_folder))
+    except OSError:
+        pass
+    return install_dirs
+
+
+def _default_install_dirs():
+    """Return ``(release, <base>/v###/<suffix>)`` for each release directory in the default locations."""
+    install_dirs = []
+    for base, suffix in _default_install_locations():
+        try:
+            release_dirs = list(Path(base).iterdir())
+        except OSError:
+            continue
+        for release_dir in release_dirs:
+            match = _RELEASE_DIR_PATTERN.fullmatch(release_dir.name)
+            if match and release_dir.is_dir():
+                install_dirs.append((int(match.group(1)), str(Path(release_dir, suffix))))
+    return install_dirs
 
 
 def locate_lumerical_install():
@@ -108,11 +184,16 @@ def locate_lumerical_install():
 
     Notes
     -----
-        - Checks the LUMERICAL_HOME environment variable first. If it points to an installation that contains
-          ``api/python/lumapi.py``, uses it. Otherwise, emits a :class:`UserWarning` and continues searching.
-        - On Windows, the function first searches the registry, then searches under "C:\\Program Files\\Lumerical\\" and
-          "C:\\Program Files\\Ansys Inc\\Lumerical".
-        - On Linux, the function searches under "/opt/lumerical/" and "~/Ansys/ansys_inc/Lumerical".
+        - If the LUMERICAL_HOME environment variable is set, returns it without searching, even if it doesn't
+          contain ``api/python/lumapi.py``, so that the installation it names is never silently replaced.
+        - Otherwise, collects candidate installations from the ``AWP_ROOT###`` environment variables
+          (``<AWP_ROOT###>/Lumerical``), the ``HKLM\SOFTWARE\ANSYS, Inc.\Lumerical`` and
+          ``HKLM\SOFTWARE\ANSYS, Inc.\Lumerical v###`` registry keys on Windows, and the default installation
+          locations, and returns the newest supported release that contains ``api/python/lumapi.py``.
+        - The default installation locations on Windows are ``%ProgramFiles%\Lumerical\v###`` and
+          ``%ProgramFiles%\ANSYS Inc\v###\Lumerical``.
+        - The default installation locations on Linux are ``/opt/lumerical/v###``, ``/usr/ansys_inc/v###/Lumerical``,
+          ``/ansys_inc/v###/Lumerical``, and ``~/Ansys/ansys_inc/v###/Lumerical``.
 
     Examples
     --------
@@ -128,58 +209,39 @@ def locate_lumerical_install():
         >>> import ansys.lumerical.core as lumapi
         >>> # use lumapi ...
 
-        If autodiscovery fails to find an installation, or the installation does not
-        contain ``api/python/lumapi.py``, a :class:`UserWarning` is emitted and the
-        Lumerical interface classes are not available. Set the ``LUMERICAL_HOME``
-        environment variable and start a new Python session.
-    """
-    lumerical_install_dir = None
+        Example 3: Choose the installation after importing the module.
 
-    # Check for environment variable first
+        >>> import ansys.lumerical.core as lumapi
+        >>> lumapi.set_lumerical_install(r"C:\Program Files\Lumerical\v252")  # doctest: +SKIP
+        >>> # use lumapi ...
+
+        If autodiscovery fails to find an installation, or the installation does not
+        contain ``api/python/lumapi.py``, a :class:`UserWarning` is emitted when ``lumapi``
+        is first used and the Lumerical interface classes are not available. Call
+        :func:`ansys.lumerical.core.set_lumerical_install` or set the ``LUMERICAL_HOME``
+        environment variable, and try again.
+    """
     env_install_dir = os.environ.get("LUMERICAL_HOME")
     if env_install_dir:
-        if get_lumapi_path(env_install_dir) is not None:
-            return env_install_dir
-        warnings.warn(
-            f"Ignoring LUMERICAL_HOME={env_install_dir!r} because it does not contain 'api/python/lumapi.py'. "
-            "Searching the default installation locations instead.",
-            stacklevel=2,
-        )
+        return env_install_dir
 
     if platform.system() == "Windows":
-        try:
-            import winreg  # Import winreg here to avoid errors on non-Windows platforms
-
-            reg_path = r"SOFTWARE\ANSYS, Inc.\Lumerical"
-            with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, reg_path) as key:
-                install_folder, regtype = winreg.QueryValueEx(key, "installFolder")
-                if get_lumapi_path(install_folder) is not None:
-                    return install_folder
-        except (FileNotFoundError, OSError):
-            pass
-    elif platform.system() != "Linux":
+        candidates = _awp_root_install_dirs() + _registry_install_dirs() + _default_install_dirs()
+    elif platform.system() == "Linux":
+        candidates = _awp_root_install_dirs() + _default_install_dirs()
+    else:
         raise RuntimeError("Unsupported operating system. Only Windows and Linux are supported.")
 
-    # if not found in the environment variable or the registry, try to guess the installation path
-    guess_base_and_suffix = _default_install_locations()
-
-    # Find the latest installed version that is >= the required version
-    latest_ver_year = __min_supported_lum_release__["year"]
-    latest_ver_release = __min_supported_lum_release__["release"]
-
-    for guess_base, suffix in guess_base_and_suffix:
-        if Path(guess_base).exists():
-            for candidate_dir in Path(guess_base).iterdir():
-                if Path(candidate_dir, suffix).is_dir():
-                    match = re.match(r"v(\d{2})(\d)", candidate_dir.name)
-                    if match:
-                        ver_year = int(match.group(1))
-                        ver_maj = int(match.group(2))
-                        is_newer = ver_year > latest_ver_year or (ver_year == latest_ver_year and ver_maj >= latest_ver_release)
-                        # Directories left behind by an uninstall have no lumapi.py and must not hide older installations.
-                        if is_newer and get_lumapi_path(Path(candidate_dir, suffix)) is not None:
-                            latest_ver_year = ver_year
-                            latest_ver_release = ver_maj
-                            lumerical_install_dir = str(Path(candidate_dir, suffix))
+    lumerical_install_dir = None
+    best_rank = None
+    for release, install_dir in candidates:
+        if release is not None and release < _MIN_SUPPORTED_RELEASE:
+            continue
+        # A registry folder without a ``v###`` component has an unknown release, so any known release is preferred.
+        rank = -1 if release is None else release
+        # Directories left behind by an uninstall have no lumapi.py and must not hide older installations.
+        if (best_rank is None or rank > best_rank) and get_lumapi_path(install_dir) is not None:
+            best_rank = rank
+            lumerical_install_dir = install_dir
 
     return lumerical_install_dir

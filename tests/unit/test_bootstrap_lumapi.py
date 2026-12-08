@@ -39,7 +39,11 @@ pytestmark = pytest.mark.usefixtures("isolated_lumapi_state")
 
 _FAKE_LUMAPI_SOURCE = """
 class InteropPaths:
-    pass
+    LUMERICALINSTALLDIR = ""
+
+    @classmethod
+    def setLumericalInstallPath(cls, lumerical_path):
+        cls.LUMERICALINSTALLDIR = lumerical_path
 
 
 class FDTD:
@@ -116,14 +120,14 @@ class TestLoadLumapi:
 
 
 class TestBootstrapLumapi:
-    """Test that ``_bootstrap_lumerical_environment`` loads ``lumapi`` and exposes its names."""
+    """Test that ``_ensure_lumapi_loaded`` loads ``lumapi`` and exposes its names."""
 
     def test_binds_exports_from_installed_lumapi(self, monkeypatch, tmp_path):
         """Expose the interface names of the installed ``lumapi`` in ``ansys.lumerical.core``."""
         install_dir = _make_install(tmp_path)
         monkeypatch.setattr(autodiscovery, "locate_lumerical_install", lambda: str(install_dir))
 
-        lumcore._bootstrap_lumerical_environment()
+        lumcore._ensure_lumapi_loaded()
 
         lumapi_module = sys.modules["lumapi"]
         assert lumcore._lumapi_module is lumapi_module
@@ -135,7 +139,7 @@ class TestBootstrapLumapi:
         install_dir = _make_install(tmp_path)
         monkeypatch.setattr(autodiscovery, "locate_lumerical_install", lambda: str(install_dir))
 
-        lumcore._bootstrap_lumerical_environment()
+        lumcore._ensure_lumapi_loaded()
 
         with pytest.raises(AttributeError, match="'SimObject' is not provided by the lumapi module at"):
             lumcore.SimObject
@@ -145,7 +149,7 @@ class TestBootstrapLumapi:
         monkeypatch.setattr(autodiscovery, "locate_lumerical_install", lambda: None)
 
         with pytest.warns(UserWarning, match="Lumerical installation not found"):
-            lumcore._bootstrap_lumerical_environment()
+            lumcore._ensure_lumapi_loaded()
 
         assert "lumapi" not in sys.modules
         with pytest.raises(AttributeError, match="'FDTD' is not available .* Lumerical installation not found"):
@@ -157,17 +161,142 @@ class TestBootstrapLumapi:
         monkeypatch.setattr(autodiscovery, "locate_lumerical_install", lambda: str(install_dir))
 
         with pytest.warns(UserWarning, match="does not contain 'api/python/lumapi.py'") as warning_records:
-            lumcore._bootstrap_lumerical_environment()
+            lumcore._ensure_lumapi_loaded()
 
         assert str(install_dir) in str(warning_records[0].message)
         assert "lumapi" not in sys.modules
         with pytest.raises(AttributeError, match="does not contain 'api/python/lumapi.py'"):
             lumcore.MODE
 
+    def test_invalid_lumerical_home_is_not_replaced_by_another_install(self, monkeypatch, tmp_path):
+        """Don't load ``lumapi`` from another installation when ``LUMERICAL_HOME`` has no ``lumapi.py``."""
+        valid_install_dir = _make_install(tmp_path / "defaults")
+        monkeypatch.setattr(autodiscovery, "_default_install_locations", lambda: [[str(valid_install_dir.parent), ""]])
+        invalid_home_dir = tmp_path / "invalid"
+        invalid_home_dir.mkdir()
+        monkeypatch.setenv("LUMERICAL_HOME", str(invalid_home_dir))
+
+        with pytest.warns(UserWarning, match="Set the LUMERICAL_HOME environment variable") as warning_records:
+            lumcore._ensure_lumapi_loaded()
+
+        assert str(invalid_home_dir) in str(warning_records[0].message)
+        assert "lumapi" not in sys.modules
+        assert lumcore._lumapi_module is None
+
     def test_unknown_attribute_raises_standard_error(self):
         """Raise the standard error for names that are not ``lumapi`` exports."""
         with pytest.raises(AttributeError, match="module 'ansys.lumerical.core' has no attribute 'not_a_real_name'"):
             lumcore.not_a_real_name
+
+
+class TestLoadOnFirstUse:
+    """Test that ``lumapi`` is loaded when it's first used rather than when PyLumerical is imported."""
+
+    def test_first_use_of_interface_name_loads_lumapi(self, monkeypatch, tmp_path):
+        """Load ``lumapi`` on the first access to one of its names."""
+        install_dir = _make_install(tmp_path)
+        monkeypatch.setattr(autodiscovery, "locate_lumerical_install", lambda: str(install_dir))
+
+        assert "lumapi" not in sys.modules
+
+        assert lumcore.FDTD is sys.modules["lumapi"].FDTD
+
+    def test_import_lumapi_loads_installed_lumapi(self, monkeypatch, tmp_path):
+        """Load the installed ``lumapi`` when ``import lumapi`` is its first use."""
+        install_dir = _make_install(tmp_path)
+        monkeypatch.setattr(autodiscovery, "locate_lumerical_install", lambda: str(install_dir))
+
+        lumapi_module = importlib.import_module("lumapi")
+
+        assert Path(lumapi_module.__file__).resolve() == Path(_lumapi_path(install_dir)).resolve()
+        assert Path(lumapi_module.__spec__.origin).resolve() == Path(_lumapi_path(install_dir)).resolve()
+        assert lumcore._lumapi_module is lumapi_module
+
+    def test_import_lumapi_raises_when_install_not_found(self, monkeypatch):
+        """Raise a descriptive ``ModuleNotFoundError`` for ``import lumapi`` when no installation is found."""
+        monkeypatch.setattr(autodiscovery, "locate_lumerical_install", lambda: None)
+
+        with pytest.warns(UserWarning), pytest.raises(ModuleNotFoundError, match="Lumerical installation not found") as exc_info:
+            importlib.import_module("lumapi")
+
+        assert exc_info.value.name == "lumapi"
+        assert "lumapi" not in sys.modules
+
+    def test_failed_load_is_retried(self, monkeypatch, tmp_path):
+        """Load ``lumapi`` once an installation is chosen after a first use failed."""
+        monkeypatch.setattr(autodiscovery, "locate_lumerical_install", lambda: None)
+        with pytest.warns(UserWarning), pytest.raises(AttributeError, match="Lumerical installation not found"):
+            lumcore.FDTD
+
+        lumcore.set_lumerical_install(_make_install(tmp_path))
+
+        assert lumcore.FDTD is sys.modules["lumapi"].FDTD
+
+    def test_dir_lists_interface_names_before_loading(self):
+        """List the ``lumapi`` names without loading ``lumapi``."""
+        assert {"FDTD", "MODE", "set_lumerical_install"} <= set(dir(lumcore))
+        assert "lumapi" not in sys.modules
+
+
+class TestSetLumericalInstall:
+    """Test choosing the installation with ``set_lumerical_install`` after import."""
+
+    def test_chosen_install_takes_precedence_over_discovery(self, monkeypatch, tmp_path):
+        """Load ``lumapi`` from the chosen installation instead of the discovered one."""
+        discovered_install_dir = _make_install(tmp_path / "discovered")
+        chosen_install_dir = _make_install(tmp_path / "chosen")
+        monkeypatch.setattr(autodiscovery, "locate_lumerical_install", lambda: str(discovered_install_dir))
+
+        lumcore.set_lumerical_install(chosen_install_dir)
+
+        assert Path(lumcore._ensure_lumapi_loaded().__file__).resolve() == Path(_lumapi_path(chosen_install_dir)).resolve()
+
+    def test_raises_for_install_without_lumapi(self, tmp_path):
+        """Reject a directory without ``api/python/lumapi.py`` immediately."""
+        with pytest.raises(FileNotFoundError, match="does not contain 'api/python/lumapi.py'"):
+            lumcore.set_lumerical_install(tmp_path)
+
+        assert lumcore._install_dir is None
+
+    def test_raises_after_lumapi_loaded_from_other_install(self, tmp_path):
+        """Refuse to switch installations once ``lumapi`` is loaded."""
+        lumcore.set_lumerical_install(_make_install(tmp_path / "loaded"))
+        lumcore._ensure_lumapi_loaded()
+
+        with pytest.raises(RuntimeError, match="already loaded lumapi from"):
+            lumcore.set_lumerical_install(_make_install(tmp_path / "other"))
+
+    def test_allows_loaded_install_again(self, tmp_path):
+        """Accept the installation that ``lumapi`` was already loaded from."""
+        install_dir = _make_install(tmp_path)
+        lumcore.set_lumerical_install(install_dir)
+        lumapi_module = lumcore._ensure_lumapi_loaded()
+
+        lumcore.set_lumerical_install(install_dir)
+
+        assert lumcore._ensure_lumapi_loaded() is lumapi_module
+
+
+class TestInstallPathSetterGuard:
+    """Test that ``InteropPaths.setLumericalInstallPath()`` can't mix Lumerical releases."""
+
+    def test_raises_for_other_install(self, tmp_path):
+        """Raise instead of pointing the interop library at another installation."""
+        lumcore.set_lumerical_install(_make_install(tmp_path / "loaded"))
+
+        with pytest.raises(RuntimeError, match=r"can't switch to .*set_lumerical_install\(\)"):
+            lumcore.InteropPaths.setLumericalInstallPath(str(tmp_path / "other"))
+
+        assert lumcore.InteropPaths.LUMERICALINSTALLDIR == ""
+
+    def test_allows_loaded_install(self, tmp_path):
+        """Keep working for the installation that ``lumapi`` was loaded from."""
+        install_dir = _make_install(tmp_path)
+        lumcore.set_lumerical_install(install_dir)
+
+        lumcore.InteropPaths.setLumericalInstallPath(str(install_dir))
+
+        assert lumcore.InteropPaths.LUMERICALINSTALLDIR == str(install_dir)
 
 
 class TestLumapiAlias:
@@ -177,7 +306,7 @@ class TestLumapiAlias:
         """Return the ``lumapi`` module loaded from the installation."""
         install_dir = _make_install(tmp_path)
         monkeypatch.setattr(autodiscovery, "locate_lumerical_install", lambda: str(install_dir))
-        lumcore._bootstrap_lumerical_environment()
+        lumcore._ensure_lumapi_loaded()
 
         alias_module = importlib.import_module("ansys.lumerical.core.lumapi")
 
@@ -188,7 +317,7 @@ class TestLumapiAlias:
         """Raise a descriptive ``ModuleNotFoundError`` when ``lumapi`` was not loaded."""
         monkeypatch.setattr(autodiscovery, "locate_lumerical_install", lambda: None)
         with pytest.warns(UserWarning):
-            lumcore._bootstrap_lumerical_environment()
+            lumcore._ensure_lumapi_loaded()
 
         with pytest.raises(ModuleNotFoundError, match="Lumerical installation not found") as exc_info:
             importlib.import_module("ansys.lumerical.core.lumapi")

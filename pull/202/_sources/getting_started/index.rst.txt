@@ -59,8 +59,8 @@ Requirements
 
 You must have an Ansys Lumerical GUI license along with Lumerical |supported_lum_release| or later on your computer to use PyLumerical. For more information, please visit the `licensing page <https://optics.ansys.com/hc/en-us/articles/360033862333-Lumerical-product-components-and-licensing-overview>`_ on the Ansys Optics website.
 
-Upon importing PyLumerical, the :doc:`autodiscovery <../api/autodiscovery>` logic automatically locates the Lumerical installation path and loads the Python API (``lumapi``) shipped with it.
-If autodiscovery fails, set the ``LUMERICAL_HOME`` environment variable before import and start a new Python session.
+The first time you use PyLumerical, the :doc:`autodiscovery <../api/autodiscovery>` logic automatically locates the Lumerical installation path and loads the Python API (``lumapi``) shipped with it.
+To use a specific installation, or if autodiscovery fails, call ``ansys.lumerical.core.set_lumerical_install()`` after import or set the ``LUMERICAL_HOME`` environment variable.
 
 To use the Lumerical photonic inverse design module lumopt2, you must have Ansys Lumerical FDTD™ version 2026 R1.2 or later installed on your computer. The autodiscovery logic automatically locates the lumopt2 module if it is available.
 

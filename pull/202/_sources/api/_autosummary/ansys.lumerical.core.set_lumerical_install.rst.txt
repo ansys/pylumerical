@@ -1,0 +1,6 @@
+﻿set\_lumerical\_install
+=======================
+
+.. currentmodule:: ansys.lumerical.core
+
+.. autofunction:: set_lumerical_install

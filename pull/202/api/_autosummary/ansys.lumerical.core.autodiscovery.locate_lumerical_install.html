@@ -75,7 +75,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="get_lumerical_api_python_path" href="ansys.lumerical.core.autodiscovery.get_lumerical_api_python_path.html" />
-    <link rel="prev" title="Autodiscovery" href="../autodiscovery.html" />
+    <link rel="prev" title="set_lumerical_install" href="ansys.lumerical.core.set_lumerical_install.html" />
   
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
@@ -520,6 +520,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../interface_class.html">Interface classes</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../simobject_class.html">Auxiliary classes</a></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../autodiscovery.html">Autodiscovery</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="ansys.lumerical.core.set_lumerical_install.html">set_lumerical_install</a></li>
 <li class="toctree-l2 current active"><a class="current reference internal" href="#">locate_lumerical_install</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ansys.lumerical.core.autodiscovery.get_lumerical_api_python_path.html">get_lumerical_api_python_path</a></li>
 <li class="toctree-l2"><a class="reference internal" href="ansys.lumerical.core.autodiscovery.get_lumapi_path.html">get_lumapi_path</a></li>
@@ -608,10 +609,10 @@
 <dl class="py function">
 <dt class="sig sig-object py" id="ansys.lumerical.core.autodiscovery.locate_lumerical_install">
 <span class="sig-prename descclassname"><span class="pre">ansys.lumerical.core.autodiscovery.</span></span><span class="sig-name descname"><span class="pre">locate_lumerical_install</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#ansys.lumerical.core.autodiscovery.locate_lumerical_install" title="Link to this definition">#</a></dt>
-<dd><p>Locate the installation directory and interop library directory for Lumerical software.</p>
-<p>This function attempts to identify the most recent installation path of Lumerical
-software and its associated Python interop library directory based on the operating
-system and predefined directory structures.</p>
+<dd><p>Locate the Lumerical installation directory.</p>
+<p>This function returns the installation named by the <code class="docutils literal notranslate"><span class="pre">LUMERICAL_HOME</span></code> environment
+variable, or else the newest installed release of Lumerical software that ships
+<code class="docutils literal notranslate"><span class="pre">api/python/lumapi.py</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
@@ -621,18 +622,23 @@ system and predefined directory structures.</p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><dl class="simple">
-<dt><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RuntimeError</span></code></a></dt><dd><p>If the operating system is not Windows or Linux.</p>
+<dt><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RuntimeError</span></code></a></dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">LUMERICAL_HOME</span></code> isn’t set and the operating system is not Windows or Linux.</p>
 </dd>
 </dl>
 </dd>
 </dl>
 <p class="rubric">Notes</p>
 <ul class="simple">
-<li><p>Checks the LUMERICAL_HOME environment variable first. If it points to an installation that contains
-<code class="docutils literal notranslate"><span class="pre">api/python/lumapi.py</span></code>, uses it. Otherwise, emits a <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#UserWarning" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">UserWarning</span></code></a> and continues searching.</p></li>
-<li><p>On Windows, the function first searches the registry, then searches under “C:\Program Files\Lumerical\” and
-“C:\Program Files\Ansys Inc\Lumerical”.</p></li>
-<li><p>On Linux, the function searches under “/opt/lumerical/” and “~/Ansys/ansys_inc/Lumerical”.</p></li>
+<li><p>If the LUMERICAL_HOME environment variable is set, returns it without searching, even if it doesn’t
+contain <code class="docutils literal notranslate"><span class="pre">api/python/lumapi.py</span></code>, so that the installation it names is never silently replaced.</p></li>
+<li><p>Otherwise, collects candidate installations from the <code class="docutils literal notranslate"><span class="pre">AWP_ROOT###</span></code> environment variables
+(<code class="docutils literal notranslate"><span class="pre">&lt;AWP_ROOT###&gt;/Lumerical</span></code>), the <code class="docutils literal notranslate"><span class="pre">HKLM\SOFTWARE\ANSYS,</span> <span class="pre">Inc.\Lumerical</span></code> and
+<code class="docutils literal notranslate"><span class="pre">HKLM\SOFTWARE\ANSYS,</span> <span class="pre">Inc.\Lumerical</span> <span class="pre">v###</span></code> registry keys on Windows, and the default installation
+locations, and returns the newest supported release that contains <code class="docutils literal notranslate"><span class="pre">api/python/lumapi.py</span></code>.</p></li>
+<li><p>The default installation locations on Windows are <code class="docutils literal notranslate"><span class="pre">%ProgramFiles%\Lumerical\v###</span></code> and
+<code class="docutils literal notranslate"><span class="pre">%ProgramFiles%\ANSYS</span> <span class="pre">Inc\v###\Lumerical</span></code>.</p></li>
+<li><p>The default installation locations on Linux are <code class="docutils literal notranslate"><span class="pre">/opt/lumerical/v###</span></code>, <code class="docutils literal notranslate"><span class="pre">/usr/ansys_inc/v###/Lumerical</span></code>,
+<code class="docutils literal notranslate"><span class="pre">/ansys_inc/v###/Lumerical</span></code>, and <code class="docutils literal notranslate"><span class="pre">~/Ansys/ansys_inc/v###/Lumerical</span></code>.</p></li>
 </ul>
 <p class="rubric">Examples</p>
 <p>Example 1: Use autodiscovery to locate a Lumerical installation in a default location.</p>
@@ -640,17 +646,24 @@ system and predefined directory structures.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="c1"># use lumapi ...</span>
 </pre></div>
 </div>
-<p>Example 2: Set the environment variable before importing the module.</p>
+<p>Example 2: Set the environment variable before using lumapi.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"LUMERICAL_HOME"</span><span class="p">]</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"C:\Program Files\Lumerical\v252</span><span class="se">\"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"LUMERICAL_HOME"</span><span class="p">]</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"C:\Program Files\Lumerical\v252"</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">ansys.lumerical.core</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">lumapi</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="c1"># use lumapi ...</span>
 </pre></div>
 </div>
+<p>Example 3: Choose the installation after importing the module.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">ansys.lumerical.core</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">lumapi</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">lumapi</span><span class="o">.</span><span class="n">set_lumerical_install</span><span class="p">(</span><span class="sa">r</span><span class="s2">"C:\Program Files\Lumerical\v252"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="c1"># use lumapi ...</span>
+</pre></div>
+</div>
 <p>If autodiscovery fails to find an installation, or the installation does not
-contain <code class="docutils literal notranslate"><span class="pre">api/python/lumapi.py</span></code>, a <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#UserWarning" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">UserWarning</span></code></a> is emitted and the
-Lumerical interface classes are not available. Set the <code class="docutils literal notranslate"><span class="pre">LUMERICAL_HOME</span></code>
-environment variable and start a new Python session.</p>
+contain <code class="docutils literal notranslate"><span class="pre">api/python/lumapi.py</span></code>, a <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#UserWarning" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">UserWarning</span></code></a> is emitted when <code class="docutils literal notranslate"><span class="pre">lumapi</span></code>
+is first used and the Lumerical interface classes are not available. Call
+<a class="reference internal" href="ansys.lumerical.core.set_lumerical_install.html#ansys.lumerical.core.set_lumerical_install" title="ansys.lumerical.core.set_lumerical_install"><code class="xref py py-func docutils literal notranslate"><span class="pre">ansys.lumerical.core.set_lumerical_install()</span></code></a> or set the <code class="docutils literal notranslate"><span class="pre">LUMERICAL_HOME</span></code>
+environment variable, and try again.</p>
 </dd></dl>
 
 </section>

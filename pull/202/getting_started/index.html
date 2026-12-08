@@ -632,8 +632,8 @@ Refer to the documentation of your IDE for instructions on how to use the virtua
 <section id="requirements">
 <h2>Requirements<a class="headerlink" href="#requirements" title="Link to this heading">#</a></h2>
 <p>You must have an Ansys Lumerical GUI license along with Lumerical 2022 R1 or later on your computer to use PyLumerical. For more information, please visit the <a class="reference external" href="https://optics.ansys.com/hc/en-us/articles/360033862333-Lumerical-product-components-and-licensing-overview">licensing page</a> on the Ansys Optics website.</p>
-<p>Upon importing PyLumerical, the <a class="reference internal" href="../api/autodiscovery.html"><span class="doc">autodiscovery</span></a> logic automatically locates the Lumerical installation path and loads the Python API (<code class="docutils literal notranslate"><span class="pre">lumapi</span></code>) shipped with it.
-If autodiscovery fails, set the <code class="docutils literal notranslate"><span class="pre">LUMERICAL_HOME</span></code> environment variable before import and start a new Python session.</p>
+<p>The first time you use PyLumerical, the <a class="reference internal" href="../api/autodiscovery.html"><span class="doc">autodiscovery</span></a> logic automatically locates the Lumerical installation path and loads the Python API (<code class="docutils literal notranslate"><span class="pre">lumapi</span></code>) shipped with it.
+To use a specific installation, or if autodiscovery fails, call <code class="docutils literal notranslate"><span class="pre">ansys.lumerical.core.set_lumerical_install()</span></code> after import or set the <code class="docutils literal notranslate"><span class="pre">LUMERICAL_HOME</span></code> environment variable.</p>
 <p>To use the Lumerical photonic inverse design module lumopt2, you must have Ansys Lumerical FDTD™ version 2026 R1.2 or later installed on your computer. The autodiscovery logic automatically locates the lumopt2 module if it is available.</p>
 </section>
 <section id="importing-modules">

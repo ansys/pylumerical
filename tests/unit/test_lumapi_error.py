@@ -26,16 +26,12 @@
 - test 02: Test 'Lumerical' object 'getv' method raises 'Failed to get variable' LumApiError
 - test 03: Test 'Lumerical' object 'putv' method raises "'SimObject' object has no attribute" LumApiError
 - test 04: Test 'Lumerical' object 'getObjectById' method raises 'Object ... not found' LumApiError
-- test 05: Test 'Lumerical' object 'getObjectBySelection' method raises 'in getid, no items are currently selected' LumApiError
+- test 05: Test 'Lumerical' object selection getters return empty results instead of raising when nothing is selected
 """
 
 import pytest
 
-import ansys.api.lumerical.lumapi as lumapi
-import ansys.lumerical.core.autodiscovery as autodiscovery
-
-base_install_path = autodiscovery.locate_lumerical_install()
-lumapi.InteropPaths.setLumericalInstallPath(base_install_path)
+import ansys.lumerical.core.lumapi as lumapi
 
 
 class TestLumApiError:
@@ -75,14 +71,12 @@ class TestLumApiError:
 
         assert "Object ::model::rect_2 not found" in str(ex_info.value)
 
-    def test_no_items_selected_error(self, setup_fdtd):
-        """Test 05: 'getObjectBySelection' raises LumApiError when nothing is selected.
+    def test_no_items_selected_does_not_raise(self, setup_fdtd):
+        """Test 05: Selection getters return empty results instead of raising LumApiError when nothing is selected.
 
-        The error message is 'in getid, no objects in the tree are currently selected'.
+        Lumerical reports 'in getid, no objects in the tree are currently selected', which lumapi handles.
         """
         setup_fdtd.unselectall()
 
-        with pytest.raises(lumapi.LumApiError) as ex_info:
-            _ = setup_fdtd.getObjectBySelection()
-
-        assert "in getid, no objects in the tree are currently selected" in str(ex_info.value)
+        assert setup_fdtd.getObjectBySelection() is None
+        assert setup_fdtd.getAllSelectedObjects() == []

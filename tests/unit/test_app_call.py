@@ -20,31 +20,27 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
-"""Test the lumapi 'appCall' and 'appCallWithConstructor' objects.
+"""Test the lumapi '_app_call' and '_app_call_with_constructor' functions.
 
-- test 01: Test 'appCall' object with ordered dict properties
-- test 02: Misused positional dict to 'appCall' raises LumApiError (exact message is argument-dependent)
-- test 03: Test 'appCallWithConstructor' object 'set' and 'get' methods
-- test 04: Test 'appCallWithConstructor' object raises 'type added doesn't have property' AttributeError
-- test 05: Test 'appCallWithConstructor' object raises 'use an ordered dict for properties' lumWarning
+- test 01: Test '_app_call' function with ordered dict properties
+- test 02: Misused positional dict to '_app_call' raises LumApiError (exact message is argument-dependent)
+- test 03: Test '_app_call_with_constructor' function 'set' and 'get' methods
+- test 04: Test '_app_call_with_constructor' function raises 'type added doesn't have property' AttributeError
+- test 05: Test '_app_call_with_constructor' function raises 'use an ordered dict for properties' lumWarning
 """
 
 from collections import OrderedDict
 
 import pytest
 
-import ansys.api.lumerical.lumapi as lumapi
-import ansys.lumerical.core.autodiscovery as autodiscovery
-
-base_install_path = autodiscovery.locate_lumerical_install()
-lumapi.InteropPaths.setLumericalInstallPath(base_install_path)
+import ansys.lumerical.core.lumapi as lumapi
 
 
 class TestAppCall:
-    """Test the lumapi 'appCall' and 'appCallWithConstructor' objects."""
+    """Test the lumapi '_app_call' and '_app_call_with_constructor' functions."""
 
     def test_appcall_with_ordered_dict_properties(self, setup_fdtd):
-        """Test 01: Test 'appCall' object with ordered dict properties."""
+        """Test 01: Test '_app_call' function with ordered dict properties."""
         prop_dict = OrderedDict(
             [
                 ("name", "monitor"),
@@ -61,7 +57,7 @@ class TestAppCall:
     def test_appcall_raises_obj_cannot_be_created(self, setup_fdtd):
         """Test 02: Passing a properties dict positionally (not via ``properties=``) is invalid.
 
-        ``appCall`` turns a dict into a list of keys, so Lumerical ``adddftmonitor`` is invoked
+        ``_app_call`` turns a dict into a list of keys, so Lumerical ``adddftmonitor`` is invoked
         with the wrong argument shape. The resulting LumApiError text depends on the product
         version (e.g. object creation failure vs. property set failure on a partially built object).
         """
@@ -81,9 +77,9 @@ class TestAppCall:
         assert "the requested object cannot be created" in msg or "unable to set property" in msg, ex_info.value
 
     def test_appcallwithconstructor_obj_set_and_get(self, setup_fdtd):
-        """Test 03: Test 'appCallWithConstructor' object 'set' and 'get' methods."""
+        """Test 03: Test '_app_call_with_constructor' function 'set' and 'get' methods."""
         name = "addtriangle"
-        method = (lambda x: lambda fdtd, *args, **kwargs: lumapi.appCallWithConstructor(fdtd, x, args, **kwargs))(name)
+        method = (lambda x: lambda fdtd, *args, **kwargs: lumapi._app_call_with_constructor(fdtd, x, args, **kwargs))(name)
         method.__name__ = str("my_addtriangle")
 
         setattr(setup_fdtd, "my_addtriangle", method)
@@ -97,7 +93,7 @@ class TestAppCall:
         assert obj.name == "triangle"
 
     def test_appcallwithconstructor_raises_no_property_error(self, setup_fdtd):
-        """Test 04: Test 'appCallWithConstructor' object raises 'type added doesn't have property' AttributeError."""
+        """Test 04: Test '_app_call_with_constructor' function raises 'type added doesn't have property' AttributeError."""
         prop_dict = OrderedDict(
             [
                 ("name", "monitor"),
@@ -115,7 +111,7 @@ class TestAppCall:
         assert "Type added by 'adddftmonitor' doesn't have 'override_global_monitor_settings' property" in str(ex_info.value)
 
     def test_appcallwithconstructor_raises_use_an_ordered_dict_warning(self, setup_fdtd):
-        """Test 05: Test 'appCallWithConstructor' object raises 'use an ordered dict for properties' lumWarning."""
+        """Test 05: Test '_app_call_with_constructor' function raises 'use an ordered dict for properties' lumWarning."""
         prop_dict = {
             "name": "monitor 2",
             "override global monitor settings": True,

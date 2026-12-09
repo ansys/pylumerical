@@ -126,10 +126,26 @@ def autodoc_skip_member_custom(app, what, name, obj, skip, options):
 nbsphinx_execute = "never"
 nbsphinx_custom_formats = {".py": ["jupytext.reads", {"fmt": ""}]}
 
+
+def find_example_attachments(examples_dir):
+    """Map example document names to matching attachment archives."""
+    attachments = {}
+    for py_file in examples_dir.rglob("*.py"):
+        attachment = py_file.parent / "attachment" / f"{py_file.stem}.zip"
+        if attachment.is_file():
+            docname = "examples/" + py_file.relative_to(examples_dir).with_suffix("").as_posix()
+            attachments[docname] = "examples/" + attachment.relative_to(examples_dir).as_posix()
+    return attachments
+
+
+example_attachments = {}
+
 # Conditionally configure nbsphinx_prolog if examples are enabled
 if build_examples:
+    example_attachments = find_example_attachments(pathlib.Path(__file__).resolve().parents[2] / "examples")
     nbsphinx_prolog = """
-.. grid:: 1 2 2 2
+{{% set attachment = env.config.example_attachments.get(env.docname) %}}
+.. grid:: {columns}
 
     .. grid-item::
 
@@ -150,11 +166,24 @@ if build_examples:
 
             :octicon:`download` Download Python script (.py)
 
+{{% if attachment %}}
+    .. grid-item::
+
+        .. button-link:: {base_path}/{attachment_file_path}
+            :color: secondary
+            :shadow:
+            :align: center
+
+            :octicon:`download` Download attachments (.zip)
+{{% endif %}}
+
 ----
 """.format(
         base_path=f"https://{cname}/version/{get_version_match(version)}",
+        columns="{{ '1 2 3 3' if attachment else '1 2 2 2' }}",
         py_file_path="{{ env.docname }}.py",
         ipynb_file_path="{{ env.docname }}.ipynb",
+        attachment_file_path="{{ attachment }}",
     )
 else:
     nbsphinx_prolog = ""
@@ -225,9 +254,10 @@ linkcheck_ignore = [
     "https://pypi.org/project/ansys-lumerical-core",
     "https://github.com/HIPS/autograd/blob/master/docs/tutorial.md",
     r"https://optics.ansys.com/hc/",  # ignore Zendesk articles because help center is not accessible by bots/crawlers
-    # Ignore example download links for .ipynb and .py files, these links do not work until a version is published
+    # Ignore example download links; these links do not work until a version is published
     rf"https://{cname}/version/{get_version_match(version)}/examples/.*\.ipynb",
     rf"https://{cname}/version/{get_version_match(version)}/examples/.*\.py",
+    rf"https://{cname}/version/{get_version_match(version)}/examples/(?:.*/)?attachment/.*\.zip",
     r"https://innovation.ansys.com/",  # Ignore innovation course links as it is also not accessible by crawlers
 ]
 
@@ -274,6 +304,7 @@ def _add_linenos(app, doctree):
 
 def setup(app):
     """Sphinx setup function."""
+    app.add_config_value("example_attachments", {}, "env")
     # Conditionally register example-related handlers if examples are enabled
     if build_examples:
         app.connect("builder-inited", copy_examples_to_source_dir)

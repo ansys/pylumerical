@@ -102,13 +102,13 @@ Testing
 
 PyLumerical uses `pytest`_ for testing.
 
+Most tests start Lumerical sessions, so they require a Lumerical installation that autodiscovery can locate. PyLumerical loads ``lumapi`` from that installation's ``api/python`` directory.
+
 To run tests, first install the test requirements seen in the previous section, and then run the following command in the root directory of the repository:
 
 .. code:: bash
 
-    pytest --cov="<path_to_virtual_environment>\Lib\site-packages\ansys\api\lumerical" --cov="<pylumerical_repository>\tests\unit" --cov-report=html:coverage_report --verbose
-
-Replace ``<path_to_virtual_environment>`` with the path to your virtual environment, and ``<pylumerical_repository>`` with the path to your local PyLumerical repository.
+    pytest --cov="ansys.lumerical.core" --cov="tests/unit" --cov-report=html:coverage_report --verbose
 
 Documentation
 -------------

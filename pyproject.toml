@@ -30,7 +30,6 @@ classifiers = [
 ]
 
 dependencies = [
-    "ansys-api-lumerical",
     "numpy>=1.26",
     "autograd>=1.6",
     "scipy>=1.10",
@@ -95,7 +94,7 @@ convention = "numpy"
 [tool.ruff.lint.isort]
 combine-as-imports = true
 force-sort-within-sections = true
-known-first-party = ["ansys.lumerical.core", "ansys.api.lumerical"]
+known-first-party = ["ansys.lumerical.core"]
 
 [tool.pydocstyle]
 convention = "numpy"

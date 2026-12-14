@@ -253,7 +253,8 @@ linkcheck_ignore = [
     "https://github.com/ansys/pylumerical/*",
     "https://pypi.org/project/ansys-lumerical-core",
     "https://github.com/HIPS/autograd/blob/master/docs/tutorial.md",
-    r"https://optics.ansys.com/hc/",  # ignore Zendesk articles because help center is not accessible by bots/crawlers
+    r"https://optics.ansys.com/hc/",
+    r"https://optics.synopsys.com/hc/",  # ignore Zendesk articles because help center is not accessible by bots/crawlers
     # Ignore example download links; these links do not work until a version is published
     rf"https://{cname}/version/{get_version_match(version)}/examples/.*\.ipynb",
     rf"https://{cname}/version/{get_version_match(version)}/examples/.*\.py",

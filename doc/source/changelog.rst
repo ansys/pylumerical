@@ -9,6 +9,106 @@ This document contains the release notes for the project.
 
 .. towncrier release notes start
 
+`0.5.0 <https://github.com/ansys/pylumerical/releases/tag/v0.5.0>`_ - December 15, 2026
+=======================================================================================
+
+.. tab-set::
+
+
+  .. tab-item:: Added
+
+    .. list-table::
+        :header-rows: 0
+        :widths: auto
+
+        * - Load lumapi from install
+          - `#202 <https://github.com/ansys/pylumerical/pull/202>`_
+
+
+  .. tab-item:: Documentation
+
+    .. list-table::
+        :header-rows: 0
+        :widths: auto
+
+        * - Example - diffraction grating rcwa
+          - `#139 <https://github.com/ansys/pylumerical/pull/139>`_
+
+        * - Example - lumopt2 Color Router lens
+          - `#162 <https://github.com/ansys/pylumerical/pull/162>`_
+
+        * - 2026 R1.4 Updates
+          - `#168 <https://github.com/ansys/pylumerical/pull/168>`_
+
+        * - Updated link for innovation course
+          - `#173 <https://github.com/ansys/pylumerical/pull/173>`_
+
+        * - Example - grating coupler (1) simulation setup
+          - `#174 <https://github.com/ansys/pylumerical/pull/174>`_
+
+        * - Example - enhance diffraction grating example with FDTD verific…
+          - `#177 <https://github.com/ansys/pylumerical/pull/177>`_
+
+        * - 2027 R1 Documentation update
+          - `#194 <https://github.com/ansys/pylumerical/pull/194>`_
+
+        * - Renamed zip file so it shows up in the example page
+          - `#208 <https://github.com/ansys/pylumerical/pull/208>`_
+
+
+  .. tab-item:: Dependencies
+
+    .. list-table::
+        :header-rows: 0
+        :widths: auto
+
+        * - Bump numpydoc from 1.10.0 to 1.11.0 in the pip-deps group across 1 directory
+          - `#175 <https://github.com/ansys/pylumerical/pull/175>`_
+
+        * - Bump jupytext from 1.19.5 to 1.19.6 in the pip-deps group
+          - `#180 <https://github.com/ansys/pylumerical/pull/180>`_
+
+        * - Bump pytest from 9.1.1 to 9.2.0 in the pip-deps group
+          - `#189 <https://github.com/ansys/pylumerical/pull/189>`_
+
+
+  .. tab-item:: Maintenance
+
+    .. list-table::
+        :header-rows: 0
+        :widths: auto
+
+        * - Bump the actions group across 1 directory with 2 updates
+          - `#164 <https://github.com/ansys/pylumerical/pull/164>`_, `#190 <https://github.com/ansys/pylumerical/pull/190>`_
+
+        * - Update CHANGELOG for v0.4.0
+          - `#165 <https://github.com/ansys/pylumerical/pull/165>`_, `#166 <https://github.com/ansys/pylumerical/pull/166>`_
+
+        * - Update version to 0.5.dev0 for future release
+          - `#167 <https://github.com/ansys/pylumerical/pull/167>`_
+
+        * - Update Docker image version to v261_4 in workflows
+          - `#171 <https://github.com/ansys/pylumerical/pull/171>`_
+
+        * - Bump the actions group across 1 directory with 3 updates
+          - `#176 <https://github.com/ansys/pylumerical/pull/176>`_
+
+        * - Bump the actions group with 2 updates
+          - `#182 <https://github.com/ansys/pylumerical/pull/182>`_
+
+        * - Update Docker image reference to use the public repository for Lumerical Unified
+          - `#184 <https://github.com/ansys/pylumerical/pull/184>`_
+
+        * - Bump the actions group with 4 updates
+          - `#185 <https://github.com/ansys/pylumerical/pull/185>`_
+
+        * - Add dependabot pre-commit configuration
+          - `#188 <https://github.com/ansys/pylumerical/pull/188>`_
+
+        * - Manual update of github ansys actions.
+          - `#206 <https://github.com/ansys/pylumerical/pull/206>`_
+
+
 `0.4.0 <https://github.com/ansys/pylumerical/releases/tag/v0.4.0>`_ - August 28, 2026
 =====================================================================================
 

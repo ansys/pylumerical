@@ -84,6 +84,13 @@ These examples demonstrates basic simulation automation using PyLumerical for va
 
       This example demonstrates how to simulate a grating coupler connecting a single-mode fiber on the surface of a photonic chip to an integrated waveguide.
 
+   .. grid-item-card:: Plasmonic Metasurface Color Filter
+      :link: examples/Single_Solver_Workflows/plasmonic_metasurface/plasmonic_metasurface
+      :link-type: doc
+
+      This example uses GPU-accelerated FDTD simulations to calculate the transmission spectra and structural colors of a plasmonic metasurface.
+      A nested sweep over the period and incident angle is used to generate a color map of the design space.
+
 Photonic inverse design
 ------------------------
 
@@ -138,6 +145,7 @@ These examples focuses on the use of the ``lumopt2`` module for photonic inverse
    examples/Single_Solver_Workflows/ring_resonator_interconnect/ring_resonator_interconnect
    examples/Single_Solver_Workflows/thermal_tuner_heat/thermal_tuner_heat
    examples/Single_Solver_Workflows/grating_coupler/grating_coupler
+   examples/Single_Solver_Workflows/plasmonic_metasurface/plasmonic_metasurface
 .. toctree::
    :hidden:
    :caption: Photonic inverse design

@@ -21,3 +21,8 @@ You can test your examples locally by running them as scripts, and you can test 
 By default, PyLumerical disables local builds of examples to speed up documentation builds. To enable examples in your local documentation build, set the environment variable ``BUILD_PYLUMERICAL_EXAMPLES=TRUE`` before building the documentation.
 
 See the `contributing section <../doc/source/contributing.rst>`_ for more information on building documentation locally, such as the dependencies required.
+
+Attachments
+-----------
+
+To offer supporting files for download, place a ZIP in an ``attachment`` folder beside the example script, using the same filename stem (for example, ``attachment/my_example.zip`` for ``my_example.py``). The documentation automatically adds an attachments download button when this ZIP exists; the notebook and Python download buttons remain unchanged.

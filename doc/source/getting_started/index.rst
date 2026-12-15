@@ -54,6 +54,14 @@ Then, upgrade pip to the latest version, and install PyLumerical with the packag
     PyLumerical is compatible with various Python IDEs including VS Code, Jupyter Notebook, and Cursor. After installation, you can use your preferred editor to start using PyLumerical.
     Refer to the documentation of your IDE for instructions on how to use the virtual environment.
 
+.. note::
+
+   When you update your Lumerical products, also update PyLumerical.
+
+   .. code:: bash
+
+      python -m pip install -U ansys-lumerical-core
+
 Requirements
 -------------
 

@@ -1,0 +1,6 @@
+﻿install\_emit\_method
+=====================
+
+.. currentmodule:: lumopt2.utils.emit_logging
+
+.. autofunction:: install_emit_method

@@ -1,0 +1,58 @@
+﻿BaseConstraint
+==============
+
+.. currentmodule:: lumopt2.constraints.base
+
+.. autoclass:: BaseConstraint
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      
+      BaseConstraint.evaluate
+      
+      
+      BaseConstraint.hard_metric
+      
+      
+      BaseConstraint.hard_violation
+      
+      
+      BaseConstraint.penalty
+      
+      
+      BaseConstraint.penalty_gradient
+      
+      
+      BaseConstraint.relative_violation
+      
+      
+      BaseConstraint.restoration_rows
+      
+      
+      BaseConstraint.soft_metric
+      
+      
+      BaseConstraint.soft_metric_gradient
+      
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      BaseConstraint.name
+      BaseConstraint.p
+      BaseConstraint.threshold
+      BaseConstraint.weight
+   
+   

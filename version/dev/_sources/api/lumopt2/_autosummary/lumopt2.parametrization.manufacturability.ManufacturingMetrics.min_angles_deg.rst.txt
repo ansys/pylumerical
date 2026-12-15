@@ -1,0 +1,6 @@
+min\_angles\_deg
+================
+
+.. currentmodule:: lumopt2.parametrization.manufacturability
+
+.. autoproperty:: ManufacturingMetrics.min_angles_deg

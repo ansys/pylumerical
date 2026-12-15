@@ -1,0 +1,6 @@
+﻿mirror\_vertices
+================
+
+.. currentmodule:: lumopt2.parametrization.shape_geometry
+
+.. autofunction:: mirror_vertices

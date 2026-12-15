@@ -1,0 +1,6 @@
+area
+====
+
+.. currentmodule:: lumopt2.parametrization.manufacturability
+
+.. autoattribute:: ManufacturingMetricsGradient.area

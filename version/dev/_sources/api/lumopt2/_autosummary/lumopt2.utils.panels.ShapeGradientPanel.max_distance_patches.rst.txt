@@ -1,0 +1,6 @@
+max\_distance\_patches
+======================
+
+.. currentmodule:: lumopt2.utils.panels
+
+.. autoattribute:: ShapeGradientPanel.max_distance_patches

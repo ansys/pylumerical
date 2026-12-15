@@ -1,0 +1,6 @@
+create\_project\_folder
+=======================
+
+.. currentmodule:: lumopt2.fom.farfield_fom
+
+.. automethod:: FarfieldFom.create_project_folder

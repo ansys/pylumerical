@@ -1,0 +1,6 @@
+DEFAULT\_SAMPLE\_OFFSET\_FRAC
+=============================
+
+.. currentmodule:: lumopt2.gradient.gradient_surface
+
+.. autoattribute:: GradientSurface.DEFAULT_SAMPLE_OFFSET_FRAC

@@ -1,0 +1,6 @@
+kind
+====
+
+.. currentmodule:: lumopt2.parametrization.manufacturability
+
+.. autoattribute:: DrcViolation.kind

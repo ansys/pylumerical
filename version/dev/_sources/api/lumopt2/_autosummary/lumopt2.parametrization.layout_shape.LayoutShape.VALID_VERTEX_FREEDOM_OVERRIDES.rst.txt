@@ -1,0 +1,6 @@
+VALID\_VERTEX\_FREEDOM\_OVERRIDES
+=================================
+
+.. currentmodule:: lumopt2.parametrization.layout_shape
+
+.. autoattribute:: LayoutShape.VALID_VERTEX_FREEDOM_OVERRIDES

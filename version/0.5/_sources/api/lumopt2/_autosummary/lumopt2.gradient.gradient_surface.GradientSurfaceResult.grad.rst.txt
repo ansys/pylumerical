@@ -1,0 +1,6 @@
+grad
+====
+
+.. currentmodule:: lumopt2.gradient.gradient_surface
+
+.. autoattribute:: GradientSurfaceResult.grad

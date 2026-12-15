@@ -1,0 +1,28 @@
+﻿ConstraintEvaluation
+====================
+
+.. currentmodule:: lumopt2.constraints.base
+
+.. autoclass:: ConstraintEvaluation
+
+   
+
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      ConstraintEvaluation.hard_metric
+      ConstraintEvaluation.hard_violation
+      ConstraintEvaluation.name
+      ConstraintEvaluation.soft_metric
+      ConstraintEvaluation.threshold
+      ConstraintEvaluation.violation
+      ConstraintEvaluation.penalty
+   
+   

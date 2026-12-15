@@ -1,0 +1,6 @@
+n\_iter
+=======
+
+.. currentmodule:: lumopt2.constraints.restoration
+
+.. autoattribute:: RestorationResult.n_iter

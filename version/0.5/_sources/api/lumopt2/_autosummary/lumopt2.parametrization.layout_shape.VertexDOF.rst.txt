@@ -1,0 +1,26 @@
+﻿VertexDOF
+=========
+
+.. currentmodule:: lumopt2.parametrization.layout_shape
+
+.. autoclass:: VertexDOF
+
+   
+
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      VertexDOF.movable
+      VertexDOF.vertex_index
+      VertexDOF.initial_position
+      VertexDOF.outward_normal
+      VertexDOF.bounds
+   
+   

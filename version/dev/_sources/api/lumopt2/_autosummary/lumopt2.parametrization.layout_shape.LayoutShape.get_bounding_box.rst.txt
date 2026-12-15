@@ -1,0 +1,6 @@
+get\_bounding\_box
+==================
+
+.. currentmodule:: lumopt2.parametrization.layout_shape
+
+.. automethod:: LayoutShape.get_bounding_box

@@ -1,0 +1,6 @@
+min\_area\_um2
+==============
+
+.. currentmodule:: lumopt2.constraints.manufacturing
+
+.. autoproperty:: MinAreaConstraint.min_area_um2

@@ -1,0 +1,6 @@
+min\_edge\_nm
+=============
+
+.. currentmodule:: lumopt2.constraints.manufacturing
+
+.. autoproperty:: MinEdgeLengthConstraint.min_edge_nm

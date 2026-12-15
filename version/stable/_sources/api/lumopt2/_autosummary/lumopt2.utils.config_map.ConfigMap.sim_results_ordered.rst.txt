@@ -1,0 +1,6 @@
+sim\_results\_ordered
+=====================
+
+.. currentmodule:: lumopt2.utils.config_map
+
+.. autoproperty:: ConfigMap.sim_results_ordered

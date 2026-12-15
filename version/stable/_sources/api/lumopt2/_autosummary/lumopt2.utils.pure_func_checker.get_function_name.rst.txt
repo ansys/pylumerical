@@ -1,0 +1,6 @@
+﻿get\_function\_name
+===================
+
+.. currentmodule:: lumopt2.utils.pure_func_checker
+
+.. autofunction:: get_function_name

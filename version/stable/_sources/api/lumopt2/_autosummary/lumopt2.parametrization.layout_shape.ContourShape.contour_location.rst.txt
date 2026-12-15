@@ -1,0 +1,6 @@
+contour\_location
+=================
+
+.. currentmodule:: lumopt2.parametrization.layout_shape
+
+.. autoattribute:: ContourShape.contour_location

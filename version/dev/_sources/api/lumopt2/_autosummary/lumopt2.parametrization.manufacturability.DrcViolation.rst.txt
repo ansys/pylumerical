@@ -1,0 +1,26 @@
+﻿DrcViolation
+============
+
+.. currentmodule:: lumopt2.parametrization.manufacturability
+
+.. autoclass:: DrcViolation
+
+   
+
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      DrcViolation.polygon_index
+      DrcViolation.edge_index
+      DrcViolation.kind
+      DrcViolation.position
+      DrcViolation.area
+   
+   

@@ -1,0 +1,6 @@
+﻿capture\_and\_serialize
+=======================
+
+.. currentmodule:: lumopt2.utils.burst_capture
+
+.. autofunction:: capture_and_serialize

@@ -1,0 +1,6 @@
+threshold
+=========
+
+.. currentmodule:: lumopt2.constraints.manufacturing
+
+.. autoproperty:: MinAngleConstraint.threshold

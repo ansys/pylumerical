@@ -1,0 +1,6 @@
+compute\_manufacturing\_metrics\_gradient
+=========================================
+
+.. currentmodule:: lumopt2.parametrization.manufacturability
+
+.. automethod:: ManufacturabilityMixin.compute_manufacturing_metrics_gradient

@@ -1,0 +1,6 @@
+﻿unfold\_clipped\_polygon
+========================
+
+.. currentmodule:: lumopt2.parametrization.shape_geometry
+
+.. autofunction:: unfold_clipped_polygon

@@ -1,0 +1,6 @@
+show\_field\_background
+=======================
+
+.. currentmodule:: lumopt2.utils.panels
+
+.. autoattribute:: ShapeGradientPanel.show_field_background

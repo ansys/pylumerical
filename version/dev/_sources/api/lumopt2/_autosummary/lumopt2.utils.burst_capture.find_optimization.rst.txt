@@ -1,0 +1,6 @@
+﻿find\_optimization
+==================
+
+.. currentmodule:: lumopt2.utils.burst_capture
+
+.. autofunction:: find_optimization

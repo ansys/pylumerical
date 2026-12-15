@@ -1,0 +1,6 @@
+﻿decode\_plain\_value
+====================
+
+.. currentmodule:: lumopt2.utils.custom_serializers
+
+.. autofunction:: decode_plain_value

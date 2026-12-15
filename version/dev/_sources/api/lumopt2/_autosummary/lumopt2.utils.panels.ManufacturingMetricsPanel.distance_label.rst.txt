@@ -1,0 +1,6 @@
+distance\_label
+===============
+
+.. currentmodule:: lumopt2.utils.panels
+
+.. autoattribute:: ManufacturingMetricsPanel.distance_label

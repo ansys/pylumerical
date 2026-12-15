@@ -1,0 +1,52 @@
+﻿ConstraintSet
+=============
+
+.. currentmodule:: lumopt2.constraints.aggregator
+
+.. autoclass:: ConstraintSet
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      
+      ConstraintSet.evaluate_all
+      
+      
+      ConstraintSet.from_optional
+      
+      
+      ConstraintSet.hard_violations
+      
+      
+      ConstraintSet.is_feasible
+      
+      
+      ConstraintSet.max_hard_violation
+      
+      
+      ConstraintSet.penalty
+      
+      
+      ConstraintSet.penalty_gradient
+      
+      
+      ConstraintSet.penalty_gradient_breakdown
+      
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      ConstraintSet.constraints
+   
+   

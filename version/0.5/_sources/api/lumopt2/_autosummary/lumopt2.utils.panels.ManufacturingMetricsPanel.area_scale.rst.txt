@@ -1,0 +1,6 @@
+area\_scale
+===========
+
+.. currentmodule:: lumopt2.utils.panels
+
+.. autoattribute:: ManufacturingMetricsPanel.area_scale

@@ -1,0 +1,6 @@
+﻿thread\_count\_and\_mem
+=======================
+
+.. currentmodule:: lumopt2.utils.resource_estimator
+
+.. autofunction:: thread_count_and_mem

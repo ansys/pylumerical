@@ -1,0 +1,6 @@
+﻿make\_emit\_handler
+===================
+
+.. currentmodule:: lumopt2.utils.emit_logging
+
+.. autofunction:: make_emit_handler

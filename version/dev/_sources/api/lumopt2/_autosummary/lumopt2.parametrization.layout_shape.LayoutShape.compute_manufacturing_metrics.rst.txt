@@ -1,0 +1,6 @@
+compute\_manufacturing\_metrics
+===============================
+
+.. currentmodule:: lumopt2.parametrization.layout_shape
+
+.. automethod:: LayoutShape.compute_manufacturing_metrics

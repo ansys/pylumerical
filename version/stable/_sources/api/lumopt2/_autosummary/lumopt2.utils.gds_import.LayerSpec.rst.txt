@@ -1,0 +1,23 @@
+﻿LayerSpec
+=========
+
+.. currentmodule:: lumopt2.utils.gds_import
+
+.. autoclass:: LayerSpec
+
+   
+
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      LayerSpec.datatype
+      LayerSpec.layer
+   
+   

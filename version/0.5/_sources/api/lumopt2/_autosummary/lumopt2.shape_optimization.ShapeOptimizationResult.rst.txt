@@ -1,0 +1,28 @@
+﻿ShapeOptimizationResult
+=======================
+
+.. currentmodule:: lumopt2.shape_optimization
+
+.. autoclass:: ShapeOptimizationResult
+
+   
+
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      ShapeOptimizationResult.simulation_files
+      ShapeOptimizationResult.status
+      ShapeOptimizationResult.initial_fom
+      ShapeOptimizationResult.final_fom
+      ShapeOptimizationResult.output_gds
+      ShapeOptimizationResult.report
+      ShapeOptimizationResult.message
+   
+   

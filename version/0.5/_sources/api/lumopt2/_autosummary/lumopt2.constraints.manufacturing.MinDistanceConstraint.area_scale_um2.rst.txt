@@ -1,0 +1,6 @@
+area\_scale\_um2
+================
+
+.. currentmodule:: lumopt2.constraints.manufacturing
+
+.. autoproperty:: MinDistanceConstraint.area_scale_um2

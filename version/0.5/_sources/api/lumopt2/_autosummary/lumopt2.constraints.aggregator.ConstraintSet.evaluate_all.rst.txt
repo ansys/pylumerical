@@ -1,0 +1,6 @@
+evaluate\_all
+=============
+
+.. currentmodule:: lumopt2.constraints.aggregator
+
+.. automethod:: ConstraintSet.evaluate_all

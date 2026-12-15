@@ -1,0 +1,24 @@
+﻿BurstDeSerializer
+=================
+
+.. currentmodule:: lumopt2.utils.burst_serdes
+
+.. autoclass:: BurstDeSerializer
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      
+      BurstDeSerializer.setup_and_run
+      
+   
+   
+
+   
+   
+   

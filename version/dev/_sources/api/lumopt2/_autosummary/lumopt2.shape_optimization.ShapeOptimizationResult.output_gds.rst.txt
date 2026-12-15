@@ -1,0 +1,6 @@
+output\_gds
+===========
+
+.. currentmodule:: lumopt2.shape_optimization
+
+.. autoattribute:: ShapeOptimizationResult.output_gds

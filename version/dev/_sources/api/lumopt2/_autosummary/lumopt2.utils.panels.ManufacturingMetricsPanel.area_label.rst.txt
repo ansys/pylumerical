@@ -1,0 +1,6 @@
+area\_label
+===========
+
+.. currentmodule:: lumopt2.utils.panels
+
+.. autoattribute:: ManufacturingMetricsPanel.area_label

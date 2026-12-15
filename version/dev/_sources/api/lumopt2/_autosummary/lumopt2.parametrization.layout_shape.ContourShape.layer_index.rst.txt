@@ -1,0 +1,6 @@
+layer\_index
+============
+
+.. currentmodule:: lumopt2.parametrization.layout_shape
+
+.. autoattribute:: ContourShape.layer_index

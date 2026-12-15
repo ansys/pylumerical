@@ -1,0 +1,6 @@
+material\_outside
+=================
+
+.. currentmodule:: lumopt2.parametrization.layout_shape
+
+.. autoattribute:: ContourShape.material_outside

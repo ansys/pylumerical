@@ -1,0 +1,6 @@
+angle\_limit
+============
+
+.. currentmodule:: lumopt2.shape_optimization
+
+.. autoattribute:: DesignRules.angle_limit

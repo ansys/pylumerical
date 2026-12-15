@@ -1,0 +1,6 @@
+﻿classify\_globals
+=================
+
+.. currentmodule:: lumopt2.utils.burst_capture
+
+.. autofunction:: classify_globals

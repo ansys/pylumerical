@@ -1,0 +1,59 @@
+﻿MinAreaConstraint
+=================
+
+.. currentmodule:: lumopt2.constraints.manufacturing
+
+.. autoclass:: MinAreaConstraint
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      
+      MinAreaConstraint.evaluate
+      
+      
+      MinAreaConstraint.hard_metric
+      
+      
+      MinAreaConstraint.hard_violation
+      
+      
+      MinAreaConstraint.penalty
+      
+      
+      MinAreaConstraint.penalty_gradient
+      
+      
+      MinAreaConstraint.relative_violation
+      
+      
+      MinAreaConstraint.restoration_rows
+      
+      
+      MinAreaConstraint.soft_metric
+      
+      
+      MinAreaConstraint.soft_metric_gradient
+      
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      MinAreaConstraint.min_area_um2
+      MinAreaConstraint.name
+      MinAreaConstraint.p
+      MinAreaConstraint.threshold
+      MinAreaConstraint.weight
+   
+   

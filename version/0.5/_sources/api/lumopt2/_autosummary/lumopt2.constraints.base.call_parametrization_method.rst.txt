@@ -1,0 +1,6 @@
+﻿call\_parametrization\_method
+=============================
+
+.. currentmodule:: lumopt2.constraints.base
+
+.. autofunction:: call_parametrization_method

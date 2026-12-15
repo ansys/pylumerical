@@ -1,0 +1,6 @@
+datatype
+========
+
+.. currentmodule:: lumopt2.utils.gds_import
+
+.. autoattribute:: LayerSpec.datatype

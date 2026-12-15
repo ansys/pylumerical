@@ -1,0 +1,6 @@
+soft\_metric
+============
+
+.. currentmodule:: lumopt2.constraints.manufacturing
+
+.. automethod:: MinAngleConstraint.soft_metric

@@ -1,0 +1,6 @@
+﻿resolve\_serialized\_class
+==========================
+
+.. currentmodule:: lumopt2.utils.custom_serializers
+
+.. autofunction:: resolve_serialized_class

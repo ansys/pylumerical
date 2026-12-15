@@ -1,0 +1,6 @@
+hard\_metric
+============
+
+.. currentmodule:: lumopt2.constraints.base
+
+.. autoattribute:: ConstraintEvaluation.hard_metric

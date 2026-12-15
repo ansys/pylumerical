@@ -1,0 +1,6 @@
+﻿dispatch\_soft\_metric
+======================
+
+.. currentmodule:: lumopt2.constraints.base
+
+.. autofunction:: dispatch_soft_metric

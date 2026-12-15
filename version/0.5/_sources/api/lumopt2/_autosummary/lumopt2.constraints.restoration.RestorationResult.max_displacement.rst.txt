@@ -1,0 +1,6 @@
+max\_displacement
+=================
+
+.. currentmodule:: lumopt2.constraints.restoration
+
+.. autoattribute:: RestorationResult.max_displacement

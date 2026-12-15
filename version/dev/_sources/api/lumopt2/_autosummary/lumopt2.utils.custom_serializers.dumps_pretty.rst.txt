@@ -1,0 +1,6 @@
+﻿dumps\_pretty
+=============
+
+.. currentmodule:: lumopt2.utils.custom_serializers
+
+.. autofunction:: dumps_pretty

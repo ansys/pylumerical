@@ -1,0 +1,6 @@
+VALID\_VERTEX\_FREEDOMS
+=======================
+
+.. currentmodule:: lumopt2.parametrization.layout_shape
+
+.. autoattribute:: LayoutShape.VALID_VERTEX_FREEDOMS

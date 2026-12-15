@@ -1,0 +1,6 @@
+restoration\_rows
+=================
+
+.. currentmodule:: lumopt2.constraints.manufacturing
+
+.. automethod:: MinAngleConstraint.restoration_rows

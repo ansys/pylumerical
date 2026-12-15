@@ -1,0 +1,6 @@
+violation\_area\_um2
+====================
+
+.. currentmodule:: lumopt2.constraints.manufacturing
+
+.. automethod:: MinDistanceConstraint.violation_area_um2

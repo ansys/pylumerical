@@ -1,0 +1,6 @@
+final\_fom
+==========
+
+.. currentmodule:: lumopt2.shape_optimization
+
+.. autoattribute:: ShapeOptimizationResult.final_fom

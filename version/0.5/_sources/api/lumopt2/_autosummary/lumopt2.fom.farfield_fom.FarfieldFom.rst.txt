@@ -1,0 +1,58 @@
+﻿FarfieldFom
+===========
+
+.. currentmodule:: lumopt2.fom.farfield_fom
+
+.. autoclass:: FarfieldFom
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      
+      FarfieldFom.calculate_fom
+      
+      
+      FarfieldFom.calculate_gradient_fields
+      
+      
+      FarfieldFom.create_project_folder
+      
+      
+      FarfieldFom.dipole_base_amplitude
+      
+      
+      FarfieldFom.get_adjoint_fields
+      
+      
+      FarfieldFom.get_jacobian
+      
+      
+      FarfieldFom.get_scaling_factor
+      
+      
+      FarfieldFom.iter_per_wavelength_adjoint_data
+      
+      
+      FarfieldFom.set_project_name
+      
+      
+      FarfieldFom.setup_adjoint_simulation
+      
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      FarfieldFom.supports_concurrent_adjoint
+   
+   

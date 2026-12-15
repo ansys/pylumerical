@@ -1,0 +1,37 @@
+﻿BurstSerializer
+===============
+
+.. currentmodule:: lumopt2.utils.burst_serdes
+
+.. autoclass:: BurstSerializer
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      
+      BurstSerializer.append_code_to_file
+      
+      
+      BurstSerializer.fdtd_memory_estimate
+      
+      
+      BurstSerializer.run_serialization_script
+      
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      BurstSerializer.APPENDED_TEXT
+   
+   

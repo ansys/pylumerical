@@ -1,0 +1,6 @@
+softmin\_area\_gradient
+=======================
+
+.. currentmodule:: lumopt2.parametrization.layout_shape
+
+.. automethod:: LayoutShape.softmin_area_gradient

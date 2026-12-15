@@ -1,0 +1,6 @@
+min\_edge\_length
+=================
+
+.. currentmodule:: lumopt2.parametrization.manufacturability
+
+.. automethod:: ManufacturabilityMixin.min_edge_length

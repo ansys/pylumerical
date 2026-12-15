@@ -1,0 +1,6 @@
+soft\_metric\_gradient
+======================
+
+.. currentmodule:: lumopt2.constraints.manufacturing
+
+.. automethod:: MinEdgeLengthConstraint.soft_metric_gradient

@@ -1,0 +1,6 @@
+min\_area
+=========
+
+.. currentmodule:: lumopt2.shape_optimization
+
+.. autoattribute:: DesignRules.min_area

@@ -1,0 +1,6 @@
+edge\_dF\_dh\_s
+===============
+
+.. currentmodule:: lumopt2.gradient.gradient_surface
+
+.. autoattribute:: GradientSurfaceResult.edge_dF_dh_s

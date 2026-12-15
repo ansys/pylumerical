@@ -1,0 +1,6 @@
+edge\_tangent\_and\_length
+==========================
+
+.. currentmodule:: lumopt2.gradient.gradient_surface
+
+.. automethod:: GradientSurface.edge_tangent_and_length

@@ -1,0 +1,6 @@
+penalty\_gradient
+=================
+
+.. currentmodule:: lumopt2.constraints.manufacturing
+
+.. automethod:: MinAreaConstraint.penalty_gradient

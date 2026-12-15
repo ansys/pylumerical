@@ -1,0 +1,6 @@
+min\_angle\_deg
+===============
+
+.. currentmodule:: lumopt2.constraints.manufacturing
+
+.. autoproperty:: MinAngleConstraint.min_angle_deg

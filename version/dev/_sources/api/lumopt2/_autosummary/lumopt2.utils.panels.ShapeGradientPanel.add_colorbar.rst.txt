@@ -1,0 +1,6 @@
+add\_colorbar
+=============
+
+.. currentmodule:: lumopt2.utils.panels
+
+.. autoattribute:: ShapeGradientPanel.add_colorbar

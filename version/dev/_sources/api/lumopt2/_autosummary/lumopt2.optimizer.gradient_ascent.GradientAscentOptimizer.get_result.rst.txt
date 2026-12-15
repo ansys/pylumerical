@@ -1,0 +1,6 @@
+get\_result
+===========
+
+.. currentmodule:: lumopt2.optimizer.gradient_ascent
+
+.. automethod:: GradientAscentOptimizer.get_result

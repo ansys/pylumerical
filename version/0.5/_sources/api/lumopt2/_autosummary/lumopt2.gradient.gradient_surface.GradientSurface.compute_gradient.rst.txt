@@ -1,0 +1,6 @@
+compute\_gradient
+=================
+
+.. currentmodule:: lumopt2.gradient.gradient_surface
+
+.. automethod:: GradientSurface.compute_gradient

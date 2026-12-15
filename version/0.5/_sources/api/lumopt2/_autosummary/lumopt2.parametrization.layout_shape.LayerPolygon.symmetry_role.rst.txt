@@ -1,0 +1,6 @@
+symmetry\_role
+==============
+
+.. currentmodule:: lumopt2.parametrization.layout_shape
+
+.. autoattribute:: LayerPolygon.symmetry_role

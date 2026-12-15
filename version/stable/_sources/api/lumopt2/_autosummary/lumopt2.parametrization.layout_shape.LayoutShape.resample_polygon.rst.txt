@@ -1,0 +1,6 @@
+resample\_polygon
+=================
+
+.. currentmodule:: lumopt2.parametrization.layout_shape
+
+.. automethod:: LayoutShape.resample_polygon

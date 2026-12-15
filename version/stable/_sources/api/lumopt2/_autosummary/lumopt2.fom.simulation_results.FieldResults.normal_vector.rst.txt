@@ -1,0 +1,6 @@
+normal\_vector
+==============
+
+.. currentmodule:: lumopt2.fom.simulation_results
+
+.. autoproperty:: FieldResults.normal_vector

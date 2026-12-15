@@ -1,0 +1,6 @@
+initial\_position
+=================
+
+.. currentmodule:: lumopt2.parametrization.layout_shape
+
+.. autoattribute:: VertexDOF.initial_position

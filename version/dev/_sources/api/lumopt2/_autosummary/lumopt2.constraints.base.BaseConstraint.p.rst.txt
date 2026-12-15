@@ -1,0 +1,6 @@
+p
+=
+
+.. currentmodule:: lumopt2.constraints.base
+
+.. autoproperty:: BaseConstraint.p

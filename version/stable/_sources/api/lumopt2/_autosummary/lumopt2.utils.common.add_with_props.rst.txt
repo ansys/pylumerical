@@ -1,0 +1,6 @@
+﻿add\_with\_props
+================
+
+.. currentmodule:: lumopt2.utils.common
+
+.. autofunction:: add_with_props

@@ -1,0 +1,6 @@
+﻿collapse\_numeric\_arrays
+=========================
+
+.. currentmodule:: lumopt2.utils.custom_serializers
+
+.. autofunction:: collapse_numeric_arrays

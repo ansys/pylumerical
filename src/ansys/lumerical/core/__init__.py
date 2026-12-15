@@ -68,7 +68,7 @@ _lumapi_unavailable_message = _INSTALL_NOT_FOUND_MESSAGE
 _lumapi_lock = threading.RLock()
 """Serializes loading ``lumapi`` so that concurrent first uses load it once."""
 
-__version__ = "0.5.dev0"
+__version__ = "0.5.0"
 """Lumerical API version."""
 
 

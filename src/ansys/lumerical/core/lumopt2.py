@@ -22,11 +22,10 @@
 
 """Compatibility alias for importing bundled ``lumopt2`` from PyLumerical namespace."""
 
-from importlib import import_module
 import sys
 
 try:
-    _lumopt2_module = import_module("lumopt2")
+    import lumopt2 as _lumopt2_module
 except ModuleNotFoundError as exc:
     # Only rewrap when ``lumopt2`` itself is missing. Leave errors about other
     # modules (e.g. a missing transitive dependency of lumopt2) untouched so the
@@ -37,8 +36,9 @@ except ModuleNotFoundError as exc:
         "Could not import bundled 'lumopt2' as 'ansys.lumerical.core.lumopt2'. "
         "This alias requires a Lumerical installation whose 'api/python' directory "
         "contains a 'lumopt2' package. Ensure autodiscovery can locate the install "
-        "(for example by setting the LUMERICAL_HOME environment variable) and that "
-        "the installed Lumerical version bundles lumopt2.",
+        "(for example by calling ansys.lumerical.core.set_lumerical_install() or setting "
+        "the LUMERICAL_HOME environment variable) and that the installed Lumerical "
+        "version bundles lumopt2.",
         name="lumopt2",
     ) from exc
 sys.modules[__name__] = _lumopt2_module

@@ -1,18 +1,17 @@
 Running lumopt2 optimization on a cluster with Slurm
 ====================================================
 
-.. warning::
-
-    Running ``lumopt2`` with Slurm is an initial release. The following limitations current apply:
-
-    1. On a cluster where resources are being heavily utilized, ``lumopt2`` may hang, and you need to manually cancel the optimization as a result. This is due to Slurm job records being expunged from memory quickly after completion. As a workaround, configure the ``slurm.conf`` file on the Slurm cluster with a large ``MinJobAge`` attribute, greater than 36000 seconds. This may require administrator access.
-    2. For :py:class:`~lumopt2.core.project_config.ProjectConfig` objects, the slurm runner does not support Python callables, only ``.lsf`` files.
-
-
 You can run ``lumopt2`` optimizations on a compute cluster with the Slurm job scheduler using the :py:class:`~lumopt2.utils.runner.SlurmRunner` class.
 This allows you to utilize high-performance computing resources for your optimization tasks.
 
 Prior to creating optimization scripts for running on a cluster, ensure that your cluster is configured for Lumerical. For further information, see `Running lumerical on a local on-presmise cluster <https://optics.ansys.com/hc/en-us/articles/4408499754003-Running-Lumerical-on-a-Local-On-premise-Cluster>`_.
+
+.. warning::
+
+    Running using a Slurm cluster supports only the following parametrization types:
+
+    - :py:class:`~lumopt2.parametrization.Parametrization`
+    - :py:class:`~lumopt2.parametrization.ClosedCurve`
 
 Overview
 --------

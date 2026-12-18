@@ -28,15 +28,15 @@ params = np.ones(num_cyl) * 0.075e-6
 
 ## FIGURE OF MERIT ##
 # Sum of field intensity at 'focus' normalized by sum of field intensity at 'norm'
-intensity_focus = lmpt.FieldResults(monitor_name="focus", metric="intensity", wavelengths=940e-9)
-intensity_norm = lmpt.FieldResults(monitor_name="norm", metric="intensity", wavelengths=940e-9)
+intensity_focus = lmpt.FieldResults(monitor_name="focus", metric="transmission", wavelengths=940e-9)
+intensity_reflect = lmpt.FieldResults(monitor_name="reflect", metric="transmission", wavelengths=940e-9)
 
 
 def custom_fct(result_list):
-    return result_list[0] / result_list[1]
+    return -result_list[0] / (1+result_list[1])
 
 
-fom = lmpt.Fom([intensity_focus, intensity_norm], fct=custom_fct)
+fom = lmpt.Fom([intensity_focus, intensity_reflect], fct=custom_fct)
 
 ## PROJECT CONFIGURATION ##
 project = lmpt.Project(
@@ -49,7 +49,6 @@ project = lmpt.Project(
 
 ## VALIDATION ##
 project.visualize_fom(params=params)  # Test Figure of Merit
-
 ## OPTIMIZATION ##
 optimizer = lmpt.ScipyOptimizer(bounds=bounds, max_iter=15, gtol=1e-9)
 visualizer = lmpt.GraphicalVisualizer()

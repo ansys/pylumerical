@@ -84,6 +84,13 @@ These examples demonstrates basic simulation automation using PyLumerical for va
 
       This example demonstrates how to simulate a grating coupler connecting a single-mode fiber on the surface of a photonic chip to an integrated waveguide.
 
+   .. grid-item-card:: Reflective Polarizer (STACK)
+      :link: examples/Single_Solver_Workflows/reflective_polarizer/reflective_polarizer
+      :link-type: doc
+
+      This example demonstrates the optical response of a multilayer birefringent reflective polarizer using the STACK solver.
+      It calculates the reflectance of p- and s-polarized light as a function of wavelength and incidence angle.
+
 Photonic inverse design
 ------------------------
 

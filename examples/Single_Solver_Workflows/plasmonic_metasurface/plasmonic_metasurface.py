@@ -7,15 +7,15 @@
 # The resonance wavelength is strongly influenced by the metasurface period,
 # while the response remains relatively insensitive to polarization due to the structure's two-dimensional symmetry.
 #
-# Edit MAP_PERIODS_M, MAP_ANGLES_DEG, FREQUENCY_POINTS, and WAVELENGTH_RANGE_M below to define the design space. 
-# 
-# The workflow is split into two stages. 
+# Edit MAP_PERIODS_M, MAP_ANGLES_DEG, FREQUENCY_POINTS, and WAVELENGTH_RANGE_M below to define the design space.
+#
+# The workflow is split into two stages.
 # The script first builds a new FDTD model using the geometry and material properties extracted from the current metasurface design,
 # saves a fresh FSP file in the results directory, and performs GPU-accelerated simulations for three representative periods.
-# The resulting transmission spectra, attenuation spectra, and corresponding structural colors are automatically plotted, 
+# The resulting transmission spectra, attenuation spectra, and corresponding structural colors are automatically plotted,
 # providing a rapid assessment of the device's color-generation behavior before launching a larger sweep.
 
-# After the initial results are displayed, the script prompts the user to continue with a full parameter sweep. 
+# After the initial results are displayed, the script prompts the user to continue with a full parameter sweep.
 # If selected, additional simulations are performed over the specified period and incident-angle ranges to generate
 # a two-dimensional color map and transmission map. These results visualize how the metasurface color and spectral
 # response evolve across the design space, making it easy to evaluate period-dependent color tuning and angular sensitivity.

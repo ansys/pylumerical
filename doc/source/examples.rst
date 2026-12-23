@@ -84,6 +84,15 @@ These examples demonstrates basic simulation automation using PyLumerical for va
 
       This example demonstrates how to simulate a grating coupler connecting a single-mode fiber on the surface of a photonic chip to an integrated waveguide.
 
+.. grid:: 2 2 3 3
+
+   .. grid-item-card:: Far-field Projection
+      :link: examples/Single_Solver_Workflows/farfield_projection/farfield_projection
+      :link-type: doc
+
+      This example demonstrates how to use the far-field projection functions in FDTD.
+
+
 Photonic inverse design
 ------------------------
 

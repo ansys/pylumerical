@@ -7,28 +7,13 @@
 # The resonance wavelength is strongly influenced by the metasurface period,
 # while the response remains relatively insensitive to polarization due to the two-dimensional symmetry of the structure.
 #
-# The workflow is split into two stages:
-# - Preview: build the FDTD model, save a fresh project file, and run GPU-accelerated simulations for three representative periods.
-# - Parameter sweep: after reviewing the preview, optionally run a nested period and incident-angle sweep to generate a color map.
+# The workflow is split into two stages. First we run a preview: build the FDTD model, save a fresh project file, and run GPU-accelerated simulations for three representative periods.
+# After reviewing the preview, then we optionally run a nested period and incident-angle sweep to generate a color map.
 #
-# In this example, we will show:
-# - How to build a periodic metasurface unit cell with Bloch and periodic boundary conditions
-# - How to use a user property and setup script to rescale the model with the period
-# - How to run FDTD simulations on a GPU
-# - How to convert transmission spectra into structural colors with ``colormatch``
-# - How to set up and run a nested parameter sweep
-#
-# The generated outputs include:
-# - Transmission spectra for three representative metasurface periods
-# - Attenuation spectra
-# - Predicted structural colors derived from the transmission response
-# - Period-versus-angle color maps for design-space exploration
 #
 # ## Prerequisites
 #
-# A valid Lumerical FDTD license and a compatible GPU resource are required.
-
-# <img src="images/metasurface_map.png" width="50%">
+# A valid Lumerical FDTD license is required and a compatible GPU resource is recommended.
 
 # ## Imports
 
@@ -461,7 +446,7 @@ def export_results(fdtd, output_dir, dataset):
         attenuation_at_angle = result["minus_ln_T"][:, angle_index, pi]
         axes[0].plot(result["wavelength_m"][order] * 1e9, transmission_at_angle[order], label=label)
         axes[1].plot(result["wavelength_m"][order] * 1e9, attenuation_at_angle[order], label=label)
-    for axis, ylabel in zip(axes, ("Transmission", "-ln(T) (dimensionless)")):
+    for axis, ylabel in zip(axes, ("Transmission", "Attenuation")):
         axis.set(xlabel="Wavelength (nm)", ylabel=ylabel)
         axis.legend(title=f"Period at {spectrum_angle:g} deg")
         axis.grid(alpha=0.25)
@@ -584,4 +569,4 @@ if __name__ == "__main__":
 # The transmission and attenuation spectra at normal incidence are shown below.
 # The attenuation peak, which corresponds to the plasmonic resonance, red-shifts as the period increases.
 
-# <img src="images/metasurface_T.png" width="100%">
+# <img src="images/transmission_and_attenuation.png" width="100%">

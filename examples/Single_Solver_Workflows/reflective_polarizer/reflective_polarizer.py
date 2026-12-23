@@ -7,9 +7,9 @@
 # Based on: https://optics.synopsys.com/hc/en-us/articles/49650017736083-Reflective-polarizer-film-in-OLED-display
 #
 # Prerequisites:
-# Valid FDTD license is required.
+# - Valid FDTD license is required.
 
-# Perform required imports
+# ## Imports
 
 # +
 import math
@@ -142,5 +142,6 @@ cbar_ax = fig.add_axes([0.90, 0.15, 0.02, 0.7])
 fig.colorbar(im1, cax=cbar_ax)
 
 plt.show()
-# <img src="images/reflection_reflective_polarizer.png" width="900">
 # -
+
+# <img src="images/reflection_reflective_polarizer.png" width="100%">

@@ -1,0 +1,24 @@
+﻿DetailedLogging
+===============
+
+.. currentmodule:: lumopt2.utils.logging_config
+
+.. autoclass:: DetailedLogging
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      
+      DetailedLogging.configure
+      
+   
+   
+
+   
+   
+   

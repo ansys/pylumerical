@@ -1,0 +1,77 @@
+﻿GradientSurface
+===============
+
+.. currentmodule:: lumopt2.gradient.gradient_surface
+
+.. autoclass:: GradientSurface
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      
+      GradientSurface.build_D_component_interpolators
+      
+      
+      GradientSurface.build_E_component_interpolators
+      
+      
+      GradientSurface.build_trilinear_complex_interpolator
+      
+      
+      GradientSurface.compute_gradient
+      
+      
+      GradientSurface.decompose_field
+      
+      
+      GradientSurface.detect_yee_half_shift_sign
+      
+      
+      GradientSurface.edge_tangent_and_length
+      
+      
+      GradientSurface.hat_basis_weights
+      
+      
+      GradientSurface.outward_normal_at_vertex
+      
+      
+      GradientSurface.outward_normal_of_edge
+      
+      
+      GradientSurface.polygon_signed_area
+      
+      
+      GradientSurface.polygon_winding
+      
+      
+      GradientSurface.predict_subpixel_eps_axis_aligned
+      
+      
+      GradientSurface.sample_wall_surface
+      
+      
+      GradientSurface.shape_derivative_density
+      
+      
+      GradientSurface.yee_shifted_grids
+      
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      GradientSurface.DEFAULT_SAMPLE_OFFSET_FRAC
+      GradientSurface.YEE_HALF_SHIFT_SIGN
+   
+   

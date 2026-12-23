@@ -1,0 +1,6 @@
+sample\_wall\_surface
+=====================
+
+.. currentmodule:: lumopt2.gradient.gradient_surface
+
+.. automethod:: GradientSurface.sample_wall_surface

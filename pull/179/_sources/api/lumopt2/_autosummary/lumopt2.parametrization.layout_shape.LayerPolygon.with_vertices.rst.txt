@@ -1,0 +1,6 @@
+with\_vertices
+==============
+
+.. currentmodule:: lumopt2.parametrization.layout_shape
+
+.. automethod:: LayerPolygon.with_vertices

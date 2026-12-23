@@ -1,0 +1,6 @@
+report
+======
+
+.. currentmodule:: lumopt2.shape_optimization
+
+.. autoattribute:: ShapeOptimizationResult.report

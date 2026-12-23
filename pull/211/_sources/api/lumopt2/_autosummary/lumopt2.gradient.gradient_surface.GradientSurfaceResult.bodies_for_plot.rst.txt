@@ -1,0 +1,6 @@
+bodies\_for\_plot
+=================
+
+.. currentmodule:: lumopt2.gradient.gradient_surface
+
+.. autoattribute:: GradientSurfaceResult.bodies_for_plot

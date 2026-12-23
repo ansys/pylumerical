@@ -1,0 +1,6 @@
+edge\_length\_violation
+=======================
+
+.. currentmodule:: lumopt2.parametrization.manufacturability
+
+.. automethod:: ManufacturabilityMixin.edge_length_violation

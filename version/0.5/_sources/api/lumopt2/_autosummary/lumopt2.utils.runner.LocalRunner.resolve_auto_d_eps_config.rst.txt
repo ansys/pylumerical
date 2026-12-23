@@ -1,0 +1,6 @@
+resolve\_auto\_d\_eps\_config
+=============================
+
+.. currentmodule:: lumopt2.utils.runner
+
+.. automethod:: LocalRunner.resolve_auto_d_eps_config

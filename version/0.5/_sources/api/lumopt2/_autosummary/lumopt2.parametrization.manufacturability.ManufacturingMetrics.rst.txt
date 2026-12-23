@@ -1,0 +1,26 @@
+﻿ManufacturingMetrics
+====================
+
+.. currentmodule:: lumopt2.parametrization.manufacturability
+
+.. autoclass:: ManufacturingMetrics
+
+   
+
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      ManufacturingMetrics.min_angles_deg
+      ManufacturingMetrics.min_area
+      ManufacturingMetrics.worst_min_angle
+      ManufacturingMetrics.areas
+      ManufacturingMetrics.min_angles
+   
+   

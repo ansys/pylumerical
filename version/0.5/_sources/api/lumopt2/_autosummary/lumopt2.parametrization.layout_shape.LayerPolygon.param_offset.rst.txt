@@ -1,0 +1,6 @@
+param\_offset
+=============
+
+.. currentmodule:: lumopt2.parametrization.layout_shape
+
+.. autoattribute:: LayerPolygon.param_offset

@@ -1,0 +1,6 @@
+wavelengths
+===========
+
+.. currentmodule:: lumopt2.shape_optimization
+
+.. autoattribute:: Transmission.wavelengths

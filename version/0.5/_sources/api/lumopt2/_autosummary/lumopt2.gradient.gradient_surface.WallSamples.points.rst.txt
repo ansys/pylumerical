@@ -1,0 +1,6 @@
+points
+======
+
+.. currentmodule:: lumopt2.gradient.gradient_surface
+
+.. autoattribute:: WallSamples.points

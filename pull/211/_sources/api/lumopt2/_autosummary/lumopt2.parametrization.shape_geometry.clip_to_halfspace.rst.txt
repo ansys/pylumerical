@@ -1,0 +1,6 @@
+﻿clip\_to\_halfspace
+===================
+
+.. currentmodule:: lumopt2.parametrization.shape_geometry
+
+.. autofunction:: clip_to_halfspace

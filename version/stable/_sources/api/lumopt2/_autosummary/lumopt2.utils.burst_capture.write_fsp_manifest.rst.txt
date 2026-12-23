@@ -1,0 +1,6 @@
+﻿write\_fsp\_manifest
+====================
+
+.. currentmodule:: lumopt2.utils.burst_capture
+
+.. autofunction:: write_fsp_manifest

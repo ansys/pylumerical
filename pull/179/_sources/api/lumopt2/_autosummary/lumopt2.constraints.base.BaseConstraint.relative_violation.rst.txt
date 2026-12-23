@@ -1,0 +1,6 @@
+relative\_violation
+===================
+
+.. currentmodule:: lumopt2.constraints.base
+
+.. automethod:: BaseConstraint.relative_violation

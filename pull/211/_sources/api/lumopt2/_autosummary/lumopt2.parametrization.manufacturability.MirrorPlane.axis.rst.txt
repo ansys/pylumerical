@@ -1,0 +1,6 @@
+axis
+====
+
+.. currentmodule:: lumopt2.parametrization.manufacturability
+
+.. autoattribute:: MirrorPlane.axis

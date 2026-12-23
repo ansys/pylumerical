@@ -1,0 +1,6 @@
+compute\_gradient
+=================
+
+.. currentmodule:: lumopt2.gradient.gradient_deps
+
+.. automethod:: GradientDeps.compute_gradient

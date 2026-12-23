@@ -1,0 +1,6 @@
+relative\_violation
+===================
+
+.. currentmodule:: lumopt2.constraints.manufacturing
+
+.. automethod:: MinDistanceConstraint.relative_violation

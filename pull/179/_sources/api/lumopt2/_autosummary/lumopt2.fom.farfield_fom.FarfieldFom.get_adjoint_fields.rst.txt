@@ -1,0 +1,6 @@
+get\_adjoint\_fields
+====================
+
+.. currentmodule:: lumopt2.fom.farfield_fom
+
+.. automethod:: FarfieldFom.get_adjoint_fields

@@ -1,0 +1,6 @@
+requires\_volume\_gradient\_fields
+==================================
+
+.. currentmodule:: lumopt2.parametrization.closed_curve
+
+.. autoattribute:: ClosedCurve.requires_volume_gradient_fields

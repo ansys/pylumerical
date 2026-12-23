@@ -1,0 +1,6 @@
+z\_max
+======
+
+.. currentmodule:: lumopt2.parametrization.polygon
+
+.. autoattribute:: Polygon.z_max

@@ -1,0 +1,6 @@
+﻿dispatch\_soft\_metric\_gradient
+================================
+
+.. currentmodule:: lumopt2.constraints.base
+
+.. autofunction:: dispatch_soft_metric_gradient

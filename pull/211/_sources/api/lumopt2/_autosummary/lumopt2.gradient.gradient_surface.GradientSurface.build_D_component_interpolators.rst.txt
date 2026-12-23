@@ -1,0 +1,6 @@
+build\_D\_component\_interpolators
+==================================
+
+.. currentmodule:: lumopt2.gradient.gradient_surface
+
+.. automethod:: GradientSurface.build_D_component_interpolators

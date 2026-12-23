@@ -1,0 +1,6 @@
+polygon\_index
+==============
+
+.. currentmodule:: lumopt2.parametrization.manufacturability
+
+.. autoattribute:: DrcViolation.polygon_index

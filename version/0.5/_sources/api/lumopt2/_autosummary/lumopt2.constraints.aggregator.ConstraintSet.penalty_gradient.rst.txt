@@ -1,0 +1,6 @@
+penalty\_gradient
+=================
+
+.. currentmodule:: lumopt2.constraints.aggregator
+
+.. automethod:: ConstraintSet.penalty_gradient

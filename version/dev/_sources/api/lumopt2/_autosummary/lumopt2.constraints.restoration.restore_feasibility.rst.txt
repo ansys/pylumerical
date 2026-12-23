@@ -1,0 +1,6 @@
+﻿restore\_feasibility
+====================
+
+.. currentmodule:: lumopt2.constraints.restoration
+
+.. autofunction:: restore_feasibility

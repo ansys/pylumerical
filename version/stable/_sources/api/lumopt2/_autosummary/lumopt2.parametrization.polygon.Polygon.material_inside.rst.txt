@@ -1,0 +1,6 @@
+material\_inside
+================
+
+.. currentmodule:: lumopt2.parametrization.polygon
+
+.. autoattribute:: Polygon.material_inside

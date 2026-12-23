@@ -1,0 +1,34 @@
+﻿BaseResults
+===========
+
+.. currentmodule:: lumopt2.fom.simulation_results
+
+.. autoclass:: BaseResults
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      
+      BaseResults.extract_wavelengths
+      
+      
+      BaseResults.prepare_monitor
+      
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      BaseResults.obj_path
+   
+   

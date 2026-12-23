@@ -1,0 +1,30 @@
+﻿WallSamples
+===========
+
+.. currentmodule:: lumopt2.gradient.gradient_surface
+
+.. autoclass:: WallSamples
+
+   
+
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      WallSamples.points
+      WallSamples.tangent_xy
+      WallSamples.normal_xy
+      WallSamples.dA
+      WallSamples.s_centers
+      WallSamples.z_centers
+      WallSamples.length
+      WallSamples.n_s
+      WallSamples.n_z
+   
+   

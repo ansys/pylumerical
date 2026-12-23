@@ -1,0 +1,6 @@
+﻿encode\_data\_uri
+=================
+
+.. currentmodule:: lumopt2.utils.emit_logging
+
+.. autofunction:: encode_data_uri

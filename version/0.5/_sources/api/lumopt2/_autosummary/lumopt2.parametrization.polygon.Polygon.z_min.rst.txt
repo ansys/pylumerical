@@ -1,0 +1,6 @@
+z\_min
+======
+
+.. currentmodule:: lumopt2.parametrization.polygon
+
+.. autoattribute:: Polygon.z_min

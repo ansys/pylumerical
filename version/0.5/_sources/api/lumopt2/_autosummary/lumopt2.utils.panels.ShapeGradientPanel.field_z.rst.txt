@@ -1,0 +1,6 @@
+field\_z
+========
+
+.. currentmodule:: lumopt2.utils.panels
+
+.. autoattribute:: ShapeGradientPanel.field_z

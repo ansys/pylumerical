@@ -1,0 +1,6 @@
+body\_indices
+=============
+
+.. currentmodule:: lumopt2.utils.panels
+
+.. autoattribute:: GeometryPanel.body_indices

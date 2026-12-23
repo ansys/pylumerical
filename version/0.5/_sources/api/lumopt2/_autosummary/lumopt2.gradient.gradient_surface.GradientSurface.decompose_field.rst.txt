@@ -1,0 +1,6 @@
+decompose\_field
+================
+
+.. currentmodule:: lumopt2.gradient.gradient_surface
+
+.. automethod:: GradientSurface.decompose_field

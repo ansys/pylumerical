@@ -1,0 +1,6 @@
+dipole\_base\_amplitude
+=======================
+
+.. currentmodule:: lumopt2.fom.farfield_fom
+
+.. automethod:: FarfieldFom.dipole_base_amplitude

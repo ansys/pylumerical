@@ -1,0 +1,6 @@
+softmin\_area\_gradient
+=======================
+
+.. currentmodule:: lumopt2.parametrization.manufacturability
+
+.. automethod:: ManufacturabilityMixin.softmin_area_gradient

@@ -1,0 +1,6 @@
+field\_coords
+=============
+
+.. currentmodule:: lumopt2.gradient.gradient_surface
+
+.. autoattribute:: GradientSurfaceResult.field_coords

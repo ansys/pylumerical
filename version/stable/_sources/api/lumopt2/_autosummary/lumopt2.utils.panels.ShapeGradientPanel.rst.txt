@@ -1,0 +1,53 @@
+﻿ShapeGradientPanel
+==================
+
+.. currentmodule:: lumopt2.utils.panels
+
+.. autoclass:: ShapeGradientPanel
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      
+      ShapeGradientPanel.on_optimization_end
+      
+      
+      ShapeGradientPanel.setup
+      
+      
+      ShapeGradientPanel.update
+      
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      ShapeGradientPanel.add_colorbar
+      ShapeGradientPanel.add_field_colorbar
+      ShapeGradientPanel.arrow_source
+      ShapeGradientPanel.cmap
+      ShapeGradientPanel.distance_constraint
+      ShapeGradientPanel.field_alpha
+      ShapeGradientPanel.field_cmap
+      ShapeGradientPanel.field_z
+      ShapeGradientPanel.max_arrows
+      ShapeGradientPanel.max_distance_patches
+      ShapeGradientPanel.n_arrows_per_edge
+      ShapeGradientPanel.parametrization
+      ShapeGradientPanel.requires_forward_results
+      ShapeGradientPanel.scale
+      ShapeGradientPanel.show
+      ShapeGradientPanel.show_field_background
+      ShapeGradientPanel.title
+   
+   

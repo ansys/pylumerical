@@ -1,0 +1,60 @@
+﻿ManufacturabilityMixin
+======================
+
+.. currentmodule:: lumopt2.parametrization.manufacturability
+
+.. autoclass:: ManufacturabilityMixin
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      
+      ManufacturabilityMixin.compute_manufacturing_metrics
+      
+      
+      ManufacturabilityMixin.compute_manufacturing_metrics_gradient
+      
+      
+      ManufacturabilityMixin.diagnose_min_distance_violations
+      
+      
+      ManufacturabilityMixin.edge_length_violation
+      
+      
+      ManufacturabilityMixin.edge_length_violation_gradient
+      
+      
+      ManufacturabilityMixin.min_distance_violation_area
+      
+      
+      ManufacturabilityMixin.min_distance_violation_area_gradient
+      
+      
+      ManufacturabilityMixin.min_edge_length
+      
+      
+      ManufacturabilityMixin.polygon_shortfall_rows
+      
+      
+      ManufacturabilityMixin.softmin_area
+      
+      
+      ManufacturabilityMixin.softmin_area_gradient
+      
+      
+      ManufacturabilityMixin.softmin_min_angle
+      
+      
+      ManufacturabilityMixin.softmin_min_angle_gradient
+      
+   
+   
+
+   
+   
+   

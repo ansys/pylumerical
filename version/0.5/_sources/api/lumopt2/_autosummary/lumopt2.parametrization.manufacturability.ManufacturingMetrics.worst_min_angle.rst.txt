@@ -1,0 +1,6 @@
+worst\_min\_angle
+=================
+
+.. currentmodule:: lumopt2.parametrization.manufacturability
+
+.. autoproperty:: ManufacturingMetrics.worst_min_angle

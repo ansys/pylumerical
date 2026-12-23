@@ -1,0 +1,6 @@
+violation
+=========
+
+.. currentmodule:: lumopt2.constraints.base
+
+.. autoattribute:: ConstraintEvaluation.violation

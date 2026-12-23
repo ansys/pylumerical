@@ -1,0 +1,6 @@
+penalty
+=======
+
+.. currentmodule:: lumopt2.constraints.manufacturing
+
+.. automethod:: MinDistanceConstraint.penalty

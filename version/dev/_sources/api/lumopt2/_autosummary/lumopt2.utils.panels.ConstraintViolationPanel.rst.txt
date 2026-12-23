@@ -1,0 +1,38 @@
+﻿ConstraintViolationPanel
+========================
+
+.. currentmodule:: lumopt2.utils.panels
+
+.. autoclass:: ConstraintViolationPanel
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      
+      ConstraintViolationPanel.on_optimization_end
+      
+      
+      ConstraintViolationPanel.setup
+      
+      
+      ConstraintViolationPanel.update
+      
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      ConstraintViolationPanel.requires_forward_results
+      ConstraintViolationPanel.title
+   
+   

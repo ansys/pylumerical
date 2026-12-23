@@ -1,0 +1,6 @@
+n\_params
+=========
+
+.. currentmodule:: lumopt2.parametrization.polygon
+
+.. autoattribute:: Polygon.n_params

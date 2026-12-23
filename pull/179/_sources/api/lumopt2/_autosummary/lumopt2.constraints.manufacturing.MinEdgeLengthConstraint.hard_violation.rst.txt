@@ -1,0 +1,6 @@
+hard\_violation
+===============
+
+.. currentmodule:: lumopt2.constraints.manufacturing
+
+.. automethod:: MinEdgeLengthConstraint.hard_violation

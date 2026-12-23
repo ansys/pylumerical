@@ -1,0 +1,6 @@
+run\_serialization\_script
+==========================
+
+.. currentmodule:: lumopt2.utils.burst_serdes
+
+.. automethod:: BurstSerializer.run_serialization_script

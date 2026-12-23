@@ -1,0 +1,6 @@
+on\_plane\_tol
+==============
+
+.. currentmodule:: lumopt2.parametrization.manufacturability
+
+.. autoattribute:: MirrorPlane.on_plane_tol

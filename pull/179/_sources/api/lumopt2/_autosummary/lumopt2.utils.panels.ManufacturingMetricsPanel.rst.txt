@@ -1,0 +1,45 @@
+﻿ManufacturingMetricsPanel
+=========================
+
+.. currentmodule:: lumopt2.utils.panels
+
+.. autoclass:: ManufacturingMetricsPanel
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      
+      ManufacturingMetricsPanel.on_optimization_end
+      
+      
+      ManufacturingMetricsPanel.setup
+      
+      
+      ManufacturingMetricsPanel.update
+      
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      ManufacturingMetricsPanel.area_label
+      ManufacturingMetricsPanel.area_scale
+      ManufacturingMetricsPanel.distance_constraint
+      ManufacturingMetricsPanel.distance_label
+      ManufacturingMetricsPanel.min_angle_deg
+      ManufacturingMetricsPanel.min_area_um2
+      ManufacturingMetricsPanel.parametrization
+      ManufacturingMetricsPanel.requires_forward_results
+      ManufacturingMetricsPanel.title
+   
+   

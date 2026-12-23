@@ -1,0 +1,6 @@
+hard\_metric
+============
+
+.. currentmodule:: lumopt2.constraints.manufacturing
+
+.. automethod:: MinEdgeLengthConstraint.hard_metric

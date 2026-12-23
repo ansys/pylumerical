@@ -1,0 +1,6 @@
+hard\_metric
+============
+
+.. currentmodule:: lumopt2.constraints.manufacturing
+
+.. automethod:: MinDistanceConstraint.hard_metric

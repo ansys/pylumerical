@@ -1,0 +1,6 @@
+read\_layerbuilder\_from\_cad
+=============================
+
+.. currentmodule:: lumopt2.parametrization.layout_shape
+
+.. automethod:: LayoutShape.read_layerbuilder_from_cad

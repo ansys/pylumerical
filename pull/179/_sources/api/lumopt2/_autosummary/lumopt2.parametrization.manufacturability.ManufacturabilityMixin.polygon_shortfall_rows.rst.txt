@@ -1,0 +1,6 @@
+polygon\_shortfall\_rows
+========================
+
+.. currentmodule:: lumopt2.parametrization.manufacturability
+
+.. automethod:: ManufacturabilityMixin.polygon_shortfall_rows

@@ -1,0 +1,6 @@
+winding
+=======
+
+.. currentmodule:: lumopt2.parametrization.polygon
+
+.. autoattribute:: Polygon.winding

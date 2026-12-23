@@ -1,0 +1,6 @@
+﻿clip\_against\_halfplane
+========================
+
+.. currentmodule:: lumopt2.parametrization.shape_geometry
+
+.. autofunction:: clip_against_halfplane

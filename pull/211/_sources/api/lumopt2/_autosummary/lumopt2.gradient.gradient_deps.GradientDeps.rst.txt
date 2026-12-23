@@ -1,0 +1,24 @@
+﻿GradientDeps
+============
+
+.. currentmodule:: lumopt2.gradient.gradient_deps
+
+.. autoclass:: GradientDeps
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      
+      GradientDeps.compute_gradient
+      
+   
+   
+
+   
+   
+   

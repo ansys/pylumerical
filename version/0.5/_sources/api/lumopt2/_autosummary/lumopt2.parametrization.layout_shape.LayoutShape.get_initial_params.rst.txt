@@ -1,0 +1,6 @@
+get\_initial\_params
+====================
+
+.. currentmodule:: lumopt2.parametrization.layout_shape
+
+.. automethod:: LayoutShape.get_initial_params

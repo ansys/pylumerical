@@ -1,0 +1,6 @@
+append\_code\_to\_file
+======================
+
+.. currentmodule:: lumopt2.utils.burst_serdes
+
+.. automethod:: BurstSerializer.append_code_to_file

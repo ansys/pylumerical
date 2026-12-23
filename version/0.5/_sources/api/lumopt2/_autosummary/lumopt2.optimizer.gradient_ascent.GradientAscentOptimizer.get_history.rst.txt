@@ -1,0 +1,6 @@
+get\_history
+============
+
+.. currentmodule:: lumopt2.optimizer.gradient_ascent
+
+.. automethod:: GradientAscentOptimizer.get_history

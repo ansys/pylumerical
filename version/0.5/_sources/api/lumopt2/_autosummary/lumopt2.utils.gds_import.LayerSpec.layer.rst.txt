@@ -1,0 +1,6 @@
+layer
+=====
+
+.. currentmodule:: lumopt2.utils.gds_import
+
+.. autoattribute:: LayerSpec.layer

@@ -1,0 +1,6 @@
+﻿anp\_norm
+=========
+
+.. currentmodule:: lumopt2.parametrization.closed_curve
+
+.. autofunction:: anp_norm

@@ -1,0 +1,6 @@
+get\_current\_vertices
+======================
+
+.. currentmodule:: lumopt2.parametrization.layout_shape
+
+.. automethod:: LayoutShape.get_current_vertices

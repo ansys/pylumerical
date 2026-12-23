@@ -1,0 +1,6 @@
+﻿estimate\_d\_eps\_concurrency
+=============================
+
+.. currentmodule:: lumopt2.utils.resource_estimator
+
+.. autofunction:: estimate_d_eps_concurrency

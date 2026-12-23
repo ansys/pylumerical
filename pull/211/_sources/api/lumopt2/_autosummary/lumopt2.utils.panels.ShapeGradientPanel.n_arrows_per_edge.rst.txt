@@ -1,0 +1,6 @@
+n\_arrows\_per\_edge
+====================
+
+.. currentmodule:: lumopt2.utils.panels
+
+.. autoattribute:: ShapeGradientPanel.n_arrows_per_edge

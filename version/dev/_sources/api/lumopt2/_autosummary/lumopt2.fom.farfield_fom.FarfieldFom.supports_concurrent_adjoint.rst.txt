@@ -1,0 +1,6 @@
+supports\_concurrent\_adjoint
+=============================
+
+.. currentmodule:: lumopt2.fom.farfield_fom
+
+.. autoattribute:: FarfieldFom.supports_concurrent_adjoint

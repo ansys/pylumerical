@@ -1,0 +1,6 @@
+﻿optimize\_shape
+===============
+
+.. currentmodule:: lumopt2.shape_optimization
+
+.. autofunction:: optimize_shape

@@ -1,0 +1,6 @@
+feasible
+========
+
+.. currentmodule:: lumopt2.constraints.restoration
+
+.. autoattribute:: RestorationResult.feasible

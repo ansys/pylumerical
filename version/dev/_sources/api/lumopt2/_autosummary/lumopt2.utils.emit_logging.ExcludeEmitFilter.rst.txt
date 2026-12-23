@@ -1,0 +1,25 @@
+﻿ExcludeEmitFilter
+=================
+
+.. currentmodule:: lumopt2.utils.emit_logging
+
+.. autoclass:: ExcludeEmitFilter
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      
+      
+      ExcludeEmitFilter.filter
+      
+   
+   
+
+   
+   
+   

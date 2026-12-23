@@ -1,0 +1,6 @@
+polygon\_signed\_area
+=====================
+
+.. currentmodule:: lumopt2.gradient.gradient_surface
+
+.. automethod:: GradientSurface.polygon_signed_area

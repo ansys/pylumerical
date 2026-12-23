@@ -1,0 +1,6 @@
+﻿edges\_to\_vertex\_mask
+=======================
+
+.. currentmodule:: lumopt2.utils.gds_import
+
+.. autofunction:: edges_to_vertex_mask

@@ -1,0 +1,6 @@
+min\_angle
+==========
+
+.. currentmodule:: lumopt2.shape_optimization
+
+.. autoattribute:: DesignRules.min_angle

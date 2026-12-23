@@ -1,0 +1,6 @@
+yee\_shifted\_grids
+===================
+
+.. currentmodule:: lumopt2.gradient.gradient_surface
+
+.. automethod:: GradientSurface.yee_shifted_grids

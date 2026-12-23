@@ -1,0 +1,6 @@
+n\_vertices
+===========
+
+.. currentmodule:: lumopt2.parametrization.layout_shape
+
+.. autoproperty:: LayerPolygon.n_vertices

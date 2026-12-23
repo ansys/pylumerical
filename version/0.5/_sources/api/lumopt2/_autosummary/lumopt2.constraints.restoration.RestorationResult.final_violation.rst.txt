@@ -1,0 +1,6 @@
+final\_violation
+================
+
+.. currentmodule:: lumopt2.constraints.restoration
+
+.. autoattribute:: RestorationResult.final_violation

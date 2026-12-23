@@ -1,0 +1,6 @@
+p
+=
+
+.. currentmodule:: lumopt2.constraints.manufacturing
+
+.. autoproperty:: MinAreaConstraint.p

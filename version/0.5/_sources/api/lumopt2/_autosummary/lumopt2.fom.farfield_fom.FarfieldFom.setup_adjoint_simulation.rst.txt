@@ -1,0 +1,6 @@
+setup\_adjoint\_simulation
+==========================
+
+.. currentmodule:: lumopt2.fom.farfield_fom
+
+.. automethod:: FarfieldFom.setup_adjoint_simulation

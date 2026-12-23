@@ -1,0 +1,6 @@
+calculate\_gradient\_fields
+===========================
+
+.. currentmodule:: lumopt2.fom.farfield_fom
+
+.. automethod:: FarfieldFom.calculate_gradient_fields

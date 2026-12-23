@@ -1,0 +1,6 @@
+﻿check\_bundle\_alias
+====================
+
+.. currentmodule:: lumopt2.utils.custom_serializers
+
+.. autofunction:: check_bundle_alias

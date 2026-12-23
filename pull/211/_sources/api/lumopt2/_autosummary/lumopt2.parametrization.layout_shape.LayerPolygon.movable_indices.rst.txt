@@ -1,0 +1,6 @@
+movable\_indices
+================
+
+.. currentmodule:: lumopt2.parametrization.layout_shape
+
+.. autoattribute:: LayerPolygon.movable_indices

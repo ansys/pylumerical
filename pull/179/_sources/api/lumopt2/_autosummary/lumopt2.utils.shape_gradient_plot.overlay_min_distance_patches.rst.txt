@@ -1,0 +1,6 @@
+﻿overlay\_min\_distance\_patches
+===============================
+
+.. currentmodule:: lumopt2.utils.shape_gradient_plot
+
+.. autofunction:: overlay_min_distance_patches

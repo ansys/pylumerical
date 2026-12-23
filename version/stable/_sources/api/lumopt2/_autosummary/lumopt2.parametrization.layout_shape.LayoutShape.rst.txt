@@ -1,0 +1,115 @@
+﻿LayoutShape
+===========
+
+.. currentmodule:: lumopt2.parametrization.layout_shape
+
+.. autoclass:: LayoutShape
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      
+      LayoutShape.compute_gradient_from_fields
+      
+      
+      LayoutShape.compute_manufacturing_metrics
+      
+      
+      LayoutShape.compute_manufacturing_metrics_gradient
+      
+      
+      LayoutShape.compute_opt_params_direct_to_permittivity_jacobian
+      
+      
+      LayoutShape.contours_to_shapes
+      
+      
+      LayoutShape.create_optimization_structures
+      
+      
+      LayoutShape.diagnose_min_distance_violations
+      
+      
+      LayoutShape.edge_length_violation
+      
+      
+      LayoutShape.edge_length_violation_gradient
+      
+      
+      LayoutShape.get_bounding_box
+      
+      
+      LayoutShape.get_bounds
+      
+      
+      LayoutShape.get_current_vertices
+      
+      
+      LayoutShape.get_initial_params
+      
+      
+      LayoutShape.min_distance_violation_area
+      
+      
+      LayoutShape.min_distance_violation_area_gradient
+      
+      
+      LayoutShape.min_edge_length
+      
+      
+      LayoutShape.polygon_shortfall_rows
+      
+      
+      LayoutShape.read_layerbuilder_from_cad
+      
+      
+      LayoutShape.resample_polygon
+      
+      
+      LayoutShape.softmin_area
+      
+      
+      LayoutShape.softmin_area_gradient
+      
+      
+      LayoutShape.softmin_min_angle
+      
+      
+      LayoutShape.softmin_min_angle_gradient
+      
+      
+      LayoutShape.store_mesh_info
+      
+      
+      LayoutShape.update_structure
+      
+      
+      LayoutShape.visualize
+      
+      
+      LayoutShape.visualize_movable_vertices
+      
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      LayoutShape.VALID_MOVABLE_REGION_KEYWORDS
+      LayoutShape.VALID_MOVABLE_WINDINGS
+      LayoutShape.VALID_VERTEX_FREEDOMS
+      LayoutShape.VALID_VERTEX_FREEDOM_OVERRIDES
+      LayoutShape.movable_polygon_indices
+      LayoutShape.n_params
+      LayoutShape.requires_volume_gradient_fields
+   
+   

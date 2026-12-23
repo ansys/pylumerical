@@ -1,0 +1,6 @@
+get\_jacobian
+=============
+
+.. currentmodule:: lumopt2.fom.farfield_fom
+
+.. automethod:: FarfieldFom.get_jacobian

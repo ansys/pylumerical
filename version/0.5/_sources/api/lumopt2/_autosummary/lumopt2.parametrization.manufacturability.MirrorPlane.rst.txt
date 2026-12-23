@@ -1,0 +1,24 @@
+﻿MirrorPlane
+===========
+
+.. currentmodule:: lumopt2.parametrization.manufacturability
+
+.. autoclass:: MirrorPlane
+
+   
+
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      MirrorPlane.on_plane_tol
+      MirrorPlane.origin
+      MirrorPlane.axis
+   
+   

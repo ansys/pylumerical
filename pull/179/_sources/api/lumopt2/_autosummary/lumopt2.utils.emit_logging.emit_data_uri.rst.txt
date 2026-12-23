@@ -1,0 +1,6 @@
+﻿emit\_data\_uri
+===============
+
+.. currentmodule:: lumopt2.utils.emit_logging
+
+.. autofunction:: emit_data_uri

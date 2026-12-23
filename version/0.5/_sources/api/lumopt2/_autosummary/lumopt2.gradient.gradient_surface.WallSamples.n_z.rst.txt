@@ -1,0 +1,6 @@
+n\_z
+====
+
+.. currentmodule:: lumopt2.gradient.gradient_surface
+
+.. autoattribute:: WallSamples.n_z

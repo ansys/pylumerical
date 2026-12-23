@@ -1,0 +1,6 @@
+visualize\_movable\_vertices
+============================
+
+.. currentmodule:: lumopt2.parametrization.layout_shape
+
+.. automethod:: LayoutShape.visualize_movable_vertices

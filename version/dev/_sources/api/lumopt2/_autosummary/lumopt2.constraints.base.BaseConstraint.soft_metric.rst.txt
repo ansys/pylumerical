@@ -1,0 +1,6 @@
+soft\_metric
+============
+
+.. currentmodule:: lumopt2.constraints.base
+
+.. automethod:: BaseConstraint.soft_metric

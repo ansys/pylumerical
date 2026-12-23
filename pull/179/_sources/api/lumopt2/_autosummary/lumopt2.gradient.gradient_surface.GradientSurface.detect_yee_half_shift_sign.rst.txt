@@ -1,0 +1,6 @@
+detect\_yee\_half\_shift\_sign
+==============================
+
+.. currentmodule:: lumopt2.gradient.gradient_surface
+
+.. automethod:: GradientSurface.detect_yee_half_shift_sign

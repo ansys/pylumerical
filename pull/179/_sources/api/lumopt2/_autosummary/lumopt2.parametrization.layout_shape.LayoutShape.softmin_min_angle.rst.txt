@@ -1,0 +1,6 @@
+softmin\_min\_angle
+===================
+
+.. currentmodule:: lumopt2.parametrization.layout_shape
+
+.. automethod:: LayoutShape.softmin_min_angle

@@ -1,0 +1,6 @@
+from\_optional
+==============
+
+.. currentmodule:: lumopt2.constraints.aggregator
+
+.. automethod:: ConstraintSet.from_optional

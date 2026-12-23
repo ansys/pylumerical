@@ -1,0 +1,6 @@
+min\_angle
+==========
+
+.. currentmodule:: lumopt2.parametrization.manufacturability
+
+.. autoattribute:: ManufacturingMetricsGradient.min_angle

@@ -1,0 +1,1384 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Inverse design of a far-field focusing metalens using lumopt2 &#8212; PyLumerical</title>
+  
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=0790524f97105ba85085" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=0790524f97105ba85085" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/ansys-sphinx-theme.css?v=5ffe81b6" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/ansys-sphinx-theme.css?v=5ffe81b6" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.23/css/jquery.dataTables.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://www.nerdfonts.com/assets/css/webfont.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/nbsphinx-code-cells.css?v=2aa19091" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=9c93eea9" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=0790524f97105ba85085"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=0790524f97105ba85085" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=0790524f97105ba85085" />
+
+
+  <!-- Include desired assets -->
+  <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+  
+
+  
+    <link href="../../../_static/css/breadcrumbs.css" rel="stylesheet" />
+  
+    <script src="../../../_static/documentation_options.js?v=a4d987d4"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f245db63"></script>
+    <script src="https://cdn.datatables.net/1.10.23/js/jquery.dataTables.min.js"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'examples/lumopt2/metalens_farfield/pylumerical_farfield_metalens_cis';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.18.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://lumerical.docs.pyansys.com/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../_static/notebook_download.js?v=b947e8ca"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Inverse design of a Y-branch using lumopt2 in Ansys Cloud Burst Compute(TM)" href="../y_branch_burst/pylumerical_y_branch_burst.html" />
+    <link rel="prev" title="Inverse design of a y-branch using shape optimization in lumopt2" href="../y_branch_shape_optimization/pylumerical_y_branch_shape.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.5.dev0" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  <meta property="og:site_name" content="PyAnsys" />
+  <meta name="physics" content="Optics" />
+  
+  <meta name="robots" content="noindex, follow" />
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+<aside class="bd-header-announcement" aria-label="Announcement">
+  <div class="bd-header-announcement__content"><style>.bd-header-announcement{background-color:#66B366;}</style><b style="color:black;">The photonic inverse design module <code style="color:black;">lumopt2</code> is available in Ansys Lumerical 2026 R1.2 or later. For more information, see the User Guide.</b></div>
+</aside>
+
+  
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+
+<a class="navbar-brand logo" href="https://docs.pyansys.com/">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/pyansys_logo_transparent_black.png" class="logo__image only-light" alt="PyLumerical - Home"/>
+    <img src="../../../_static/pyansys_logo_transparent_white.png" class="logo__image only-dark pst-js-only" alt="PyLumerical - Home"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../index.html" title="PyLumerical home">Home</a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting_started/index.html">
+    Installation and getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../user_guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../../examples.html">
+    Examples
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../contributing.html">
+    Contributing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../changelog.html">
+    Release notes
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav>
+</div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="search-bar pst-js-only" id="search-bar">
+  <form class="bd-search d-flex align-items-center" action="../../../search.html" method="get">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input type="search" class="form-control" name="q" placeholder="Search the docs ..."
+      aria-label="Search the docs ..." autocomplete="off" autocorrect="off"
+      autocapitalize="off" spellcheck="false" />
+    <span class="search-button__kbd-shortcut">
+      <kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd>
+    </span>
+  </form>
+  
+  <div id="static-search-results" class="static-search-results" style="display:none;" tabindex="0"></div>
+  
+</div></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ansys/pylumerical" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+  
+    
+<!--
+  Announcement Version Loader
+  Dynamically loads the announcement.html content into the announcement_msg div.
+-->
+<div id="announcement_msg" aria-live="polite"></div>
+<script>
+  // Fetch and inject the announcement HTML content
+  fetch("announcement.html")
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error(`HTTP error: ${response.status} Announcement.html file not found, Please ignore this, if you are in dev/stable documentation`);
+      }
+      return response.text();
+    })
+    .then((text) => {
+      var msgDiv = document.getElementById("announcement_msg");
+      if (msgDiv) {
+        msgDiv.innerHTML = text;
+      }
+    })
+    .catch((error) => {
+      // Log only unexpected fetch errors
+      if (!(error.message && error.message.startsWith("HTTP error: 404"))) {
+        console.error(`Fetch problem: ${error.message} Announcement.html could not be loaded.`);
+      }
+    });
+</script>
+  
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../index.html" title="PyLumerical home">Home</a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting_started/index.html">
+    Installation and getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../user_guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../../examples.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../contributing.html">
+    Contributing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../changelog.html">
+    Release notes
+  </a>
+</li>
+
+  </ul>
+</nav>
+</div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="search-bar pst-js-only" id="search-bar">
+  <form class="bd-search d-flex align-items-center" action="../../../search.html" method="get">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input type="search" class="form-control" name="q" placeholder="Search the docs ..."
+      aria-label="Search the docs ..." autocomplete="off" autocorrect="off"
+      autocapitalize="off" spellcheck="false" />
+    <span class="search-button__kbd-shortcut">
+      <kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd>
+    </span>
+  </form>
+  
+  <div id="static-search-results" class="static-search-results" style="display:none;" tabindex="0"></div>
+  
+</div></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ansys/pylumerical" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar"><svg class="pst-icon svg-inline--fa" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><p aria-level="2" class="caption" role="heading"><span class="caption-text">Simulation automation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../../Sessions_and_Objects/basic_session_management/basic_session_management.html">Basic Session Management</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Sessions_and_Objects/fdtd_example1_lsf/fdtd_example1_lsf.html">Basic FDTD Simulation - Lumerical style commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Sessions_and_Objects/fdtd_example1_pythonic/fdtd_example1_pythonic.html">Basic FDTD Simulation - Python style commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Single_Solver_Workflows/diffraction_grating_rcwa/diffraction_grating_rcwa.html">Diffraction Grating (RCWA / FDTD)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Multiple_Solver_Workflows/metalens_FDTD_with_projections/metalens_FDTD_with_projections.html">Metalens with Far-Field Projections (FDTD/RCWA)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Single_Solver_Workflows/photonic_crystal_bandstructure/photonic_crystal_bandstructure.html">Photonic Crystal Bandstructure (FDTD)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Single_Solver_Workflows/waveguide_FDE/waveguide_FDE.html">Simple Waveguide (MODE FDE)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Single_Solver_Workflows/ring_resonator_interconnect/ring_resonator_interconnect.html">Simple Ring Resonator (INTERCONNECT)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Single_Solver_Workflows/thermal_tuner_heat/thermal_tuner_heat.html">Thermal Waveguide Tuner (HEAT)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../Single_Solver_Workflows/grating_coupler/grating_coupler.html">Grating Coupler</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Photonic inverse design</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../y_branch/pylumerical_y_branch.html">Inverse design of a Y-branch using lumopt2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../color_router/color_router_pylumerical.html">Inverse design of a color router lens using lumopt2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../y_branch_shape_optimization/pylumerical_y_branch_shape.html">Inverse design of a y-branch using shape optimization in lumopt2</a></li>
+
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Inverse design of a far-field focusing metalens using lumopt2</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../y_branch_burst/pylumerical_y_branch_burst.html">Inverse design of a Y-branch using lumopt2 in Ansys Cloud Burst Compute(TM)</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+<nav aria-label="Breadcrumb">
+  <ul class="bd-breadcrumbs">
+         
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="https://docs.pyansys.com/" class="nav-link">PyAnsys</a>
+    </li>
+     
+    <li class="breadcrumb-item">
+      <a
+        href="../../../index.html"
+        class="nav-link"
+        aria-label="Home"
+      >
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+     
+    <li class="breadcrumb-item">
+      <a href="../../../examples.html" class="nav-link">Examples</a>
+    </li>
+      
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Inverse design of a far-field focusing metalens using lumopt2</span></li>
+    
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 docutils">
+<div class="sd-col sd-d-flex-column docutils">
+<p class="sd-text-center"><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-secondary sd-shadow-sm reference external" href="https://lumerical.docs.pyansys.com/version/dev/examples/lumopt2/metalens_farfield/pylumerical_farfield_metalens_cis.ipynb"><span><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-download" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Z"></path><path d="M7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"></path></svg> Download Jupyter Notebook (.ipynb)</span></a></p>
+</div>
+<div class="sd-col sd-d-flex-column docutils">
+<p class="sd-text-center"><a class="sd-sphinx-override sd-btn sd-text-wrap sd-btn-secondary sd-shadow-sm reference external" href="https://lumerical.docs.pyansys.com/version/dev/examples/lumopt2/metalens_farfield/pylumerical_farfield_metalens_cis.py"><span><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-download" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Z"></path><path d="M7.25 7.689V2a.75.75 0 0 1 1.5 0v5.689l1.97-1.969a.749.749 0 1 1 1.06 1.06l-3.25 3.25a.749.749 0 0 1-1.06 0L4.22 6.78a.749.749 0 1 1 1.06-1.06l1.97 1.969Z"></path></svg> Download Python script (.py)</span></a></p>
+</div>
+</div>
+</div>
+<hr class="docutils" />
+<section id="Inverse-design-of-a-far-field-focusing-metalens-using-lumopt2">
+<h1>Inverse design of a far-field focusing metalens using lumopt2<a class="headerlink" href="#Inverse-design-of-a-far-field-focusing-metalens-using-lumopt2" title="Link to this heading">#</a></h1>
+<p>An example of parametric optimization of a metalens for a CMOS image sensor (CIS) pixel. A square array of silicon pillars embedded in glass is illuminated from above by a Gaussian beam at 940 nm. The radius of every pillar is optimized to maximize the far-field intensity projected onto a small focal window below the metasurface. The metalens structure is based on M. Lepers, et al. IISW 2023.</p>
+<p>Prerequisites:</p>
+<ul class="simple">
+<li><p>Valid Lumerical FDTD license with a Lumerical release that supports far-field monitors on GPU.</p></li>
+<li><p>A GPU, as the simulations are run with <code class="docutils literal notranslate"><span class="pre">resource=&quot;GPU&quot;</span></code>.</p></li>
+</ul>
+<p><img alt="4cf51ce1747e4e99a7253e4b8b83b648" class="no-scaled-link" src="../../../_images/cover_image.png" style="width: 75%;" /></p>
+<section id="Imports">
+<h2>Imports<a class="headerlink" href="#Imports" title="Link to this heading">#</a></h2>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="linenos">2</span>
+<span class="linenos">3</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="linenos">4</span>
+<span class="linenos">5</span><span class="kn">import</span><span class="w"> </span><span class="nn">ansys.lumerical.core.lumopt2</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">lmpt</span>
+<br/></pre></div>
+</div>
+</div>
+</section>
+<section id="Material,-simulation,-geometry">
+<h2>Material, simulation, geometry<a class="headerlink" href="#Material,-simulation,-geometry" title="Link to this heading">#</a></h2>
+<section id="Materials-and-wavelength">
+<h3>Materials and wavelength<a class="headerlink" href="#Materials-and-wavelength" title="Link to this heading">#</a></h3>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">6</span><span class="n">bg_index</span> <span class="o">=</span> <span class="mf">1.45</span>  <span class="c1"># Background material: glass</span>
+<span class="linenos">7</span><span class="n">meta_material</span> <span class="o">=</span> <span class="s2">"Si (Silicon) - Palik"</span>  <span class="c1"># Pillar material</span>
+<span class="linenos">8</span><span class="n">cen_wavelength</span> <span class="o">=</span> <span class="mf">940e-9</span>  <span class="c1"># Single design wavelength (NIR)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Metasurface-geometry">
+<h3>Metasurface geometry<a class="headerlink" href="#Metasurface-geometry" title="Link to this heading">#</a></h3>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 9</span><span class="n">meta_size</span> <span class="o">=</span> <span class="mf">8e-6</span>  <span class="c1"># Lateral extent of the pillar array</span>
+<span class="linenos">10</span><span class="n">meta_pitch</span> <span class="o">=</span> <span class="mf">300e-9</span>  <span class="c1"># Pillar lattice pitch</span>
+<span class="linenos">11</span><span class="n">meta_height</span> <span class="o">=</span> <span class="mf">750e-9</span>  <span class="c1"># Pillar height</span>
+<span class="linenos">12</span><span class="n">min_r</span> <span class="o">=</span> <span class="mf">0.08e-6</span> <span class="o">/</span> <span class="mi">2</span>  <span class="c1"># Minimum pillar radius (80 nm diameter)</span>
+<span class="linenos">13</span><span class="n">max_r</span> <span class="o">=</span> <span class="mf">0.2e-6</span> <span class="o">/</span> <span class="mi">2</span>  <span class="c1"># Maximum pillar radius (200 nm diameter)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Focal-plane">
+<h3>Focal plane<a class="headerlink" href="#Focal-plane" title="Link to this heading">#</a></h3>
+<p>The far field is projected onto a <code class="docutils literal notranslate"><span class="pre">focal_width</span></code> x <code class="docutils literal notranslate"><span class="pre">focal_width</span></code> window centered at <code class="docutils literal notranslate"><span class="pre">(focal_x,</span> <span class="pre">focal_y)</span></code> and located <code class="docutils literal notranslate"><span class="pre">focal_length</span></code> below the metasurface. Set a non-zero <code class="docutils literal notranslate"><span class="pre">focal_x</span></code> / <code class="docutils literal notranslate"><span class="pre">focal_y</span></code> for an off-axis focus.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">14</span><span class="n">focal_length</span> <span class="o">=</span> <span class="mf">4e-6</span>
+<span class="linenos">15</span><span class="n">focal_x</span> <span class="o">=</span> <span class="mf">1e-6</span>
+<span class="linenos">16</span><span class="n">focal_y</span> <span class="o">=</span> <span class="mf">0.0</span>
+<span class="linenos">17</span><span class="n">focal_width</span> <span class="o">=</span> <span class="mf">0.5e-6</span>
+<span class="linenos">18</span><span class="n">focal_resolution</span> <span class="o">=</span> <span class="mi">21</span>  <span class="c1"># Far-field sample points per axis</span>
+</pre></div>
+</div>
+</div>
+<p>The focus point is shown in the diagram below on the initial uniform metalens structure.</p>
+<p><img alt="6ea19bc1834c40ac85f6e425ff2d7fcb" class="no-scaled-link" src="../../../_images/focus_point.png" style="width: 50%;" /></p>
+<p>For visualization, the far field is also projected onto an XZ plane through the focal spot (from the bottom of the far-field monitor to the focal plane) and onto the full focal plane, both spanning the FDTD region in x and y.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">19</span><span class="n">field_map_resolution</span> <span class="o">=</span> <span class="mi">201</span>  <span class="c1"># Sample points per axis of the XZ / XY maps</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Simulation-mesh">
+<h3>Simulation mesh<a class="headerlink" href="#Simulation-mesh" title="Link to this heading">#</a></h3>
+<p>The FDTD region extends half a wavelength beyond the metalens on every side.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">20</span><span class="n">mesh_dx</span> <span class="o">=</span> <span class="mf">0.025e-6</span>
+<span class="linenos">21</span><span class="n">mesh_dy</span> <span class="o">=</span> <span class="mf">0.025e-6</span>
+<span class="linenos">22</span><span class="n">mesh_dz</span> <span class="o">=</span> <span class="mf">0.025e-6</span>
+<span class="linenos">23</span><span class="n">pva_level</span> <span class="o">=</span> <span class="mi">4</span>  <span class="c1"># Precise-volume-average meshing refinement level</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Base-simulation">
+<h3>Base simulation<a class="headerlink" href="#Base-simulation" title="Link to this heading">#</a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">MetalensCis</span></code> class builds the FDTD region, Gaussian source, far-field monitor and pillar array. It also exposes the number of pillars so the number of optimization parameters is known without opening an FDTD session.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 24</span><span class="k">class</span><span class="w"> </span><span class="nc">MetalensCis</span><span class="p">:</span>
+<span class="linenos"> 25</span><span class="w">    </span><span class="sd">"""FDTD simulation geometry for a far-field focusing metalens.</span>
+<span class="linenos"> 26</span>
+<span class="linenos"> 27</span><span class="sd">    A square array of cylindrical pillars (named ``cyl{idx}``) sits on</span>
+<span class="linenos"> 28</span><span class="sd">    ``z = 0`` in a uniform background and is illuminated from above by a</span>
+<span class="linenos"> 29</span><span class="sd">    backward-propagating Gaussian beam. A far-field monitor around the pillars</span>
+<span class="linenos"> 30</span><span class="sd">    projects the transmitted field onto a focal window below the metasurface.</span>
+<span class="linenos"> 31</span>
+<span class="linenos"> 32</span><span class="sd">    Parameters</span>
+<span class="linenos"> 33</span><span class="sd">    ----------</span>
+<span class="linenos"> 34</span><span class="sd">    bg_index : float</span>
+<span class="linenos"> 35</span><span class="sd">        Background refractive index.</span>
+<span class="linenos"> 36</span><span class="sd">    meta_height : float</span>
+<span class="linenos"> 37</span><span class="sd">        Pillar height, in meters.</span>
+<span class="linenos"> 38</span><span class="sd">    meta_size : float</span>
+<span class="linenos"> 39</span><span class="sd">        Lateral extent of the pillar array, in meters. Also sets the source</span>
+<span class="linenos"> 40</span><span class="sd">        waist and the far-field monitor footprint.</span>
+<span class="linenos"> 41</span><span class="sd">    meta_pitch : float</span>
+<span class="linenos"> 42</span><span class="sd">        Pillar lattice pitch, in meters.</span>
+<span class="linenos"> 43</span><span class="sd">    cen_wavelength : float, optional</span>
+<span class="linenos"> 44</span><span class="sd">        Source center wavelength, in meters. The FDTD region extends half of</span>
+<span class="linenos"> 45</span><span class="sd">        it beyond the pillar array on every side.</span>
+<span class="linenos"> 46</span><span class="sd">    mesh_dx, mesh_dy, mesh_dz : float, optional</span>
+<span class="linenos"> 47</span><span class="sd">        Uniform mesh step along each axis, in meters.</span>
+<span class="linenos"> 48</span><span class="sd">    pva_level : int, optional</span>
+<span class="linenos"> 49</span><span class="sd">        Precise-volume-average meshing refinement level.</span>
+<span class="linenos"> 50</span><span class="sd">    meta_index : float, optional</span>
+<span class="linenos"> 51</span><span class="sd">        Pillar refractive index. Mutually exclusive with ``meta_material``.</span>
+<span class="linenos"> 52</span><span class="sd">    meta_material : str, optional</span>
+<span class="linenos"> 53</span><span class="sd">        Pillar material name from the Lumerical material database. Mutually</span>
+<span class="linenos"> 54</span><span class="sd">        exclusive with ``meta_index``.</span>
+<span class="linenos"> 55</span><span class="sd">    focal_length : float, optional</span>
+<span class="linenos"> 56</span><span class="sd">        Distance of the focal plane below the metasurface, in meters.</span>
+<span class="linenos"> 57</span><span class="sd">    focal_x, focal_y : float, optional</span>
+<span class="linenos"> 58</span><span class="sd">        Lateral center of the focal window, in meters. Non-zero values give</span>
+<span class="linenos"> 59</span><span class="sd">        an off-axis focus.</span>
+<span class="linenos"> 60</span><span class="sd">    focal_width : float, optional</span>
+<span class="linenos"> 61</span><span class="sd">        Side length of the square focal window, in meters. Must be set</span>
+<span class="linenos"> 62</span><span class="sd">        before calling ``generate_base_sim``.</span>
+<span class="linenos"> 63</span><span class="sd">    focal_resolution : int, optional</span>
+<span class="linenos"> 64</span><span class="sd">        Number of far-field sample points along each axis of the focal</span>
+<span class="linenos"> 65</span><span class="sd">        window.</span>
+<span class="linenos"> 66</span><span class="sd">    field_map_resolution : int, optional</span>
+<span class="linenos"> 67</span><span class="sd">        Number of sample points along each axis of the ``farfield_xz`` and</span>
+<span class="linenos"> 68</span><span class="sd">        ``farfield_xy`` visualization monitors.</span>
+<span class="linenos"> 69</span>
+<span class="linenos"> 70</span><span class="sd">    Attributes</span>
+<span class="linenos"> 71</span><span class="sd">    ----------</span>
+<span class="linenos"> 72</span><span class="sd">    num_per_side : int</span>
+<span class="linenos"> 73</span><span class="sd">        Number of pillars along x and along y.</span>
+<span class="linenos"> 74</span><span class="sd">    num_pillars : int</span>
+<span class="linenos"> 75</span><span class="sd">        Total number of pillars, i.e. ``num_per_side**2``.</span>
+<span class="linenos"> 76</span>
+<span class="linenos"> 77</span><span class="sd">    Raises</span>
+<span class="linenos"> 78</span><span class="sd">    ------</span>
+<span class="linenos"> 79</span><span class="sd">    ValueError</span>
+<span class="linenos"> 80</span><span class="sd">        If not exactly one of ``meta_index`` and ``meta_material`` is</span>
+<span class="linenos"> 81</span><span class="sd">        provided.</span>
+<span class="linenos"> 82</span><span class="sd">    """</span>
+<span class="linenos"> 83</span>
+<span class="linenos"> 84</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+<span class="linenos"> 85</span>        <span class="bp">self</span><span class="p">,</span>
+<span class="linenos"> 86</span>        <span class="n">bg_index</span><span class="p">,</span>
+<span class="linenos"> 87</span>        <span class="n">meta_height</span><span class="p">,</span>
+<span class="linenos"> 88</span>        <span class="n">meta_size</span><span class="p">,</span>
+<span class="linenos"> 89</span>        <span class="n">meta_pitch</span><span class="p">,</span>
+<span class="linenos"> 90</span>        <span class="n">cen_wavelength</span><span class="o">=</span><span class="mf">940e-9</span><span class="p">,</span>
+<span class="linenos"> 91</span>        <span class="n">mesh_dx</span><span class="o">=</span><span class="mf">0.025e-6</span><span class="p">,</span>
+<span class="linenos"> 92</span>        <span class="n">mesh_dy</span><span class="o">=</span><span class="mf">0.025e-6</span><span class="p">,</span>
+<span class="linenos"> 93</span>        <span class="n">mesh_dz</span><span class="o">=</span><span class="mf">0.025e-6</span><span class="p">,</span>
+<span class="linenos"> 94</span>        <span class="n">pva_level</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+<span class="linenos"> 95</span>        <span class="n">meta_index</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="linenos"> 96</span>        <span class="n">meta_material</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="linenos"> 97</span>        <span class="n">focal_length</span><span class="o">=</span><span class="mf">4e-6</span><span class="p">,</span>
+<span class="linenos"> 98</span>        <span class="n">focal_x</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+<span class="linenos"> 99</span>        <span class="n">focal_y</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span>
+<span class="linenos">100</span>        <span class="n">focal_width</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+<span class="linenos">101</span>        <span class="n">focal_resolution</span><span class="o">=</span><span class="mi">21</span><span class="p">,</span>
+<span class="linenos">102</span>        <span class="n">field_map_resolution</span><span class="o">=</span><span class="mi">101</span><span class="p">,</span>
+<span class="linenos">103</span>    <span class="p">):</span>
+<span class="linenos">104</span>        <span class="k">if</span> <span class="p">(</span><span class="n">meta_index</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">meta_material</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">):</span>
+<span class="linenos">105</span>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+<span class="linenos">106</span>                <span class="sa">f</span><span class="s2">"Provide exactly one of meta_index or meta_material, got meta_index=</span><span class="si">{</span><span class="n">meta_index</span><span class="si">!r}</span><span class="s2"> and meta_material=</span><span class="si">{</span><span class="n">meta_material</span><span class="si">!r}</span><span class="s2">."</span>
+<span class="linenos">107</span>            <span class="p">)</span>
+<span class="linenos">108</span>
+<span class="linenos">109</span>        <span class="bp">self</span><span class="o">.</span><span class="n">bg_index</span> <span class="o">=</span> <span class="n">bg_index</span>
+<span class="linenos">110</span>
+<span class="linenos">111</span>        <span class="bp">self</span><span class="o">.</span><span class="n">meta_height</span> <span class="o">=</span> <span class="n">meta_height</span>
+<span class="linenos">112</span>        <span class="bp">self</span><span class="o">.</span><span class="n">meta_size</span> <span class="o">=</span> <span class="n">meta_size</span>
+<span class="linenos">113</span>        <span class="bp">self</span><span class="o">.</span><span class="n">meta_pitch</span> <span class="o">=</span> <span class="n">meta_pitch</span>
+<span class="linenos">114</span>        <span class="bp">self</span><span class="o">.</span><span class="n">meta_index</span> <span class="o">=</span> <span class="n">meta_index</span>
+<span class="linenos">115</span>        <span class="bp">self</span><span class="o">.</span><span class="n">meta_material</span> <span class="o">=</span> <span class="n">meta_material</span>
+<span class="linenos">116</span>
+<span class="linenos">117</span>        <span class="bp">self</span><span class="o">.</span><span class="n">focal_length</span> <span class="o">=</span> <span class="n">focal_length</span>
+<span class="linenos">118</span>        <span class="bp">self</span><span class="o">.</span><span class="n">focal_x</span> <span class="o">=</span> <span class="n">focal_x</span>
+<span class="linenos">119</span>        <span class="bp">self</span><span class="o">.</span><span class="n">focal_y</span> <span class="o">=</span> <span class="n">focal_y</span>
+<span class="linenos">120</span>        <span class="bp">self</span><span class="o">.</span><span class="n">focal_width</span> <span class="o">=</span> <span class="n">focal_width</span>
+<span class="linenos">121</span>        <span class="bp">self</span><span class="o">.</span><span class="n">focal_resolution</span> <span class="o">=</span> <span class="n">focal_resolution</span>
+<span class="linenos">122</span>        <span class="bp">self</span><span class="o">.</span><span class="n">field_map_resolution</span> <span class="o">=</span> <span class="n">field_map_resolution</span>
+<span class="linenos">123</span>
+<span class="linenos">124</span>        <span class="bp">self</span><span class="o">.</span><span class="n">cen_wavelength</span> <span class="o">=</span> <span class="n">cen_wavelength</span>
+<span class="linenos">125</span>        <span class="bp">self</span><span class="o">.</span><span class="n">mesh_dx</span> <span class="o">=</span> <span class="n">mesh_dx</span>
+<span class="linenos">126</span>        <span class="bp">self</span><span class="o">.</span><span class="n">mesh_dy</span> <span class="o">=</span> <span class="n">mesh_dy</span>
+<span class="linenos">127</span>        <span class="bp">self</span><span class="o">.</span><span class="n">mesh_dz</span> <span class="o">=</span> <span class="n">mesh_dz</span>
+<span class="linenos">128</span>        <span class="bp">self</span><span class="o">.</span><span class="n">pva_level</span> <span class="o">=</span> <span class="n">pva_level</span>
+<span class="linenos">129</span>
+<span class="linenos">130</span>        <span class="c1"># Pillars at multiples of the pitch that fit inside meta_size, centered on the origin</span>
+<span class="linenos">131</span>        <span class="n">num_half</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">floor</span><span class="p">((</span><span class="n">meta_size</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">-</span> <span class="n">meta_pitch</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="n">meta_pitch</span><span class="p">))</span>
+<span class="linenos">132</span>        <span class="bp">self</span><span class="o">.</span><span class="n">num_per_side</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">num_half</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="linenos">133</span>        <span class="bp">self</span><span class="o">.</span><span class="n">num_pillars</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">num_per_side</span><span class="o">**</span><span class="mi">2</span>
+<span class="linenos">134</span>        <span class="bp">self</span><span class="o">.</span><span class="n">_first_index</span> <span class="o">=</span> <span class="o">-</span><span class="n">num_half</span>
+<span class="linenos">135</span>
+<span class="linenos">136</span>    <span class="k">def</span><span class="w"> </span><span class="nf">generate_base_sim</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fdtd</span><span class="p">):</span>
+<span class="linenos">137</span><span class="w">        </span><span class="sd">"""Build the base FDTD simulation.</span>
+<span class="linenos">138</span>
+<span class="linenos">139</span><span class="sd">        Adds the FDTD solver region, the Gaussian source, the far-field</span>
+<span class="linenos">140</span><span class="sd">        monitors (``farfield_monitor`` for the FOM, ``farfield_xz`` and</span>
+<span class="linenos">141</span><span class="sd">        ``farfield_xy`` for visualization), a (disabled) XZ field monitor, an</span>
+<span class="linenos">142</span><span class="sd">        XY index monitor at the pillars' mid-height and the pillar array.</span>
+<span class="linenos">143</span>
+<span class="linenos">144</span><span class="sd">        Parameters</span>
+<span class="linenos">145</span><span class="sd">        ----------</span>
+<span class="linenos">146</span><span class="sd">        fdtd : lumapi.FDTD</span>
+<span class="linenos">147</span><span class="sd">            Open FDTD session to populate.</span>
+<span class="linenos">148</span><span class="sd">        """</span>
+<span class="linenos">149</span>        <span class="n">fdtd</span><span class="o">.</span><span class="n">redrawoff</span><span class="p">()</span>
+<span class="linenos">150</span>
+<span class="linenos">151</span>        <span class="c1"># Single-frequency simulation at the design wavelength</span>
+<span class="linenos">152</span>        <span class="n">fdtd</span><span class="o">.</span><span class="n">setglobalsource</span><span class="p">(</span><span class="s2">"center wavelength"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">cen_wavelength</span><span class="p">)</span>
+<span class="linenos">153</span>        <span class="n">fdtd</span><span class="o">.</span><span class="n">setglobalsource</span><span class="p">(</span><span class="s2">"wavelength span"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="linenos">154</span>        <span class="n">fdtd</span><span class="o">.</span><span class="n">setglobalsource</span><span class="p">(</span><span class="s2">"optimize for short pulse"</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+<span class="linenos">155</span>
+<span class="linenos">156</span>        <span class="n">padding</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cen_wavelength</span> <span class="o">/</span> <span class="mi">2</span>
+<span class="linenos">157</span>        <span class="n">fdtd_span</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">meta_size</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">padding</span>
+<span class="linenos">158</span>        <span class="n">fdtd_zmin</span> <span class="o">=</span> <span class="o">-</span><span class="n">padding</span>
+<span class="linenos">159</span>        <span class="n">fdtd_zmax</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">meta_height</span> <span class="o">+</span> <span class="n">padding</span>
+<span class="linenos">160</span>
+<span class="linenos">161</span>        <span class="c1">## FDTD region</span>
+<span class="linenos">162</span>        <span class="n">fdtd</span><span class="o">.</span><span class="n">addfdtd</span><span class="p">(</span>
+<span class="linenos">163</span>            <span class="p">{</span>
+<span class="linenos">164</span>                <span class="s2">"dimension"</span><span class="p">:</span> <span class="s2">"3D"</span><span class="p">,</span>
+<span class="linenos">165</span>                <span class="s2">"index"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">bg_index</span><span class="p">,</span>
+<span class="linenos">166</span>                <span class="s2">"x"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+<span class="linenos">167</span>                <span class="s2">"x span"</span><span class="p">:</span> <span class="n">fdtd_span</span><span class="p">,</span>
+<span class="linenos">168</span>                <span class="s2">"y"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+<span class="linenos">169</span>                <span class="s2">"y span"</span><span class="p">:</span> <span class="n">fdtd_span</span><span class="p">,</span>
+<span class="linenos">170</span>                <span class="s2">"z min"</span><span class="p">:</span> <span class="n">fdtd_zmin</span><span class="p">,</span>
+<span class="linenos">171</span>                <span class="s2">"z max"</span><span class="p">:</span> <span class="n">fdtd_zmax</span><span class="p">,</span>
+<span class="linenos">172</span>                <span class="s2">"mesh type"</span><span class="p">:</span> <span class="s2">"uniform"</span><span class="p">,</span>
+<span class="linenos">173</span>                <span class="s2">"dx"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">mesh_dx</span><span class="p">,</span>
+<span class="linenos">174</span>                <span class="s2">"dy"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">mesh_dy</span><span class="p">,</span>
+<span class="linenos">175</span>                <span class="s2">"dz"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">mesh_dz</span><span class="p">,</span>
+<span class="linenos">176</span>                <span class="s2">"x min bc"</span><span class="p">:</span> <span class="s2">"PML"</span><span class="p">,</span>
+<span class="linenos">177</span>                <span class="s2">"x max bc"</span><span class="p">:</span> <span class="s2">"PML"</span><span class="p">,</span>
+<span class="linenos">178</span>                <span class="s2">"y min bc"</span><span class="p">:</span> <span class="s2">"PML"</span><span class="p">,</span>
+<span class="linenos">179</span>                <span class="s2">"y max bc"</span><span class="p">:</span> <span class="s2">"PML"</span><span class="p">,</span>
+<span class="linenos">180</span>                <span class="s2">"z min bc"</span><span class="p">:</span> <span class="s2">"PML"</span><span class="p">,</span>
+<span class="linenos">181</span>                <span class="s2">"z max bc"</span><span class="p">:</span> <span class="s2">"PML"</span><span class="p">,</span>
+<span class="linenos">182</span>                <span class="s2">"mesh refinement"</span><span class="p">:</span> <span class="s2">"precise volume average"</span><span class="p">,</span>
+<span class="linenos">183</span>                <span class="s2">"meshing refinement"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">pva_level</span><span class="p">,</span>
+<span class="linenos">184</span>                <span class="s2">"simulation time"</span><span class="p">:</span> <span class="mf">4e-12</span><span class="p">,</span>
+<span class="linenos">185</span>            <span class="p">}</span>
+<span class="linenos">186</span>        <span class="p">)</span>
+<span class="linenos">187</span>
+<span class="linenos">188</span>        <span class="c1">## Gaussian source above the pillars, propagating in -z</span>
+<span class="linenos">189</span>        <span class="n">fdtd</span><span class="o">.</span><span class="n">addgaussian</span><span class="p">(</span>
+<span class="linenos">190</span>            <span class="p">{</span>
+<span class="linenos">191</span>                <span class="s2">"injection axis"</span><span class="p">:</span> <span class="s2">"z-axis"</span><span class="p">,</span>
+<span class="linenos">192</span>                <span class="s2">"direction"</span><span class="p">:</span> <span class="s2">"Backward"</span><span class="p">,</span>
+<span class="linenos">193</span>                <span class="s2">"polarization angle"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+<span class="linenos">194</span>                <span class="s2">"x"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+<span class="linenos">195</span>                <span class="s2">"x span"</span><span class="p">:</span> <span class="n">fdtd_span</span><span class="p">,</span>
+<span class="linenos">196</span>                <span class="s2">"y"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+<span class="linenos">197</span>                <span class="s2">"y span"</span><span class="p">:</span> <span class="n">fdtd_span</span><span class="p">,</span>
+<span class="linenos">198</span>                <span class="s2">"z"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">meta_height</span> <span class="o">+</span> <span class="n">padding</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span>
+<span class="linenos">199</span>                <span class="s2">"waist radius w0"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">meta_size</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span>
+<span class="linenos">200</span>                <span class="s2">"distance from waist"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>
+<span class="linenos">201</span>            <span class="p">}</span>
+<span class="linenos">202</span>        <span class="p">)</span>
+<span class="linenos">203</span>
+<span class="linenos">204</span>        <span class="c1">## Far-field monitors: identical boxes around the pillars, each projecting onto its own points</span>
+<span class="linenos">205</span>        <span class="n">monitor_z</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">meta_height</span> <span class="o">/</span> <span class="mi">2</span>
+<span class="linenos">206</span>        <span class="n">monitor_z_span</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">meta_height</span> <span class="o">+</span> <span class="mf">8.0</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">mesh_dz</span>
+<span class="linenos">207</span>        <span class="n">monitor_zmin</span> <span class="o">=</span> <span class="n">monitor_z</span> <span class="o">-</span> <span class="n">monitor_z_span</span> <span class="o">/</span> <span class="mi">2</span>
+<span class="linenos">208</span>        <span class="n">focal_axis</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">focal_width</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">focal_width</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">focal_resolution</span><span class="p">)</span>
+<span class="linenos">209</span>        <span class="n">map_xy</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="n">fdtd_span</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">fdtd_span</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">field_map_resolution</span><span class="p">)</span>
+<span class="linenos">210</span>        <span class="n">map_z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mf">2.0</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">focal_length</span><span class="p">,</span> <span class="n">monitor_zmin</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">field_map_resolution</span><span class="p">)</span>
+<span class="linenos">211</span>        <span class="n">projections</span> <span class="o">=</span> <span class="p">{</span>
+<span class="linenos">212</span>            <span class="c1"># FOM: square window on the focal plane</span>
+<span class="linenos">213</span>            <span class="s2">"farfield_monitor"</span><span class="p">:</span> <span class="n">fdtd</span><span class="o">.</span><span class="n">rectilineardataset</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">focal_x</span> <span class="o">+</span> <span class="n">focal_axis</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">focal_y</span> <span class="o">+</span> <span class="n">focal_axis</span><span class="p">,</span> <span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">focal_length</span><span class="p">),</span>
+<span class="linenos">214</span>            <span class="c1"># Visualization: XZ plane through the focal spot, and the full focal plane</span>
+<span class="linenos">215</span>            <span class="s2">"farfield_xz"</span><span class="p">:</span> <span class="n">fdtd</span><span class="o">.</span><span class="n">rectilineardataset</span><span class="p">(</span><span class="n">map_xy</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">focal_y</span><span class="p">,</span> <span class="n">map_z</span><span class="p">),</span>
+<span class="linenos">216</span>            <span class="s2">"farfield_xy"</span><span class="p">:</span> <span class="n">fdtd</span><span class="o">.</span><span class="n">rectilineardataset</span><span class="p">(</span><span class="n">map_xy</span><span class="p">,</span> <span class="n">map_xy</span><span class="p">,</span> <span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">focal_length</span><span class="p">),</span>
+<span class="linenos">217</span>        <span class="p">}</span>
+<span class="linenos">218</span>        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">positions</span> <span class="ow">in</span> <span class="n">projections</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<span class="linenos">219</span>            <span class="c1"># Only the bottom face is collected since the light propagates in -z</span>
+<span class="linenos">220</span>            <span class="n">fdtd</span><span class="o">.</span><span class="n">addfarfieldmonitor</span><span class="p">(</span>
+<span class="linenos">221</span>                <span class="p">{</span>
+<span class="linenos">222</span>                    <span class="s2">"name"</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span>
+<span class="linenos">223</span>                    <span class="s2">"x"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>
+<span class="linenos">224</span>                    <span class="s2">"y"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>
+<span class="linenos">225</span>                    <span class="s2">"z"</span><span class="p">:</span> <span class="n">monitor_z</span><span class="p">,</span>
+<span class="linenos">226</span>                    <span class="s2">"x span"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">meta_size</span> <span class="o">+</span> <span class="mf">8.0</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">mesh_dx</span><span class="p">,</span>
+<span class="linenos">227</span>                    <span class="s2">"y span"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">meta_size</span> <span class="o">+</span> <span class="mf">8.0</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">mesh_dy</span><span class="p">,</span>
+<span class="linenos">228</span>                    <span class="s2">"z span"</span><span class="p">:</span> <span class="n">monitor_z_span</span><span class="p">,</span>
+<span class="linenos">229</span>                <span class="p">}</span>
+<span class="linenos">230</span>            <span class="p">)</span>
+<span class="linenos">231</span>            <span class="n">fdtd</span><span class="o">.</span><span class="n">setnamed</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="s2">"nuttall window pulse"</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+<span class="linenos">232</span>            <span class="c1"># importdataset applies to the selected object</span>
+<span class="linenos">233</span>            <span class="n">fdtd</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+<span class="linenos">234</span>            <span class="n">fdtd</span><span class="o">.</span><span class="n">importdataset</span><span class="p">(</span><span class="n">positions</span><span class="p">)</span>
+<span class="linenos">235</span>
+<span class="linenos">236</span>        <span class="c1">## XZ field monitor, disabled by default; enable it to inspect the focusing</span>
+<span class="linenos">237</span>        <span class="n">fdtd</span><span class="o">.</span><span class="n">adddftmonitor</span><span class="p">(</span>
+<span class="linenos">238</span>            <span class="p">{</span>
+<span class="linenos">239</span>                <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"XZ_field"</span><span class="p">,</span>
+<span class="linenos">240</span>                <span class="s2">"enabled"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="linenos">241</span>                <span class="s2">"monitor type"</span><span class="p">:</span> <span class="s2">"2D Y-normal"</span><span class="p">,</span>
+<span class="linenos">242</span>                <span class="s2">"x"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+<span class="linenos">243</span>                <span class="s2">"x span"</span><span class="p">:</span> <span class="n">fdtd_span</span><span class="p">,</span>
+<span class="linenos">244</span>                <span class="s2">"y"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+<span class="linenos">245</span>                <span class="s2">"z min"</span><span class="p">:</span> <span class="n">fdtd_zmin</span><span class="p">,</span>
+<span class="linenos">246</span>                <span class="s2">"z max"</span><span class="p">:</span> <span class="n">fdtd_zmax</span><span class="p">,</span>
+<span class="linenos">247</span>                <span class="s2">"output power"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="linenos">248</span>            <span class="p">}</span>
+<span class="linenos">249</span>        <span class="p">)</span>
+<span class="linenos">250</span>
+<span class="linenos">251</span>        <span class="c1">## XY index monitor at mid-height of the pillars, to follow the geometry evolution</span>
+<span class="linenos">252</span>        <span class="n">fdtd</span><span class="o">.</span><span class="n">addindex</span><span class="p">(</span>
+<span class="linenos">253</span>            <span class="p">{</span>
+<span class="linenos">254</span>                <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"XY_index"</span><span class="p">,</span>
+<span class="linenos">255</span>                <span class="s2">"monitor type"</span><span class="p">:</span> <span class="s2">"2D Z-normal"</span><span class="p">,</span>
+<span class="linenos">256</span>                <span class="s2">"x"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+<span class="linenos">257</span>                <span class="s2">"x span"</span><span class="p">:</span> <span class="n">fdtd_span</span><span class="p">,</span>
+<span class="linenos">258</span>                <span class="s2">"y"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+<span class="linenos">259</span>                <span class="s2">"y span"</span><span class="p">:</span> <span class="n">fdtd_span</span><span class="p">,</span>
+<span class="linenos">260</span>                <span class="s2">"z"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">meta_height</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span>
+<span class="linenos">261</span>            <span class="p">}</span>
+<span class="linenos">262</span>        <span class="p">)</span>
+<span class="linenos">263</span>
+<span class="linenos">264</span>        <span class="c1">## Cylindrical pillar array on a square lattice, standing on z = 0</span>
+<span class="linenos">265</span>        <span class="n">fdtd</span><span class="o">.</span><span class="n">addgroup</span><span class="p">({</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"metalens"</span><span class="p">})</span>
+<span class="linenos">266</span>        <span class="n">material</span> <span class="o">=</span> <span class="s2">"&lt;Object defined dielectric&gt;"</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">meta_material</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">meta_material</span>
+<span class="linenos">267</span>        <span class="n">n</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">num_per_side</span>
+<span class="linenos">268</span>        <span class="k">for</span> <span class="n">iy</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="linenos">269</span>            <span class="k">for</span> <span class="n">ix</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="linenos">270</span>                <span class="n">fdtd</span><span class="o">.</span><span class="n">addcircle</span><span class="p">(</span>
+<span class="linenos">271</span>                    <span class="p">{</span>
+<span class="linenos">272</span>                        <span class="s2">"name"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"cyl</span><span class="si">{</span><span class="n">iy</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ix</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+<span class="linenos">273</span>                        <span class="s2">"material"</span><span class="p">:</span> <span class="n">material</span><span class="p">,</span>
+<span class="linenos">274</span>                        <span class="s2">"x"</span><span class="p">:</span> <span class="p">(</span><span class="n">ix</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">_first_index</span><span class="p">)</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">meta_pitch</span><span class="p">,</span>
+<span class="linenos">275</span>                        <span class="s2">"y"</span><span class="p">:</span> <span class="p">(</span><span class="n">iy</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">_first_index</span><span class="p">)</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">meta_pitch</span><span class="p">,</span>
+<span class="linenos">276</span>                        <span class="s2">"z min"</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>
+<span class="linenos">277</span>                        <span class="s2">"z max"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">meta_height</span><span class="p">,</span>
+<span class="linenos">278</span>                        <span class="s2">"radius"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">meta_pitch</span> <span class="o">/</span> <span class="mi">4</span><span class="p">,</span>
+<span class="linenos">279</span>                    <span class="p">}</span>
+<span class="linenos">280</span>                <span class="p">)</span>
+<span class="linenos">281</span>                <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">meta_index</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">282</span>                    <span class="n">fdtd</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">"index"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">meta_index</span><span class="p">)</span>
+<span class="linenos">283</span>                <span class="n">fdtd</span><span class="o">.</span><span class="n">addtogroup</span><span class="p">(</span><span class="s2">"metalens"</span><span class="p">)</span>
+<span class="linenos">284</span>
+<span class="linenos">285</span>        <span class="n">fdtd</span><span class="o">.</span><span class="n">redrawon</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<p>Create the base simulation from the parameters above. The number of pillars sets the number of optimization parameters.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">286</span><span class="n">meta_sim</span> <span class="o">=</span> <span class="n">MetalensCis</span><span class="p">(</span>
+<span class="linenos">287</span>    <span class="n">bg_index</span><span class="o">=</span><span class="n">bg_index</span><span class="p">,</span>
+<span class="linenos">288</span>    <span class="n">meta_height</span><span class="o">=</span><span class="n">meta_height</span><span class="p">,</span>
+<span class="linenos">289</span>    <span class="n">meta_size</span><span class="o">=</span><span class="n">meta_size</span><span class="p">,</span>
+<span class="linenos">290</span>    <span class="n">meta_pitch</span><span class="o">=</span><span class="n">meta_pitch</span><span class="p">,</span>
+<span class="linenos">291</span>    <span class="n">meta_material</span><span class="o">=</span><span class="n">meta_material</span><span class="p">,</span>
+<span class="linenos">292</span>    <span class="n">cen_wavelength</span><span class="o">=</span><span class="n">cen_wavelength</span><span class="p">,</span>
+<span class="linenos">293</span>    <span class="n">mesh_dx</span><span class="o">=</span><span class="n">mesh_dx</span><span class="p">,</span>
+<span class="linenos">294</span>    <span class="n">mesh_dy</span><span class="o">=</span><span class="n">mesh_dy</span><span class="p">,</span>
+<span class="linenos">295</span>    <span class="n">mesh_dz</span><span class="o">=</span><span class="n">mesh_dz</span><span class="p">,</span>
+<span class="linenos">296</span>    <span class="n">pva_level</span><span class="o">=</span><span class="n">pva_level</span><span class="p">,</span>
+<span class="linenos">297</span>    <span class="n">focal_length</span><span class="o">=</span><span class="n">focal_length</span><span class="p">,</span>
+<span class="linenos">298</span>    <span class="n">focal_x</span><span class="o">=</span><span class="n">focal_x</span><span class="p">,</span>
+<span class="linenos">299</span>    <span class="n">focal_y</span><span class="o">=</span><span class="n">focal_y</span><span class="p">,</span>
+<span class="linenos">300</span>    <span class="n">focal_width</span><span class="o">=</span><span class="n">focal_width</span><span class="p">,</span>
+<span class="linenos">301</span>    <span class="n">focal_resolution</span><span class="o">=</span><span class="n">focal_resolution</span><span class="p">,</span>
+<span class="linenos">302</span>    <span class="n">field_map_resolution</span><span class="o">=</span><span class="n">field_map_resolution</span><span class="p">,</span>
+<span class="linenos">303</span><span class="p">)</span>
+<span class="linenos">304</span><span class="n">num_cyl</span> <span class="o">=</span> <span class="n">meta_sim</span><span class="o">.</span><span class="n">num_pillars</span>
+<span class="linenos">305</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Number of cylinders: </span><span class="si">{</span><span class="n">meta_sim</span><span class="o">.</span><span class="n">num_per_side</span><span class="si">}</span><span class="s2"> x </span><span class="si">{</span><span class="n">meta_sim</span><span class="o">.</span><span class="n">num_per_side</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Optimization-region">
+<h3>Optimization region<a class="headerlink" href="#Optimization-region" title="Link to this heading">#</a></h3>
+<p>The optimization region covers the pillar array plus one mesh cell above and below, so the permittivity changes on the pillar end faces are captured.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">306</span><span class="n">optimization_region</span> <span class="o">=</span> <span class="n">lmpt</span><span class="o">.</span><span class="n">Box</span><span class="p">(</span>
+<span class="linenos">307</span>    <span class="n">x_span</span><span class="o">=</span><span class="n">meta_size</span> <span class="o">+</span> <span class="mf">4.0</span> <span class="o">*</span> <span class="n">mesh_dx</span><span class="p">,</span>
+<span class="linenos">308</span>    <span class="n">y_span</span><span class="o">=</span><span class="n">meta_size</span> <span class="o">+</span> <span class="mf">4.0</span> <span class="o">*</span> <span class="n">mesh_dy</span><span class="p">,</span>
+<span class="linenos">309</span>    <span class="n">z_min</span><span class="o">=-</span><span class="mf">2.0</span> <span class="o">*</span> <span class="n">mesh_dz</span><span class="p">,</span>
+<span class="linenos">310</span>    <span class="n">z_max</span><span class="o">=</span><span class="n">meta_height</span> <span class="o">+</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">mesh_dz</span><span class="p">,</span>
+<span class="linenos">311</span>    <span class="n">dx</span><span class="o">=</span><span class="n">mesh_dx</span><span class="p">,</span>
+<span class="linenos">312</span>    <span class="n">dy</span><span class="o">=</span><span class="n">mesh_dy</span><span class="p">,</span>
+<span class="linenos">313</span>    <span class="n">dz</span><span class="o">=</span><span class="n">mesh_dz</span><span class="p">,</span>
+<span class="linenos">314</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section id="Parametrization">
+<h2>Parametrization<a class="headerlink" href="#Parametrization" title="Link to this heading">#</a></h2>
+<p>The radius of each pillar is a free parameter bounded by <code class="docutils literal notranslate"><span class="pre">[min_r,</span> <span class="pre">max_r]</span></code>.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">315</span><span class="n">bounds</span> <span class="o">=</span> <span class="p">[(</span><span class="n">min_r</span><span class="p">,</span> <span class="n">max_r</span><span class="p">)]</span> <span class="o">*</span> <span class="n">num_cyl</span>
+<span class="linenos">316</span>
+<span class="linenos">317</span><span class="c1"># ``directly_on_params=True`` computes dEps/dp by perturbing each radius by</span>
+<span class="linenos">318</span><span class="c1"># ``dp``. Without an explicit ``dp``, it defaults to the bound width times</span>
+<span class="linenos">319</span><span class="c1"># sqrt(float32 machine epsilon).</span>
+<span class="linenos">320</span><span class="n">parametrization</span> <span class="o">=</span> <span class="n">lmpt</span><span class="o">.</span><span class="n">Parametrization</span><span class="p">(</span>
+<span class="linenos">321</span>    <span class="n">func</span><span class="o">=</span><span class="k">lambda</span> <span class="n">params</span><span class="p">:</span> <span class="p">{</span><span class="sa">f</span><span class="s2">"metalens::cyl</span><span class="si">{</span><span class="n">idx</span><span class="si">}</span><span class="s2">::radius"</span><span class="p">:</span> <span class="n">value</span> <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">params</span><span class="p">)},</span>
+<span class="linenos">322</span>    <span class="n">bounds</span><span class="o">=</span><span class="n">bounds</span><span class="p">,</span>
+<span class="linenos">323</span>    <span class="n">optimization_region</span><span class="o">=</span><span class="n">optimization_region</span><span class="p">,</span>
+<span class="linenos">324</span><span class="p">)</span>
+<span class="linenos">325</span><span class="c1"># All bounds are equal, so every parameter shares the same dp</span>
+<span class="linenos">326</span><span class="n">dp</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">parametrization</span><span class="o">.</span><span class="n">_dp</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+<span class="linenos">327</span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Finite-difference perturbation dp: </span><span class="si">{</span><span class="n">dp</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1e9</span><span class="si">:</span><span class="s2">.3g</span><span class="si">}</span><span class="s2"> nm"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Figure-of-merit">
+<h2>Figure of merit<a class="headerlink" href="#Figure-of-merit" title="Link to this heading">#</a></h2>
+<p>Maximize the far-field intensity <code class="docutils literal notranslate"><span class="pre">|E|^2</span></code> summed over all points of the focal window at the design wavelength. Since a single value is expected, the default (mean) cost function can be used.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">328</span><span class="n">farfield_result</span> <span class="o">=</span> <span class="n">lmpt</span><span class="o">.</span><span class="n">FarfieldResults</span><span class="p">(</span><span class="n">monitor_name</span><span class="o">=</span><span class="s2">"farfield_monitor"</span><span class="p">,</span> <span class="n">metric</span><span class="o">=</span><span class="s2">"intensity"</span><span class="p">,</span> <span class="n">wavelengths</span><span class="o">=</span><span class="n">cen_wavelength</span><span class="p">)</span>
+<span class="linenos">329</span><span class="n">fom</span> <span class="o">=</span> <span class="n">lmpt</span><span class="o">.</span><span class="n">Fom</span><span class="p">([</span><span class="n">farfield_result</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Optimization-session-setup">
+<h2>Optimization session setup<a class="headerlink" href="#Optimization-session-setup" title="Link to this heading">#</a></h2>
+<section id="FDTD-session">
+<h3>FDTD session<a class="headerlink" href="#FDTD-session" title="Link to this heading">#</a></h3>
+<p>Run the simulations locally on the GPU, with the FDTD UI hidden</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">330</span><span class="n">runner</span> <span class="o">=</span> <span class="n">lmpt</span><span class="o">.</span><span class="n">LocalRunner</span><span class="p">(</span><span class="n">resource</span><span class="o">=</span><span class="s2">"GPU"</span><span class="p">)</span>
+<span class="linenos">331</span><span class="n">fdtd_session</span> <span class="o">=</span> <span class="n">lmpt</span><span class="o">.</span><span class="n">FdtdSession</span><span class="p">(</span><span class="n">show_fdtd_cad</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Project">
+<h3>Project<a class="headerlink" href="#Project" title="Link to this heading">#</a></h3>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">332</span><span class="n">project</span> <span class="o">=</span> <span class="n">lmpt</span><span class="o">.</span><span class="n">Project</span><span class="p">(</span>
+<span class="linenos">333</span>    <span class="n">setup</span><span class="o">=</span><span class="n">meta_sim</span><span class="o">.</span><span class="n">generate_base_sim</span><span class="p">,</span>
+<span class="linenos">334</span>    <span class="n">fdtd_session</span><span class="o">=</span><span class="n">fdtd_session</span><span class="p">,</span>
+<span class="linenos">335</span>    <span class="n">parametrization</span><span class="o">=</span><span class="n">parametrization</span><span class="p">,</span>
+<span class="linenos">336</span>    <span class="n">runner</span><span class="o">=</span><span class="n">runner</span><span class="p">,</span>
+<span class="linenos">337</span>    <span class="n">fom</span><span class="o">=</span><span class="n">fom</span><span class="p">,</span>
+<span class="linenos">338</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>Start from a uniform array with every radius at the middle of its bounds.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">339</span><span class="n">params</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">num_cyl</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">max_r</span> <span class="o">+</span> <span class="n">min_r</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
+</pre></div>
+</div>
+</div>
+<p>Set <code class="docutils literal notranslate"><span class="pre">run_validation</span> <span class="pre">=</span> <span class="pre">True</span></code> to validate the project setup and gradient computation before running the optimization.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">340</span><span class="n">run_validation</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="linenos">341</span>
+<span class="linenos">342</span><span class="k">if</span> <span class="n">run_validation</span><span class="p">:</span>
+<span class="linenos">343</span>    <span class="n">project</span><span class="o">.</span><span class="n">visualize_fom</span><span class="p">(</span><span class="n">params</span><span class="o">=</span><span class="n">params</span><span class="p">)</span>  <span class="c1"># Test figure of merit computation</span>
+<span class="linenos">344</span>    <span class="c1"># Validate the gradient with finite differences on seven random (but reproducible) pillars</span>
+<span class="linenos">345</span>    <span class="n">validation_indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">num_cyl</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="linenos">346</span>    <span class="n">lmpt</span><span class="o">.</span><span class="n">validate_gradient</span><span class="p">(</span><span class="n">project</span><span class="o">=</span><span class="n">project</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="n">params</span><span class="p">,</span> <span class="n">perturbation</span><span class="o">=</span><span class="n">dp</span><span class="p">,</span> <span class="n">indices</span><span class="o">=</span><span class="n">validation_indices</span><span class="p">)</span>
+<span class="linenos">347</span>    <span class="c1"># Convergence test for finite difference gradient estimation</span>
+<span class="linenos">348</span>    <span class="n">lmpt</span><span class="o">.</span><span class="n">fd_sweep_perturbation</span><span class="p">(</span><span class="n">project</span><span class="o">=</span><span class="n">project</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="n">params</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">perturbation_values</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">logspace</span><span class="p">(</span><span class="o">-</span><span class="mi">11</span><span class="p">,</span> <span class="o">-</span><span class="mi">8</span><span class="p">,</span> <span class="mi">13</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Optimizer">
+<h3>Optimizer<a class="headerlink" href="#Optimizer" title="Link to this heading">#</a></h3>
+<p>Use SciPy’s L-BFGS-B (gradient-based, supports bounds). <code class="docutils literal notranslate"><span class="pre">gtol</span></code> is set very low so the gradient-norm test never stops the run early; convergence is governed by <code class="docutils literal notranslate"><span class="pre">ftol</span></code> / <code class="docutils literal notranslate"><span class="pre">max_iter</span></code>.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">349</span><span class="n">optimizer</span> <span class="o">=</span> <span class="n">lmpt</span><span class="o">.</span><span class="n">ScipyOptimizer</span><span class="p">(</span><span class="n">method</span><span class="o">=</span><span class="s2">"L-BFGS-B"</span><span class="p">,</span> <span class="n">bounds</span><span class="o">=</span><span class="n">bounds</span><span class="p">,</span> <span class="n">max_iter</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Visualizer">
+<h3>Visualizer<a class="headerlink" href="#Visualizer" title="Link to this heading">#</a></h3>
+<p>Visualizer 1: FOM and gradient-norm evolution during the optimization</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">350</span><span class="n">visualizer</span> <span class="o">=</span> <span class="n">lmpt</span><span class="o">.</span><span class="n">GraphicalVisualizer</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<p>Visualizer 2: XY index profile at the mid-height of the pillars, and far-field |E|^2 on the XZ plane through the focal spot and on the focal plane.</p>
+<p><code class="docutils literal notranslate"><span class="pre">MonitorPanel</span></code> plots a single field component, so a small subclass sums <code class="docutils literal notranslate"><span class="pre">|Ex|^2</span> <span class="pre">+</span> <span class="pre">|Ey|^2</span> <span class="pre">+</span> <span class="pre">|Ez|^2</span></code> of the far-field result instead.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">351</span><span class="nd">@dataclass</span>
+<span class="linenos">352</span><span class="k">class</span><span class="w"> </span><span class="nc">FarfieldIntensityPanel</span><span class="p">(</span><span class="n">lmpt</span><span class="o">.</span><span class="n">MonitorPanel</span><span class="p">):</span>
+<span class="linenos">353</span><span class="w">    </span><span class="sd">"""MonitorPanel showing the far-field intensity ``|E|^2`` of a far-field monitor."""</span>
+<span class="linenos">354</span>
+<span class="linenos">355</span>    <span class="n">result_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"farfield"</span>
+<span class="linenos">356</span>
+<span class="linenos">357</span>    <span class="k">def</span><span class="w"> </span><span class="nf">_fetch_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fdtd_session</span><span class="p">):</span>
+<span class="linenos">358</span>        <span class="n">efield</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_get_dataset</span><span class="p">(</span><span class="n">fdtd_session</span><span class="p">,</span> <span class="s2">"farfield"</span><span class="p">)[</span><span class="s2">"E"</span><span class="p">])</span>
+<span class="linenos">359</span>        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">efield</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">),</span> <span class="s2">"farfield"</span>
+<span class="linenos">360</span>
+<span class="linenos">361</span>
+<span class="linenos">362</span><span class="n">profile_visualizer</span> <span class="o">=</span> <span class="n">lmpt</span><span class="o">.</span><span class="n">GraphicalVisualizer</span><span class="p">(</span>
+<span class="linenos">363</span>    <span class="n">panels</span><span class="o">=</span><span class="p">[</span>
+<span class="linenos">364</span>        <span class="n">lmpt</span><span class="o">.</span><span class="n">MonitorPanel</span><span class="p">(</span><span class="n">monitor_name</span><span class="o">=</span><span class="s2">"XY_index"</span><span class="p">,</span> <span class="n">result_name</span><span class="o">=</span><span class="s2">"index.index_x"</span><span class="p">,</span> <span class="n">operation</span><span class="o">=</span><span class="s2">"real"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"XY index at mid-height"</span><span class="p">),</span>
+<span class="linenos">365</span>        <span class="c1"># Stretch the (wide, short) XZ map into a square plot box, matching the two XY panels</span>
+<span class="linenos">366</span>        <span class="n">FarfieldIntensityPanel</span><span class="p">(</span>
+<span class="linenos">367</span>            <span class="n">monitor_name</span><span class="o">=</span><span class="s2">"farfield_xz"</span><span class="p">,</span>
+<span class="linenos">368</span>            <span class="n">title</span><span class="o">=</span><span class="s2">"|E|^2 on XZ plane through focal spot"</span><span class="p">,</span>
+<span class="linenos">369</span>        <span class="p">),</span>
+<span class="linenos">370</span>        <span class="n">FarfieldIntensityPanel</span><span class="p">(</span><span class="n">monitor_name</span><span class="o">=</span><span class="s2">"farfield_xy"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"|E|^2 on focal plane"</span><span class="p">),</span>
+<span class="linenos">371</span>    <span class="p">],</span>
+<span class="linenos">372</span>    <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span>
+<span class="linenos">373</span>    <span class="n">layout</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+<span class="linenos">374</span>    <span class="n">filename_prefix</span><span class="o">=</span><span class="s2">"profiles"</span><span class="p">,</span>
+<span class="linenos">375</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Optimization-session">
+<h3>Optimization session<a class="headerlink" href="#Optimization-session" title="Link to this heading">#</a></h3>
+<p>Put everything together into an optimization session</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">376</span><span class="n">optimization</span> <span class="o">=</span> <span class="n">lmpt</span><span class="o">.</span><span class="n">Optimization</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="n">optimizer</span><span class="p">,</span> <span class="n">callbacks</span><span class="o">=</span><span class="p">[</span><span class="n">visualizer</span><span class="p">,</span> <span class="n">profile_visualizer</span><span class="p">,</span> <span class="n">lmpt</span><span class="o">.</span><span class="n">FileLogger</span><span class="p">()])</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Run-optimization">
+<h3>Run optimization<a class="headerlink" href="#Run-optimization" title="Link to this heading">#</a></h3>
+<p>The initial field results are shown below, as seen in the image, no focusing occurs.</p>
+<p><img alt="d2dd746ce4ca45079a05b090aff0c72f" class="no-scaled-link" src="../../../_images/initial_field_plot.png" style="width: 100%;" /></p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="linenos">377</span><span class="n">lmpt</span><span class="o">.</span><span class="n">setup_default_logging</span><span class="p">(</span><span class="n">log_file</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">)</span>
+<span class="linenos">378</span><span class="n">result</span> <span class="o">=</span> <span class="n">optimization</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">initial_params</span><span class="o">=</span><span class="n">params</span><span class="p">)</span>
+<span class="linenos">379</span><span class="n">lmpt</span><span class="o">.</span><span class="n">profiler</span><span class="o">.</span><span class="n">log_summary</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<p>The optimization progress and the final field distribution are shown below. As seen in the final field distribution, the intensity successfully focuses on the pre-designated point.</p>
+<p><img alt="80a1fbbf8f8444be9f57e827954f7dd5" class="no-scaled-link" src="../../../_images/final_optimization_plot.png" style="width: 75%;" /></p>
+<p><img alt="587903e80a294ad69687a4ff3c7b0657" class="no-scaled-link" src="../../../_images/final_field_plot.png" style="width: 100%;" /></p>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Imports">Imports</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Material,-simulation,-geometry">Material, simulation, geometry</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Materials-and-wavelength">Materials and wavelength</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Metasurface-geometry">Metasurface geometry</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Focal-plane">Focal plane</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Simulation-mesh">Simulation mesh</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Base-simulation">Base simulation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Optimization-region">Optimization region</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Parametrization">Parametrization</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Figure-of-merit">Figure of merit</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Optimization-session-setup">Optimization session setup</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#FDTD-session">FDTD session</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Project">Project</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Optimizer">Optimizer</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Visualizer">Visualizer</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Optimization-session">Optimization session</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Run-optimization">Run optimization</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <ul class="this-page-menu">
+      <li><a href="../../../_sources/examples/lumopt2/metalens_farfield/pylumerical_farfield_metalens_cis.py.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=0790524f97105ba85085"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=0790524f97105ba85085"></script>
+
+
+  <!-- Include desired assets -->
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.7/require.min.js"></script>
+
+<script>
+// Passing the search options to the search.js file
+const SEARCH_OPTIONS = JSON.parse('{"keys": ["title", "text", "objectID"], "limit": 10, "threshold": 0.2}');
+const SEARCH_FILE = "../../../_static/search.json";
+const ADVANCE_SEARCH_PATH = "../../../search.html";
+const EXTRA_SOURCES = JSON.parse('""');
+</script>
+
+
+<script src="../../../_static/js/search.js"></script>
+
+  
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<!--
+  Theme Version Footer
+  Displays the Sphinx theme version and the last updated date.
+  Accessibility and semantic improvements included.
+-->
+<footer class="theme-version" aria-label="Theme version and last update">
+  <span>
+    
+      Built with the
+      <a href="https://sphinxdocs.ansys.com/version/stable/index.html" target="_blank" rel="noopener noreferrer">
+        Ansys Sphinx Theme
+      </a>
+      1.9.0.
+    
+  </span>
+  <br />
+  <span>Last updated on <time id="ast_build_date"></time></span>
+</footer>
+<script>
+  // Set the last updated date in a readable format
+  (function() {
+    var options = { day: "numeric", month: "long", year: "numeric" };
+    var ast_lastModifiedDate = new Date(document.lastModified);
+    var ast_build_date = ast_lastModifiedDate.toLocaleDateString("en-US", options);
+    var dateElem = document.getElementById("ast_build_date");
+    if (dateElem) {
+      dateElem.textContent = ast_build_date;
+    }
+  })();
+</script></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

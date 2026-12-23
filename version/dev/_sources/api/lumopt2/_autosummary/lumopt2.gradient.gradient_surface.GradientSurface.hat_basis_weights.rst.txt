@@ -1,0 +1,6 @@
+hat\_basis\_weights
+===================
+
+.. currentmodule:: lumopt2.gradient.gradient_surface
+
+.. automethod:: GradientSurface.hat_basis_weights

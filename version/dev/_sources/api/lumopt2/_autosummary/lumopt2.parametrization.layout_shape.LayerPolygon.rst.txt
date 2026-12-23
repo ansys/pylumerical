@@ -1,0 +1,51 @@
+﻿LayerPolygon
+============
+
+.. currentmodule:: lumopt2.parametrization.layout_shape
+
+.. autoclass:: LayerPolygon
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      
+      LayerPolygon.with_vertices
+      
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      LayerPolygon.group
+      LayerPolygon.label
+      LayerPolygon.layer_index
+      LayerPolygon.layer_name
+      LayerPolygon.n_movable
+      LayerPolygon.n_vertices
+      LayerPolygon.on_plane_mask
+      LayerPolygon.symmetry_role
+      LayerPolygon.movable_mask
+      LayerPolygon.movable_indices
+      LayerPolygon.contour_location
+      LayerPolygon.vertices
+      LayerPolygon.normals
+      LayerPolygon.winding
+      LayerPolygon.material_inside
+      LayerPolygon.material_outside
+      LayerPolygon.z_min
+      LayerPolygon.z_max
+      LayerPolygon.movable_dof_indices
+      LayerPolygon.param_offset
+      LayerPolygon.n_params
+   
+   

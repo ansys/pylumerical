@@ -1,0 +1,6 @@
+add\_field\_colorbar
+====================
+
+.. currentmodule:: lumopt2.utils.panels
+
+.. autoattribute:: ShapeGradientPanel.add_field_colorbar

@@ -1,0 +1,6 @@
+get\_scaling\_factor
+====================
+
+.. currentmodule:: lumopt2.fom.farfield_fom
+
+.. automethod:: FarfieldFom.get_scaling_factor

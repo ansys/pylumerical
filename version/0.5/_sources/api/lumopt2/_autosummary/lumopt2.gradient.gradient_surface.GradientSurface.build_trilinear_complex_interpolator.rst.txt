@@ -1,0 +1,6 @@
+build\_trilinear\_complex\_interpolator
+=======================================
+
+.. currentmodule:: lumopt2.gradient.gradient_surface
+
+.. automethod:: GradientSurface.build_trilinear_complex_interpolator

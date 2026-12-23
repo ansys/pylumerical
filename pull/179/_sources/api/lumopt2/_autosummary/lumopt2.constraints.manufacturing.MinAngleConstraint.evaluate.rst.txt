@@ -1,0 +1,6 @@
+evaluate
+========
+
+.. currentmodule:: lumopt2.constraints.manufacturing
+
+.. automethod:: MinAngleConstraint.evaluate

@@ -1,0 +1,6 @@
+﻿plot\_shape\_gradient
+=====================
+
+.. currentmodule:: lumopt2.utils.shape_gradient_plot
+
+.. autofunction:: plot_shape_gradient

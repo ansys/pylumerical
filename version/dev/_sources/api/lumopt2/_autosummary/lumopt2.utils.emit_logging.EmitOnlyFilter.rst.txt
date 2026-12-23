@@ -1,0 +1,25 @@
+﻿EmitOnlyFilter
+==============
+
+.. currentmodule:: lumopt2.utils.emit_logging
+
+.. autoclass:: EmitOnlyFilter
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      
+      
+      EmitOnlyFilter.filter
+      
+   
+   
+
+   
+   
+   

@@ -1,0 +1,6 @@
+﻿make\_lumopt2\_json\_decoder
+============================
+
+.. currentmodule:: lumopt2.utils.custom_serializers
+
+.. autofunction:: make_lumopt2_json_decoder

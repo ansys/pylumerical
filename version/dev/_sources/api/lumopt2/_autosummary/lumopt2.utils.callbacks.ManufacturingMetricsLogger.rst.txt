@@ -1,0 +1,36 @@
+﻿ManufacturingMetricsLogger
+==========================
+
+.. currentmodule:: lumopt2.utils.callbacks
+
+.. autoclass:: ManufacturingMetricsLogger
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      
+      ManufacturingMetricsLogger.on_function_eval
+      
+      
+      ManufacturingMetricsLogger.on_iteration_end
+      
+      
+      ManufacturingMetricsLogger.on_iteration_start
+      
+      
+      ManufacturingMetricsLogger.on_optimization_end
+      
+      
+      ManufacturingMetricsLogger.on_optimization_start
+      
+   
+   
+
+   
+   
+   

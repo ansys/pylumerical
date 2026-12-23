@@ -1,0 +1,6 @@
+﻿find\_optimization\_run\_calls
+==============================
+
+.. currentmodule:: lumopt2.utils.burst_serdes
+
+.. autofunction:: find_optimization_run_calls

@@ -1,0 +1,40 @@
+﻿FarfieldResults
+===============
+
+.. currentmodule:: lumopt2.fom.simulation_results
+
+.. autoclass:: FarfieldResults
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      
+      FarfieldResults.extract_wavelengths
+      
+      
+      FarfieldResults.get_field_intensity_results
+      
+      
+      FarfieldResults.get_results
+      
+      
+      FarfieldResults.prepare_monitor
+      
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      FarfieldResults.obj_path
+   
+   

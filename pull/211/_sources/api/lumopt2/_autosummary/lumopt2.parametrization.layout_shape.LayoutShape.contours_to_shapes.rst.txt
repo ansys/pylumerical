@@ -1,0 +1,6 @@
+contours\_to\_shapes
+====================
+
+.. currentmodule:: lumopt2.parametrization.layout_shape
+
+.. automethod:: LayoutShape.contours_to_shapes

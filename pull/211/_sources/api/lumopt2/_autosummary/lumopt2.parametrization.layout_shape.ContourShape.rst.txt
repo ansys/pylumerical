@@ -1,0 +1,26 @@
+﻿ContourShape
+============
+
+.. currentmodule:: lumopt2.parametrization.layout_shape
+
+.. autoclass:: ContourShape
+
+   
+
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      ContourShape.layer_index
+      ContourShape.vertices
+      ContourShape.material_inside
+      ContourShape.material_outside
+      ContourShape.contour_location
+   
+   

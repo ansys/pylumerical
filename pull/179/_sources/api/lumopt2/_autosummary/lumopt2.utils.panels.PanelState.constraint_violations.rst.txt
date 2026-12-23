@@ -1,0 +1,6 @@
+constraint\_violations
+======================
+
+.. currentmodule:: lumopt2.utils.panels
+
+.. autoattribute:: PanelState.constraint_violations

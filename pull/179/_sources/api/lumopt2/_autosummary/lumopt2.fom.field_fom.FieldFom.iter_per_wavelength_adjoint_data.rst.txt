@@ -1,0 +1,6 @@
+iter\_per\_wavelength\_adjoint\_data
+====================================
+
+.. currentmodule:: lumopt2.fom.field_fom
+
+.. automethod:: FieldFom.iter_per_wavelength_adjoint_data

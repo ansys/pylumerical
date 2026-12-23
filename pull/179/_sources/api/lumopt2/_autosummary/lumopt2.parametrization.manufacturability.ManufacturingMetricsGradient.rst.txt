@@ -1,0 +1,23 @@
+﻿ManufacturingMetricsGradient
+============================
+
+.. currentmodule:: lumopt2.parametrization.manufacturability
+
+.. autoclass:: ManufacturingMetricsGradient
+
+   
+
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      ManufacturingMetricsGradient.area
+      ManufacturingMetricsGradient.min_angle
+   
+   

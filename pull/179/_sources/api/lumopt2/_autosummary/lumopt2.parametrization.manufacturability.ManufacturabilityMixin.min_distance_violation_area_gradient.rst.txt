@@ -1,0 +1,6 @@
+min\_distance\_violation\_area\_gradient
+========================================
+
+.. currentmodule:: lumopt2.parametrization.manufacturability
+
+.. automethod:: ManufacturabilityMixin.min_distance_violation_area_gradient

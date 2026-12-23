@@ -1,0 +1,62 @@
+﻿MinDistanceConstraint
+=====================
+
+.. currentmodule:: lumopt2.constraints.manufacturing
+
+.. autoclass:: MinDistanceConstraint
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      
+      MinDistanceConstraint.evaluate
+      
+      
+      MinDistanceConstraint.hard_metric
+      
+      
+      MinDistanceConstraint.hard_violation
+      
+      
+      MinDistanceConstraint.penalty
+      
+      
+      MinDistanceConstraint.penalty_gradient
+      
+      
+      MinDistanceConstraint.relative_violation
+      
+      
+      MinDistanceConstraint.restoration_rows
+      
+      
+      MinDistanceConstraint.soft_metric
+      
+      
+      MinDistanceConstraint.soft_metric_gradient
+      
+      
+      MinDistanceConstraint.violation_area_um2
+      
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      MinDistanceConstraint.area_scale_um2
+      MinDistanceConstraint.name
+      MinDistanceConstraint.p
+      MinDistanceConstraint.threshold
+      MinDistanceConstraint.weight
+   
+   

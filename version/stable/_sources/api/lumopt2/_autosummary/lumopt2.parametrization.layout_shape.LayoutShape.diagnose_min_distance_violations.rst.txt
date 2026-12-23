@@ -1,0 +1,6 @@
+diagnose\_min\_distance\_violations
+===================================
+
+.. currentmodule:: lumopt2.parametrization.layout_shape
+
+.. automethod:: LayoutShape.diagnose_min_distance_violations

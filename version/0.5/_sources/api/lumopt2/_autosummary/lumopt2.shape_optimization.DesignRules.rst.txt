@@ -1,0 +1,26 @@
+﻿DesignRules
+===========
+
+.. currentmodule:: lumopt2.shape_optimization
+
+.. autoclass:: DesignRules
+
+   
+
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      DesignRules.angle_limit
+      DesignRules.min_angle
+      DesignRules.min_area
+      DesignRules.min_space
+      DesignRules.min_width
+   
+   

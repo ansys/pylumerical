@@ -1,0 +1,6 @@
+field\_cmap
+===========
+
+.. currentmodule:: lumopt2.utils.panels
+
+.. autoattribute:: ShapeGradientPanel.field_cmap

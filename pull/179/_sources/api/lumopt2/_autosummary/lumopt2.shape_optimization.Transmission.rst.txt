@@ -1,0 +1,25 @@
+﻿Transmission
+============
+
+.. currentmodule:: lumopt2.shape_optimization
+
+.. autoclass:: Transmission
+
+   
+
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      Transmission.p
+      Transmission.target
+      Transmission.wavelengths
+      Transmission.port
+   
+   

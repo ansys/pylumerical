@@ -1,0 +1,6 @@
+iter\_per\_wavelength\_adjoint\_data
+====================================
+
+.. currentmodule:: lumopt2.fom.base_fom
+
+.. automethod:: BaseFom.iter_per_wavelength_adjoint_data

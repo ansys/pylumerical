@@ -1,0 +1,6 @@
+on\_plane\_mask
+===============
+
+.. currentmodule:: lumopt2.parametrization.layout_shape
+
+.. autoattribute:: LayerPolygon.on_plane_mask

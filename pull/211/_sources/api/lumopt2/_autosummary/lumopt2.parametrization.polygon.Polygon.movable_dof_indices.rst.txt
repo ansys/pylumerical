@@ -1,0 +1,6 @@
+movable\_dof\_indices
+=====================
+
+.. currentmodule:: lumopt2.parametrization.polygon
+
+.. autoattribute:: Polygon.movable_dof_indices

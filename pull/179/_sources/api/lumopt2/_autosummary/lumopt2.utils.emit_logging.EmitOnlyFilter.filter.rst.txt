@@ -1,0 +1,6 @@
+filter
+======
+
+.. currentmodule:: lumopt2.utils.emit_logging
+
+.. automethod:: EmitOnlyFilter.filter

@@ -1,0 +1,6 @@
+visualize
+=========
+
+.. currentmodule:: lumopt2.parametrization.layout_shape
+
+.. automethod:: LayoutShape.visualize

@@ -1,0 +1,6 @@
+YEE\_HALF\_SHIFT\_SIGN
+======================
+
+.. currentmodule:: lumopt2.gradient.gradient_surface
+
+.. autoattribute:: GradientSurface.YEE_HALF_SHIFT_SIGN

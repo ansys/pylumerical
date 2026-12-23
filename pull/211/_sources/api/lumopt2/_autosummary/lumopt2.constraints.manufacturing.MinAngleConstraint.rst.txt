@@ -1,0 +1,59 @@
+﻿MinAngleConstraint
+==================
+
+.. currentmodule:: lumopt2.constraints.manufacturing
+
+.. autoclass:: MinAngleConstraint
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      
+      MinAngleConstraint.evaluate
+      
+      
+      MinAngleConstraint.hard_metric
+      
+      
+      MinAngleConstraint.hard_violation
+      
+      
+      MinAngleConstraint.penalty
+      
+      
+      MinAngleConstraint.penalty_gradient
+      
+      
+      MinAngleConstraint.relative_violation
+      
+      
+      MinAngleConstraint.restoration_rows
+      
+      
+      MinAngleConstraint.soft_metric
+      
+      
+      MinAngleConstraint.soft_metric_gradient
+      
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      MinAngleConstraint.min_angle_deg
+      MinAngleConstraint.name
+      MinAngleConstraint.p
+      MinAngleConstraint.threshold
+      MinAngleConstraint.weight
+   
+   

@@ -1,0 +1,6 @@
+min\_area
+=========
+
+.. currentmodule:: lumopt2.parametrization.manufacturability
+
+.. autoproperty:: ManufacturingMetrics.min_area

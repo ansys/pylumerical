@@ -1,0 +1,6 @@
+contour\_location
+=================
+
+.. currentmodule:: lumopt2.parametrization.layout_shape
+
+.. autoattribute:: LayerPolygon.contour_location

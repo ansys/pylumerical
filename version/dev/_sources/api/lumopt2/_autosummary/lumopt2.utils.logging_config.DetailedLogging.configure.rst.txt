@@ -1,0 +1,6 @@
+configure
+=========
+
+.. currentmodule:: lumopt2.utils.logging_config
+
+.. automethod:: DetailedLogging.configure

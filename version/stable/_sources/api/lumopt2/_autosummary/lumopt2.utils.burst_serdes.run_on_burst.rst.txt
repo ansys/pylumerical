@@ -1,0 +1,6 @@
+﻿run\_on\_burst
+==============
+
+.. currentmodule:: lumopt2.utils.burst_serdes
+
+.. autofunction:: run_on_burst

@@ -1,0 +1,41 @@
+﻿Polygon
+=======
+
+.. currentmodule:: lumopt2.parametrization.polygon
+
+.. autoclass:: Polygon
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      
+      Polygon.with_vertices
+      
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      Polygon.n_vertices
+      Polygon.vertices
+      Polygon.normals
+      Polygon.winding
+      Polygon.material_inside
+      Polygon.material_outside
+      Polygon.z_min
+      Polygon.z_max
+      Polygon.movable_dof_indices
+      Polygon.param_offset
+      Polygon.n_params
+   
+   

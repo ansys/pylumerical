@@ -1,0 +1,6 @@
+predict\_subpixel\_eps\_axis\_aligned
+=====================================
+
+.. currentmodule:: lumopt2.gradient.gradient_surface
+
+.. automethod:: GradientSurface.predict_subpixel_eps_axis_aligned

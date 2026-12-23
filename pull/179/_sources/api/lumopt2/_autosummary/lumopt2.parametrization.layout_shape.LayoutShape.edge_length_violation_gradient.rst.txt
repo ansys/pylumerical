@@ -1,0 +1,6 @@
+edge\_length\_violation\_gradient
+=================================
+
+.. currentmodule:: lumopt2.parametrization.layout_shape
+
+.. automethod:: LayoutShape.edge_length_violation_gradient

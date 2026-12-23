@@ -1,0 +1,6 @@
+min\_edge\_length
+=================
+
+.. currentmodule:: lumopt2.parametrization.layout_shape
+
+.. automethod:: LayoutShape.min_edge_length

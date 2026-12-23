@@ -1,0 +1,6 @@
+shape\_derivative\_density
+==========================
+
+.. currentmodule:: lumopt2.gradient.gradient_surface
+
+.. automethod:: GradientSurface.shape_derivative_density

@@ -1,0 +1,6 @@
+hard\_violations
+================
+
+.. currentmodule:: lumopt2.constraints.aggregator
+
+.. automethod:: ConstraintSet.hard_violations

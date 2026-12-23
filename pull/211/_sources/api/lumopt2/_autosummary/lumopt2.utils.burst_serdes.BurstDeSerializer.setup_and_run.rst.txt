@@ -1,0 +1,6 @@
+setup\_and\_run
+===============
+
+.. currentmodule:: lumopt2.utils.burst_serdes
+
+.. automethod:: BurstDeSerializer.setup_and_run

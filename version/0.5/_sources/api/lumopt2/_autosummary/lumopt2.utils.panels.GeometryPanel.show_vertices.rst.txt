@@ -1,0 +1,6 @@
+show\_vertices
+==============
+
+.. currentmodule:: lumopt2.utils.panels
+
+.. autoattribute:: GeometryPanel.show_vertices

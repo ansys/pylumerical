@@ -1,0 +1,6 @@
+params
+======
+
+.. currentmodule:: lumopt2.constraints.restoration
+
+.. autoattribute:: RestorationResult.params

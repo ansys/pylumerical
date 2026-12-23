@@ -1,0 +1,59 @@
+﻿MinEdgeLengthConstraint
+=======================
+
+.. currentmodule:: lumopt2.constraints.manufacturing
+
+.. autoclass:: MinEdgeLengthConstraint
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      
+      MinEdgeLengthConstraint.evaluate
+      
+      
+      MinEdgeLengthConstraint.hard_metric
+      
+      
+      MinEdgeLengthConstraint.hard_violation
+      
+      
+      MinEdgeLengthConstraint.penalty
+      
+      
+      MinEdgeLengthConstraint.penalty_gradient
+      
+      
+      MinEdgeLengthConstraint.relative_violation
+      
+      
+      MinEdgeLengthConstraint.restoration_rows
+      
+      
+      MinEdgeLengthConstraint.soft_metric
+      
+      
+      MinEdgeLengthConstraint.soft_metric_gradient
+      
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      MinEdgeLengthConstraint.min_edge_nm
+      MinEdgeLengthConstraint.name
+      MinEdgeLengthConstraint.p
+      MinEdgeLengthConstraint.threshold
+      MinEdgeLengthConstraint.weight
+   
+   

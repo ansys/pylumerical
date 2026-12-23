@@ -1,0 +1,6 @@
+origin
+======
+
+.. currentmodule:: lumopt2.parametrization.manufacturability
+
+.. autoattribute:: MirrorPlane.origin

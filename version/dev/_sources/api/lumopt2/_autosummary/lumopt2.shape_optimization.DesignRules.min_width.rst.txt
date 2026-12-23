@@ -1,0 +1,6 @@
+min\_width
+==========
+
+.. currentmodule:: lumopt2.shape_optimization
+
+.. autoattribute:: DesignRules.min_width

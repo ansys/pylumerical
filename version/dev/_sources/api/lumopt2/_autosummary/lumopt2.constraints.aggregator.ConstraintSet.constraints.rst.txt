@@ -1,0 +1,6 @@
+constraints
+===========
+
+.. currentmodule:: lumopt2.constraints.aggregator
+
+.. autoproperty:: ConstraintSet.constraints

@@ -1,0 +1,6 @@
+﻿write\_ancillary\_files
+=======================
+
+.. currentmodule:: lumopt2.utils.burst_capture
+
+.. autofunction:: write_ancillary_files

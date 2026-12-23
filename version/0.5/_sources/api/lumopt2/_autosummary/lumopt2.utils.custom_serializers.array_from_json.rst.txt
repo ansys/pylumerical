@@ -1,0 +1,6 @@
+﻿array\_from\_json
+=================
+
+.. currentmodule:: lumopt2.utils.custom_serializers
+
+.. autofunction:: array_from_json

@@ -1,0 +1,6 @@
+restoration\_rows
+=================
+
+.. currentmodule:: lumopt2.constraints.base
+
+.. automethod:: BaseConstraint.restoration_rows

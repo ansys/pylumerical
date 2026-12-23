@@ -1,0 +1,6 @@
+polygon\_winding
+================
+
+.. currentmodule:: lumopt2.gradient.gradient_surface
+
+.. automethod:: GradientSurface.polygon_winding

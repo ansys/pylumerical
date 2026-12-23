@@ -1,0 +1,6 @@
+simulation\_files
+=================
+
+.. currentmodule:: lumopt2.shape_optimization
+
+.. autoattribute:: ShapeOptimizationResult.simulation_files

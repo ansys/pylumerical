@@ -1,0 +1,6 @@
+﻿BoundedMatch
+============
+
+.. currentmodule:: lumopt2.utils.common
+
+.. autofunction:: BoundedMatch

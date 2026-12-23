@@ -1,0 +1,6 @@
+max\_arrows
+===========
+
+.. currentmodule:: lumopt2.utils.panels
+
+.. autoattribute:: ShapeGradientPanel.max_arrows

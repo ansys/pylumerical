@@ -1,0 +1,6 @@
+is\_feasible
+============
+
+.. currentmodule:: lumopt2.constraints.aggregator
+
+.. automethod:: ConstraintSet.is_feasible

@@ -1,0 +1,6 @@
+position
+========
+
+.. currentmodule:: lumopt2.parametrization.manufacturability
+
+.. autoattribute:: DrcViolation.position

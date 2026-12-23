@@ -1,0 +1,6 @@
+get\_field\_intensity\_results
+==============================
+
+.. currentmodule:: lumopt2.fom.simulation_results
+
+.. automethod:: FarfieldResults.get_field_intensity_results

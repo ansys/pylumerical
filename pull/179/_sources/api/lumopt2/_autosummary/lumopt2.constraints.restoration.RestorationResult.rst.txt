@@ -1,0 +1,27 @@
+﻿RestorationResult
+=================
+
+.. currentmodule:: lumopt2.constraints.restoration
+
+.. autoclass:: RestorationResult
+
+   
+
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+      :toctree:
+   
+      RestorationResult.params
+      RestorationResult.feasible
+      RestorationResult.n_iter
+      RestorationResult.initial_violation
+      RestorationResult.final_violation
+      RestorationResult.max_displacement
+   
+   

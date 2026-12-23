@@ -1,0 +1,6 @@
+weight
+======
+
+.. currentmodule:: lumopt2.constraints.manufacturing
+
+.. autoproperty:: MinDistanceConstraint.weight

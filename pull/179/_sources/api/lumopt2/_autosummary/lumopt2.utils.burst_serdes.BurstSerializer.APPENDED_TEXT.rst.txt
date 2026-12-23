@@ -1,0 +1,6 @@
+APPENDED\_TEXT
+==============
+
+.. currentmodule:: lumopt2.utils.burst_serdes
+
+.. autoattribute:: BurstSerializer.APPENDED_TEXT

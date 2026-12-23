@@ -1,0 +1,6 @@
+surface\_weights
+================
+
+.. currentmodule:: lumopt2.fom.simulation_results
+
+.. automethod:: FieldResults.surface_weights

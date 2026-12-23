@@ -1,0 +1,6 @@
+min\_distance\_violation\_area\_gradient
+========================================
+
+.. currentmodule:: lumopt2.parametrization.layout_shape
+
+.. automethod:: LayoutShape.min_distance_violation_area_gradient

@@ -1,0 +1,6 @@
+scale
+=====
+
+.. currentmodule:: lumopt2.utils.panels
+
+.. autoattribute:: ShapeGradientPanel.scale

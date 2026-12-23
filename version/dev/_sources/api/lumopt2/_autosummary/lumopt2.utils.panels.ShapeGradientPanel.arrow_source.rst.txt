@@ -1,0 +1,6 @@
+arrow\_source
+=============
+
+.. currentmodule:: lumopt2.utils.panels
+
+.. autoattribute:: ShapeGradientPanel.arrow_source

@@ -1,0 +1,6 @@
+﻿clip\_polygons\_to\_box
+=======================
+
+.. currentmodule:: lumopt2.utils.gds_import
+
+.. autofunction:: clip_polygons_to_box

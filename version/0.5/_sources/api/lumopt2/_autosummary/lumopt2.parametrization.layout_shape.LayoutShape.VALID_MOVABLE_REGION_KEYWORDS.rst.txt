@@ -1,0 +1,6 @@
+VALID\_MOVABLE\_REGION\_KEYWORDS
+================================
+
+.. currentmodule:: lumopt2.parametrization.layout_shape
+
+.. autoattribute:: LayoutShape.VALID_MOVABLE_REGION_KEYWORDS

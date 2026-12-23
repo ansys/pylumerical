@@ -1,0 +1,6 @@
+outward\_normal\_of\_edge
+=========================
+
+.. currentmodule:: lumopt2.gradient.gradient_surface
+
+.. automethod:: GradientSurface.outward_normal_of_edge

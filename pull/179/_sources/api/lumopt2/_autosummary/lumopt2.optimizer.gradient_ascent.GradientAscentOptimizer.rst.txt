@@ -1,0 +1,30 @@
+﻿GradientAscentOptimizer
+=======================
+
+.. currentmodule:: lumopt2.optimizer.gradient_ascent
+
+.. autoclass:: GradientAscentOptimizer
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      
+      GradientAscentOptimizer.get_history
+      
+      
+      GradientAscentOptimizer.get_result
+      
+      
+      GradientAscentOptimizer.optimize
+      
+   
+   
+
+   
+   
+   

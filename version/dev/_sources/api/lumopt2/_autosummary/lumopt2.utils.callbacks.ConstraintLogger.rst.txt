@@ -1,0 +1,36 @@
+﻿ConstraintLogger
+================
+
+.. currentmodule:: lumopt2.utils.callbacks
+
+.. autoclass:: ConstraintLogger
+
+   
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+      :toctree:
+   
+      
+      ConstraintLogger.on_function_eval
+      
+      
+      ConstraintLogger.on_iteration_end
+      
+      
+      ConstraintLogger.on_iteration_start
+      
+      
+      ConstraintLogger.on_optimization_end
+      
+      
+      ConstraintLogger.on_optimization_start
+      
+   
+   
+
+   
+   
+   
